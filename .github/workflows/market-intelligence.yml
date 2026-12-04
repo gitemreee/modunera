@@ -89,6 +89,11 @@ jobs:
       - name: Gate — claims, sitemap, hreflang, schema, legal
         run: node tools/validate-seo-v7.mjs
 
+      # This workflow pushes to main too, so it carries the same index-health
+      # gate as daily-post.yml. Guarding one of the two paths guards neither.
+      - name: Gate — index health
+        run: node tools/check-index-health.mjs
+
       - name: The daily report
         run: cat build-report-market-intelligence.txt
 

@@ -79,10 +79,29 @@ jobs:
       - name: Gate — claims, sitemap, hreflang, schema, legal
         run: node tools/validate-seo-v7.mjs
 
+      # The two gates above check the pages. This one checks whether the SITE
+      # is still findable: robots.txt open, every sitemap URL resolving to a
+      # real file that is not noindex, the must-index hubs indexable, and the
+      # indexable count not drifting more than 15% from data/index-baseline.json.
+      # Impressions fell from 250-340 a day to 5 over 18-20 November 2026. The
+      # repo was clean that time, but this repo has deindexed itself twice
+      # before and both times every command still exited 0.
+      - name: Gate — index health
+        run: node tools/check-index-health.mjs
+
       - name: Commit, only if something changed
         run: |
           set -euo pipefail
-          if git diff --quiet && git diff --cached --quiet; then
+          # build-report-seo-v7.json stamps generated_at on every run, so git
+          # sees a change even on a day when nothing was published. Judging the
+          # question without it: 25 consecutive days of commits that changed
+          # that one timestamp and nothing else came from not doing this.
+          nothing_but_the_stamp() {
+            git diff --quiet -- . ':(exclude)build-report-seo-v7.json' \
+              && git diff --cached --quiet -- . ':(exclude)build-report-seo-v7.json'
+          }
+          if nothing_but_the_stamp; then
+            git checkout -- build-report-seo-v7.json 2>/dev/null || true
             echo "Nothing queued for today. No commit."
             exit 0
           fi
