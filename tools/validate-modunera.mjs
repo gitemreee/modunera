@@ -6,7 +6,14 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const BASE = "https://modunera.com/";
 const EXPECTED_WHATSAPP = "905535435342";
 const REQUIRED_COLORS = ["#3A5A40", "#588157", "#A3B18A", "#DAD7CD", "#F5F5F5"];
-const SKIP_DIRECTORIES = new Set([".git", ".github", "node_modules"]);
+/* .claude holds the working contract and role skills and CLAUDE.md holds this
+   repository's instructions. Neither is published, and both quote the old
+   brand on purpose: the rule "block the capitalised and percent-encoded forms
+   too" is documented with the strings that rule is about. The rebrand pass
+   skips them for the same reason. Scanning them here turned a correct piece
+   of documentation into a build failure. */
+const SKIP_DIRECTORIES = new Set([".git", ".github", ".claude", "node_modules"]);
+const SKIP_FILES = new Set(["CLAUDE.md"]);
 const REQUIRED_FILES = [
   "assets/images/modunera-logo.png",
   "assets/images/modunera-mark.png",
@@ -151,7 +158,7 @@ for (const file of publicTextFiles) {
   const rel = repoPath(file);
   if (["tools/rebrand-modunera.mjs", "tools/build-modunera-europe.mjs", "tools/validate-modunera.mjs"].includes(rel)) continue;
   const text = await readFile(file, "utf8");
-  if (/MC Tiny|MC TINY|MC-Tiny|MC-TINY|Mc-Tiny|mctiny\.com|mc-tiny-logo\.png/.test(text)) issues.push(`Legacy public brand reference: ${rel}`);
+  if (!SKIP_FILES.has(rel) && /MC Tiny|MC TINY|MC-Tiny|MC-TINY|Mc-Tiny|mctiny\.com|mc-tiny-logo\.png/.test(text)) issues.push(`Legacy public brand reference: ${rel}`);
 }
 
 if (issues.length) {

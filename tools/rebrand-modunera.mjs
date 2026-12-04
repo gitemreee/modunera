@@ -15,9 +15,17 @@ const allowedExtensions = new Set([
   ".webmanifest",
   ".xml",
 ]);
-const skippedDirectories = new Set([".git", ".github", "node_modules"]);
+/* .claude holds the working contract and the role skills, and CLAUDE.md holds
+   the repository's own instructions. They are read by Claude and never
+   published, and they quote the old brand on purpose: the rule "when you block
+   a phrase, block its capitalised and percent-encoded forms too" is documented
+   with the very strings that rule is about. This pass rewrote those examples
+   into nonsense once — "`MODUNERA` was blocked, `MODUNERA` survived on 7,406
+   pages" — which destroyed the lesson while proving it. */
+const skippedDirectories = new Set([".git", ".github", ".claude", "node_modules"]);
 const skippedFiles = new Set([
   "tools/rebrand-modunera.mjs",
+  "CLAUDE.md",
   "downloads/mc-tiny-germany-broschuere.pdf",
 ]);
 const removedLegacyAssets = [

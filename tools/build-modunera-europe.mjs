@@ -29,6 +29,21 @@ const DELIVERY_BY_SLUG = {
 const eurDe = (n) => n.toLocaleString("de-DE");
 const eurEn = (n) => n.toLocaleString("en-GB");
 
+/* Which location routes the index policy has opened. Used by the "nearby"
+   list below. Same source build-seo-governance-v7.mjs obeys when it writes
+   the robots meta, so this cannot drift from what is actually indexable. */
+const LOCATION_POLICY = JSON.parse(await readFile(join(ROOT, "data/location-index-policy.json"), "utf8"));
+const OPEN_ROUTES = new Set();
+for (const url of LOCATION_POLICY.approved_urls ?? []) OPEN_ROUTES.add(String(url).replace(/^\//, ""));
+for (const entry of LOCATION_POLICY.entries ?? []) {
+  if (entry.status === "approved") OPEN_ROUTES.add(String(entry.url).replace(/^\//, ""));
+}
+const cityIsOpen = (city) => {
+  const paths = locationPaths(city);
+  return OPEN_ROUTES.has(paths.de.replace(/index\.html$/, ""))
+      || OPEN_ROUTES.has(paths.en.replace(/index\.html$/, ""));
+};
+
 /* Two of the five country names take an article in German: "für die Schweiz"
    and "für die Niederlande". The other three do not. The old description said
    "für Schweiz", which is simply wrong German on a page aimed at German
@@ -209,7 +224,20 @@ function buildLocations(source) {
         for (const r2 of regions) for (const c2 of r2.cities)
           if ((names.get(c2.name) ?? 0) > 1) c2.ambiguous = true;
       }
-      for (const city of region.cities) city.nearby = region.cities.filter((candidate) => candidate !== city).map((candidate) => [distance(city, candidate), candidate]).sort((a, b) => a[0] - b[0]).slice(0, 6).map((pair) => pair[1]);
+      /* The nearby list used to be the six closest places, full stop. Sampling
+         sixty location pages showed 11.2 location links each and 48.8% of them
+         pointing at noindex pages — roughly 80,000 edges across the tree
+         leading the crawler to pages that can never be a search result.
+         Closeness still decides the order; being indexable decides who gets
+         considered first, so the six slots go to pages that can rank when
+         enough of them exist nearby. */
+      for (const city of region.cities) {
+        const ranked = region.cities
+          .filter((candidate) => candidate !== city)
+          .map((candidate) => [cityIsOpen(candidate) ? 0 : 1, distance(city, candidate), candidate])
+          .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        city.nearby = ranked.slice(0, 6).map((row) => row[2]);
+      }
     }
     markets[code] = { country, regions, count: regions.reduce((sum, region) => sum + region.cities.length, 0) };
   }
