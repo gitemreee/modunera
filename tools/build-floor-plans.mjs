@@ -137,9 +137,21 @@ function level(model, lv, lang) {
   const t = model.wall_mm;
   const parts = [];
 
-  // döşeme + dış kabuk: dış dikdörtgen, içi boş, duvar kalınlığı gerçek
-  parts.push(`<rect x="0" y="0" width="${L}" height="${W}" fill="${PALETTE.wallFill}"/>`);
-  parts.push(`<rect x="${t}" y="${t}" width="${L - 2 * t}" height="${W - 2 * t}" fill="${PALETTE.floor}"/>`);
+  /* Döşeme + dış kabuk. L planda kabuk dikdörtgen değil: ana kol x boyunca,
+     kanat uzak uçtan y boyunca iniyor. İç çokgen duvar kalınlığı kadar
+     içeri alınıyor; (A-W, W) noktasındaki köşe İÇBÜKEY olduğu için inset
+     orada ters yöne döner — dikdörtgen mantığıyla çizilirse duvar yenir. */
+  if (model.envelope.shape === "L") {
+    const A = model.envelope.length_mm, B = model.envelope.depth_mm;
+    const outer = [[0,0],[A,0],[A,B],[A-W,B],[A-W,W],[0,W]];
+    const inner = [[t,t],[A-t,t],[A-t,B-t],[A-W+t,B-t],[A-W+t,W-t],[t,W-t]];
+    const d = (pts) => "M " + pts.map(([x,y]) => `${x} ${y}`).join(" L ") + " Z";
+    parts.push(`<path d="${d(outer)}" fill="${PALETTE.wallFill}"/>`);
+    parts.push(`<path d="${d(inner)}" fill="${PALETTE.floor}"/>`);
+  } else {
+    parts.push(`<rect x="0" y="0" width="${L}" height="${W}" fill="${PALETTE.wallFill}"/>`);
+    parts.push(`<rect x="${t}" y="${t}" width="${L - 2 * t}" height="${W - 2 * t}" fill="${PALETTE.floor}"/>`);
+  }
 
   // iç bölmeler
   for (const p of lv.partitions ?? []) {
@@ -186,7 +198,8 @@ function level(model, lv, lang) {
     const cx = r.x + r.w / 2;
     // Donatı bölgenin ortasını kaplıyorsa etiket üste veya alta alınır,
     // yoksa oda adı yatak/dolap etiketinin üstüne biner.
-    const cy = r.label_at === "bottom" ? r.y + r.h - FS.room * 0.9
+    // Alta yaslarken alan satırına da yer bırak, yoksa duvarın içine düşer.
+    const cy = r.label_at === "bottom" ? r.y + r.h - FS.room * 0.9 - (r.no_area ? 0 : FS.area * 1.15)
              : r.label_at === "top"    ? r.y + FS.room * 1.1
              : r.y + r.h / 2;
     parts.push(
@@ -203,8 +216,10 @@ function level(model, lv, lang) {
 function render(model, lv, lang, strings) {
   const { length_mm: L, width_mm: W } = model.envelope;
   const t = model.wall_mm;
+  const isL = model.envelope.shape === "L";
+  const H = isL ? model.envelope.depth_mm : W;   // çizimin dikey kapladığı yer
   const m = { l: 900, r: 420, t: 1000, b: 1250 };
-  const vw = L + m.l + m.r, vh = W + m.t + m.b;
+  const vw = L + m.l + m.r, vh = H + m.t + m.b;
 
   const inner = lv.partitions?.filter((p) => p.axis === "v").map((p) => p.at) ?? [];
   const stops = [0, ...inner.sort((a, b) => a - b), L];
@@ -224,11 +239,12 @@ function render(model, lv, lang, strings) {
     ${segs.length > 1 ? dimChain(segs, { x: 0, y: -260 }) : ""}
     ${dimChain([{ len: L }], { x: 0, y: -720 })}
     ${dimChain([{ len: W }], { x: -480, y: 0, vertical: true, flip: true })}
+    ${isL ? dimChain([{ len: model.envelope.depth_mm }], { x: L + 300, y: 0, vertical: true }) : ""}
   </g>
   <g font-family="system-ui,sans-serif">
-    <text x="0" y="${W + 560}" font-size="${FS.title}" fill="${PALETTE.ink}" font-weight="700">${esc(model.name)} · ${esc(lv.label[lang] ?? lv.label.de)}</text>
-    <text x="0" y="${W + 790}" font-size="${FS.note}" fill="${PALETTE.dim}">${esc(strings.envelope[lang])}: ${esc(mToLabel(L))} × ${esc(mToLabel(W))} · ${esc(strings.wall[lang])}: ${t} mm</text>
-    ${unconfirmed ? `<text x="0" y="${W + 960}" font-size="${FS.note}" fill="${PALETTE.accent}" font-weight="600">${esc(strings.draft[lang])}</text>` : ""}
+    <text x="0" y="${H + 560}" font-size="${FS.title}" fill="${PALETTE.ink}" font-weight="700">${esc(model.name)} · ${esc(lv.label[lang] ?? lv.label.de)}</text>
+    <text x="0" y="${H + 790}" font-size="${FS.note}" fill="${PALETTE.dim}">${esc(strings.envelope[lang])}: ${esc(mToLabel(L))} × ${esc(mToLabel(W))}${model.envelope.height_mm ? ` × ${esc(mToLabel(model.envelope.height_mm))}` : ""} · ${esc(strings.wall[lang])}: ${t} mm</text>
+    <text x="0" y="${H + 960}" font-size="${FS.note}" fill="${unconfirmed ? PALETTE.accent : PALETTE.dim}"${unconfirmed ? ' font-weight="600"' : ""}>${esc(unconfirmed ? strings.draft[lang] : strings.layout[lang])}</text>
   </g>
 </svg>
 `;

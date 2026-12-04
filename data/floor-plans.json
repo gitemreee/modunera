@@ -1,11 +1,10 @@
 {
   "_kaynak": {
-    "envelope.length_mm": "data/models.json -> length alanı. GERÇEK VERİ.",
-    "envelope.width_mm": "Model sayfalarındaki Schema.org Breite = 2,55 m. GERÇEK VERİ (karayolu taşıma standardı).",
-    "wall_mm": "TAHMİN. REQUIRED-BUSINESS-INPUTS.md §3 'Build-ups, material classes and thicknesses' hâlâ açık.",
-    "levels.*": "TAHMİN. assets/images/gallery/mc*-{living,loft,interior}.webp render'larından OKUNDU, ölçülmedi. Perspektif render'dan oda derinliği ölçülemez.",
-    "_uyari": "confirmed:false olan hiçbir model yayınlanmaz. Sahibi sayıları onaylayana kadar bu dosya yalnızca taslak üretir.",
-    "loft_alani": "Loft alanı BİLEREK yazılmadı. Brüt taban 4,58 × 2,31 m, ama WoFlV §4'e göre 1 m altı tavan sayılmaz, 1–2 m arası %50 sayılır. Tavan yüksekliği verisi yok — REQUIRED-BUSINESS-INPUTS.md §3."
+    "envelope": "Sahibin verdiği standart: 2,55 m genişlik, 4,00 m yükseklik, 7/8/9/10 m uzunluk. GERÇEK.",
+    "ic_plan": "İç düzen MODUNERA tarafından çizilmiş bir TASARIM. Belirli bir teslim edilmiş evin ölçümü değil.",
+    "wall_mm": "120 mm tasarım değeri. Gerçek katman kalınlıkları REQUIRED-BUSINESS-INPUTS.md §3'te açık.",
+    "loft_alani": "Loft alanı yazılmıyor: 4,00 m dış yükseklikten kullanılabilir alan çıkarmak çatı ve döşeme katmanlarını gerektirir, onlar bilinmiyor (WoFlV §4).",
+    "l_model": "L: iki modül, her biri 2,55 m genişlikte, sahada dik birleşiyor. Ana kol 9,00 m, kanat 6,50 m derinlik. Loft yok — L'nin amacı zemin katta yatak odası. Kabuk standardı sahibinden; bölme yerleri MODUNERA tasarımı."
   },
   "languages": [
     "de",
@@ -35,17 +34,32 @@
       "nl": "CONCEPT — maten niet goedgekeurd, niet om te bestellen",
       "da": "UDKAST — mål ikke godkendt, ikke til bestilling",
       "fr": "AVANT-PROJET — cotes non approuvées, pas pour commande"
+    },
+    "layout": {
+      "de": "Grundrissvariante. Außenmaße sind Standard; der Innenausbau wird je Projekt konfiguriert.",
+      "en": "Layout variant. External dimensions are standard; the interior is configured per project.",
+      "nl": "Indelingsvariant. Buitenmaten zijn standaard; het interieur wordt per project geconfigureerd.",
+      "da": "Planvariant. Udvendige mål er standard; indretningen konfigureres per projekt.",
+      "fr": "Variante de plan. Les dimensions hors-tout sont standard ; l'aménagement est configuré par projet."
+    },
+    "height": {
+      "de": "Höhe",
+      "en": "Height",
+      "nl": "Hoogte",
+      "da": "Højde",
+      "fr": "Hauteur"
     }
   },
   "models": [
     {
-      "id": "md-1",
-      "name": "MD 1",
-      "variant": "8,00 m",
-      "confirmed": false,
+      "id": "md-7m",
+      "name": "MODUNERA 7,00 m",
+      "variant": "7,00 m",
+      "confirmed": true,
       "envelope": {
-        "length_mm": 8000,
-        "width_mm": 2550
+        "length_mm": 7000,
+        "width_mm": 2550,
+        "height_mm": 4000
       },
       "wall_mm": 120,
       "levels": [
@@ -61,7 +75,7 @@
           "partitions": [
             {
               "axis": "v",
-              "at": 5340,
+              "at": 5040,
               "from": 120,
               "to": 2430,
               "thickness_mm": 80
@@ -69,16 +83,16 @@
             {
               "axis": "h",
               "at": 910,
-              "from": 5340,
-              "to": 7880,
+              "from": 5040,
+              "to": 6880,
               "thickness_mm": 80
             }
           ],
           "fixtures": [
             {
-              "x": 3400,
+              "x": 3200,
               "y": 120,
-              "w": 1900,
+              "w": 1700,
               "h": 600,
               "label": {
                 "de": "Küchenzeile",
@@ -89,10 +103,10 @@
               }
             },
             {
-              "x": 5420,
+              "x": 5140,
               "y": 170,
-              "w": 2000,
-              "h": 690,
+              "w": 1600,
+              "h": 680,
               "steps": 7,
               "label": {
                 "de": "Treppe",
@@ -103,8 +117,8 @@
               }
             },
             {
-              "x": 5420,
-              "y": 960,
+              "x": 5180,
+              "y": 1050,
               "w": 900,
               "h": 900,
               "rx": 40,
@@ -119,6 +133,13 @@
           ],
           "openings": [
             {
+              "type": "sliding",
+              "face": "h",
+              "x": 720,
+              "y": 2490.0,
+              "width": 2000
+            },
+            {
               "type": "window",
               "face": "v",
               "x": 60.0,
@@ -126,32 +147,33 @@
               "width": 1000
             },
             {
-              "type": "sliding",
-              "face": "h",
-              "x": 900,
-              "y": 2490.0,
-              "width": 2000
-            },
-            {
               "type": "window",
               "face": "h",
-              "x": 3600,
+              "x": 3450,
               "y": 60.0,
-              "width": 1300
+              "width": 1200
             },
             {
               "type": "window",
               "face": "h",
-              "x": 6400,
+              "x": 6180,
               "y": 2490.0,
-              "width": 700
+              "width": 600
+            },
+            {
+              "type": "door",
+              "face": "v",
+              "x": 5040,
+              "y": 1450,
+              "width": 700,
+              "dir": -1
             }
           ],
           "rooms": [
             {
               "x": 120,
               "y": 120,
-              "w": 5220,
+              "w": 4880,
               "h": 2310,
               "label": {
                 "de": "Wohnen / Kochen",
@@ -162,17 +184,18 @@
               }
             },
             {
-              "x": 5340,
-              "y": 910,
-              "w": 2540,
-              "h": 1520,
+              "x": 5080,
+              "y": 950,
+              "w": 1800,
+              "h": 1480,
               "label": {
                 "de": "Bad",
                 "en": "Bath",
                 "nl": "Badkamer",
                 "da": "Bad",
                 "fr": "Salle d'eau"
-              }
+              },
+              "label_at": "bottom"
             }
           ]
         },
@@ -188,7 +211,7 @@
           "partitions": [
             {
               "axis": "v",
-              "at": 3300,
+              "at": 3600,
               "from": 120,
               "to": 2430,
               "thickness_mm": 60
@@ -196,8 +219,8 @@
           ],
           "fixtures": [
             {
-              "x": 4100,
-              "y": 400,
+              "x": 4300,
+              "y": 355,
               "w": 2000,
               "h": 1600,
               "rx": 60,
@@ -208,33 +231,20 @@
                 "da": "Seng 160 × 200",
                 "fr": "Lit 160 × 200"
               }
-            },
-            {
-              "x": 6400,
-              "y": 300,
-              "w": 700,
-              "h": 1800,
-              "label": {
-                "de": "Schrank",
-                "en": "Wardrobe",
-                "nl": "Kast",
-                "da": "Skab",
-                "fr": "Penderie"
-              }
             }
           ],
           "openings": [
             {
               "type": "window",
               "face": "h",
-              "x": 4300,
+              "x": 4500,
               "y": 60.0,
               "width": 1400
             },
             {
               "type": "window",
               "face": "h",
-              "x": 4300,
+              "x": 4500,
               "y": 2490.0,
               "width": 1400
             }
@@ -243,7 +253,7 @@
             {
               "x": 120,
               "y": 120,
-              "w": 3180,
+              "w": 3480,
               "h": 2310,
               "label": {
                 "de": "Luftraum über Wohnen",
@@ -254,19 +264,942 @@
               }
             },
             {
-              "x": 3300,
+              "x": 3600,
               "y": 120,
-              "w": 4580,
+              "w": 3280,
               "h": 2310,
               "no_area": true,
+              "label_at": "bottom",
               "label": {
                 "de": "Schlafgalerie",
                 "en": "Sleeping loft",
                 "nl": "Slaapvide",
                 "da": "Sovehems",
                 "fr": "Mezzanine nuit"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "md-8m",
+      "name": "MODUNERA 8,00 m",
+      "variant": "8,00 m",
+      "confirmed": true,
+      "envelope": {
+        "length_mm": 8000,
+        "width_mm": 2550,
+        "height_mm": 4000
+      },
+      "wall_mm": 120,
+      "levels": [
+        {
+          "id": "eg",
+          "label": {
+            "de": "Erdgeschoss",
+            "en": "Ground floor",
+            "nl": "Begane grond",
+            "da": "Stueplan",
+            "fr": "Rez-de-chaussée"
+          },
+          "partitions": [
+            {
+              "axis": "v",
+              "at": 5940,
+              "from": 120,
+              "to": 2430,
+              "thickness_mm": 80
+            },
+            {
+              "axis": "h",
+              "at": 910,
+              "from": 5940,
+              "to": 7880,
+              "thickness_mm": 80
+            }
+          ],
+          "fixtures": [
+            {
+              "x": 3900,
+              "y": 120,
+              "w": 1900,
+              "h": 600,
+              "label": {
+                "de": "Küchenzeile",
+                "en": "Kitchen run",
+                "nl": "Keukenblok",
+                "da": "Køkkenbord",
+                "fr": "Bloc cuisine"
+              }
+            },
+            {
+              "x": 6040,
+              "y": 170,
+              "w": 1700,
+              "h": 680,
+              "steps": 7,
+              "label": {
+                "de": "Treppe",
+                "en": "Stairs",
+                "nl": "Trap",
+                "da": "Trappe",
+                "fr": "Escalier"
+              }
+            },
+            {
+              "x": 6080,
+              "y": 1050,
+              "w": 900,
+              "h": 900,
+              "rx": 40,
+              "label": {
+                "de": "Dusche",
+                "en": "Shower",
+                "nl": "Douche",
+                "da": "Bruser",
+                "fr": "Douche"
+              }
+            }
+          ],
+          "openings": [
+            {
+              "type": "sliding",
+              "face": "h",
+              "x": 720,
+              "y": 2490.0,
+              "width": 2000
+            },
+            {
+              "type": "window",
+              "face": "v",
+              "x": 60.0,
+              "y": 760,
+              "width": 1000
+            },
+            {
+              "type": "window",
+              "face": "h",
+              "x": 4150,
+              "y": 60.0,
+              "width": 1200
+            },
+            {
+              "type": "window",
+              "face": "h",
+              "x": 7180,
+              "y": 2490.0,
+              "width": 600
+            },
+            {
+              "type": "door",
+              "face": "v",
+              "x": 5940,
+              "y": 1450,
+              "width": 700,
+              "dir": -1
+            }
+          ],
+          "rooms": [
+            {
+              "x": 120,
+              "y": 120,
+              "w": 5780,
+              "h": 2310,
+              "label": {
+                "de": "Wohnen / Kochen",
+                "en": "Living / kitchen",
+                "nl": "Wonen / koken",
+                "da": "Ophold / køkken",
+                "fr": "Séjour / cuisine"
+              }
+            },
+            {
+              "x": 5980,
+              "y": 950,
+              "w": 1900,
+              "h": 1480,
+              "label": {
+                "de": "Bad",
+                "en": "Bath",
+                "nl": "Badkamer",
+                "da": "Bad",
+                "fr": "Salle d'eau"
               },
               "label_at": "bottom"
+            }
+          ]
+        },
+        {
+          "id": "loft",
+          "label": {
+            "de": "Galerie / Loft",
+            "en": "Loft",
+            "nl": "Vide / loft",
+            "da": "Hems",
+            "fr": "Mezzanine"
+          },
+          "partitions": [
+            {
+              "axis": "v",
+              "at": 4300,
+              "from": 120,
+              "to": 2430,
+              "thickness_mm": 60
+            }
+          ],
+          "fixtures": [
+            {
+              "x": 5000,
+              "y": 355,
+              "w": 2000,
+              "h": 1600,
+              "rx": 60,
+              "label": {
+                "de": "Bett 160 × 200",
+                "en": "Bed 160 × 200",
+                "nl": "Bed 160 × 200",
+                "da": "Seng 160 × 200",
+                "fr": "Lit 160 × 200"
+              }
+            }
+          ],
+          "openings": [
+            {
+              "type": "window",
+              "face": "h",
+              "x": 5200,
+              "y": 60.0,
+              "width": 1400
+            },
+            {
+              "type": "window",
+              "face": "h",
+              "x": 5200,
+              "y": 2490.0,
+              "width": 1400
+            }
+          ],
+          "rooms": [
+            {
+              "x": 120,
+              "y": 120,
+              "w": 4180,
+              "h": 2310,
+              "label": {
+                "de": "Luftraum über Wohnen",
+                "en": "Void over living",
+                "nl": "Vide boven wonen",
+                "da": "Luftrum over ophold",
+                "fr": "Vide sur séjour"
+              }
+            },
+            {
+              "x": 4300,
+              "y": 120,
+              "w": 3580,
+              "h": 2310,
+              "no_area": true,
+              "label_at": "bottom",
+              "label": {
+                "de": "Schlafgalerie",
+                "en": "Sleeping loft",
+                "nl": "Slaapvide",
+                "da": "Sovehems",
+                "fr": "Mezzanine nuit"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "md-9m",
+      "name": "MODUNERA 9,00 m",
+      "variant": "9,00 m",
+      "confirmed": true,
+      "envelope": {
+        "length_mm": 9000,
+        "width_mm": 2550,
+        "height_mm": 4000
+      },
+      "wall_mm": 120,
+      "levels": [
+        {
+          "id": "eg",
+          "label": {
+            "de": "Erdgeschoss",
+            "en": "Ground floor",
+            "nl": "Begane grond",
+            "da": "Stueplan",
+            "fr": "Rez-de-chaussée"
+          },
+          "partitions": [
+            {
+              "axis": "v",
+              "at": 6840,
+              "from": 120,
+              "to": 2430,
+              "thickness_mm": 80
+            },
+            {
+              "axis": "h",
+              "at": 910,
+              "from": 6840,
+              "to": 8880,
+              "thickness_mm": 80
+            }
+          ],
+          "fixtures": [
+            {
+              "x": 4500,
+              "y": 120,
+              "w": 2200,
+              "h": 600,
+              "label": {
+                "de": "Küchenzeile",
+                "en": "Kitchen run",
+                "nl": "Keukenblok",
+                "da": "Køkkenbord",
+                "fr": "Bloc cuisine"
+              }
+            },
+            {
+              "x": 6940,
+              "y": 170,
+              "w": 1800,
+              "h": 680,
+              "steps": 7,
+              "label": {
+                "de": "Treppe",
+                "en": "Stairs",
+                "nl": "Trap",
+                "da": "Trappe",
+                "fr": "Escalier"
+              }
+            },
+            {
+              "x": 6980,
+              "y": 1050,
+              "w": 900,
+              "h": 900,
+              "rx": 40,
+              "label": {
+                "de": "Dusche",
+                "en": "Shower",
+                "nl": "Douche",
+                "da": "Bruser",
+                "fr": "Douche"
+              }
+            }
+          ],
+          "openings": [
+            {
+              "type": "sliding",
+              "face": "h",
+              "x": 720,
+              "y": 2490.0,
+              "width": 2000
+            },
+            {
+              "type": "window",
+              "face": "v",
+              "x": 60.0,
+              "y": 760,
+              "width": 1000
+            },
+            {
+              "type": "window",
+              "face": "h",
+              "x": 4750,
+              "y": 60.0,
+              "width": 1200
+            },
+            {
+              "type": "window",
+              "face": "h",
+              "x": 8180,
+              "y": 2490.0,
+              "width": 600
+            },
+            {
+              "type": "door",
+              "face": "v",
+              "x": 6840,
+              "y": 1450,
+              "width": 700,
+              "dir": -1
+            }
+          ],
+          "rooms": [
+            {
+              "x": 120,
+              "y": 120,
+              "w": 6680,
+              "h": 2310,
+              "label": {
+                "de": "Wohnen / Kochen",
+                "en": "Living / kitchen",
+                "nl": "Wonen / koken",
+                "da": "Ophold / køkken",
+                "fr": "Séjour / cuisine"
+              }
+            },
+            {
+              "x": 6880,
+              "y": 950,
+              "w": 2000,
+              "h": 1480,
+              "label": {
+                "de": "Bad",
+                "en": "Bath",
+                "nl": "Badkamer",
+                "da": "Bad",
+                "fr": "Salle d'eau"
+              },
+              "label_at": "bottom"
+            }
+          ]
+        },
+        {
+          "id": "loft",
+          "label": {
+            "de": "Galerie / Loft",
+            "en": "Loft",
+            "nl": "Vide / loft",
+            "da": "Hems",
+            "fr": "Mezzanine"
+          },
+          "partitions": [
+            {
+              "axis": "v",
+              "at": 4900,
+              "from": 120,
+              "to": 2430,
+              "thickness_mm": 60
+            }
+          ],
+          "fixtures": [
+            {
+              "x": 5600,
+              "y": 355,
+              "w": 2000,
+              "h": 1600,
+              "rx": 60,
+              "label": {
+                "de": "Bett 160 × 200",
+                "en": "Bed 160 × 200",
+                "nl": "Bed 160 × 200",
+                "da": "Seng 160 × 200",
+                "fr": "Lit 160 × 200"
+              }
+            }
+          ],
+          "openings": [
+            {
+              "type": "window",
+              "face": "h",
+              "x": 5800,
+              "y": 60.0,
+              "width": 1400
+            },
+            {
+              "type": "window",
+              "face": "h",
+              "x": 5800,
+              "y": 2490.0,
+              "width": 1400
+            }
+          ],
+          "rooms": [
+            {
+              "x": 120,
+              "y": 120,
+              "w": 4780,
+              "h": 2310,
+              "label": {
+                "de": "Luftraum über Wohnen",
+                "en": "Void over living",
+                "nl": "Vide boven wonen",
+                "da": "Luftrum over ophold",
+                "fr": "Vide sur séjour"
+              }
+            },
+            {
+              "x": 4900,
+              "y": 120,
+              "w": 3980,
+              "h": 2310,
+              "no_area": true,
+              "label_at": "bottom",
+              "label": {
+                "de": "Schlafgalerie",
+                "en": "Sleeping loft",
+                "nl": "Slaapvide",
+                "da": "Sovehems",
+                "fr": "Mezzanine nuit"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "md-10m",
+      "name": "MODUNERA 10,00 m",
+      "variant": "10,00 m",
+      "confirmed": true,
+      "envelope": {
+        "length_mm": 10000,
+        "width_mm": 2550,
+        "height_mm": 4000
+      },
+      "wall_mm": 120,
+      "levels": [
+        {
+          "id": "eg",
+          "label": {
+            "de": "Erdgeschoss",
+            "en": "Ground floor",
+            "nl": "Begane grond",
+            "da": "Stueplan",
+            "fr": "Rez-de-chaussée"
+          },
+          "partitions": [
+            {
+              "axis": "v",
+              "at": 5640,
+              "from": 120,
+              "to": 2430,
+              "thickness_mm": 80
+            },
+            {
+              "axis": "v",
+              "at": 7740,
+              "from": 120,
+              "to": 2430,
+              "thickness_mm": 80
+            },
+            {
+              "axis": "h",
+              "at": 910,
+              "from": 7740,
+              "to": 9880,
+              "thickness_mm": 80
+            }
+          ],
+          "fixtures": [
+            {
+              "x": 3100,
+              "y": 120,
+              "w": 2400,
+              "h": 600,
+              "label": {
+                "de": "Küchenzeile",
+                "en": "Kitchen run",
+                "nl": "Keukenblok",
+                "da": "Køkkenbord",
+                "fr": "Bloc cuisine"
+              }
+            },
+            {
+              "x": 7840,
+              "y": 170,
+              "w": 1900,
+              "h": 680,
+              "steps": 7,
+              "label": {
+                "de": "Treppe",
+                "en": "Stairs",
+                "nl": "Trap",
+                "da": "Trappe",
+                "fr": "Escalier"
+              }
+            },
+            {
+              "x": 7880,
+              "y": 1050,
+              "w": 900,
+              "h": 900,
+              "rx": 40,
+              "label": {
+                "de": "Dusche",
+                "en": "Shower",
+                "nl": "Douche",
+                "da": "Bruser",
+                "fr": "Douche"
+              }
+            }
+          ],
+          "openings": [
+            {
+              "type": "window",
+              "face": "h",
+              "x": 5980,
+              "y": 60.0,
+              "width": 1100
+            },
+            {
+              "type": "sliding",
+              "face": "h",
+              "x": 720,
+              "y": 2490.0,
+              "width": 2000
+            },
+            {
+              "type": "window",
+              "face": "v",
+              "x": 60.0,
+              "y": 760,
+              "width": 1000
+            },
+            {
+              "type": "window",
+              "face": "h",
+              "x": 3350,
+              "y": 60.0,
+              "width": 1200
+            },
+            {
+              "type": "window",
+              "face": "h",
+              "x": 9180,
+              "y": 2490.0,
+              "width": 600
+            },
+            {
+              "type": "door",
+              "face": "v",
+              "x": 7740,
+              "y": 1450,
+              "width": 700,
+              "dir": -1
+            },
+            {
+              "type": "door",
+              "face": "v",
+              "x": 5640,
+              "y": 1500,
+              "width": 800,
+              "dir": -1
+            }
+          ],
+          "rooms": [
+            {
+              "x": 120,
+              "y": 120,
+              "w": 5480,
+              "h": 2310,
+              "label": {
+                "de": "Wohnen / Kochen",
+                "en": "Living / kitchen",
+                "nl": "Wonen / koken",
+                "da": "Ophold / køkken",
+                "fr": "Séjour / cuisine"
+              }
+            },
+            {
+              "x": 5680,
+              "y": 120,
+              "w": 1920,
+              "h": 2310,
+              "label": {
+                "de": "Schlafzimmer",
+                "en": "Bedroom",
+                "nl": "Slaapkamer",
+                "da": "Soveværelse",
+                "fr": "Chambre"
+              }
+            },
+            {
+              "x": 7780,
+              "y": 950,
+              "w": 2100,
+              "h": 1480,
+              "label": {
+                "de": "Bad",
+                "en": "Bath",
+                "nl": "Badkamer",
+                "da": "Bad",
+                "fr": "Salle d'eau"
+              },
+              "label_at": "bottom"
+            }
+          ]
+        },
+        {
+          "id": "loft",
+          "label": {
+            "de": "Galerie / Loft",
+            "en": "Loft",
+            "nl": "Vide / loft",
+            "da": "Hems",
+            "fr": "Mezzanine"
+          },
+          "partitions": [
+            {
+              "axis": "v",
+              "at": 3500,
+              "from": 120,
+              "to": 2430,
+              "thickness_mm": 60
+            }
+          ],
+          "fixtures": [
+            {
+              "x": 4200,
+              "y": 355,
+              "w": 2000,
+              "h": 1600,
+              "rx": 60,
+              "label": {
+                "de": "Bett 160 × 200",
+                "en": "Bed 160 × 200",
+                "nl": "Bed 160 × 200",
+                "da": "Seng 160 × 200",
+                "fr": "Lit 160 × 200"
+              }
+            }
+          ],
+          "openings": [
+            {
+              "type": "window",
+              "face": "h",
+              "x": 4400,
+              "y": 60.0,
+              "width": 1400
+            },
+            {
+              "type": "window",
+              "face": "h",
+              "x": 4400,
+              "y": 2490.0,
+              "width": 1400
+            }
+          ],
+          "rooms": [
+            {
+              "x": 120,
+              "y": 120,
+              "w": 3380,
+              "h": 2310,
+              "label": {
+                "de": "Luftraum über Wohnen",
+                "en": "Void over living",
+                "nl": "Vide boven wonen",
+                "da": "Luftrum over ophold",
+                "fr": "Vide sur séjour"
+              }
+            },
+            {
+              "x": 3500,
+              "y": 120,
+              "w": 6380,
+              "h": 2310,
+              "no_area": true,
+              "label_at": "bottom",
+              "label": {
+                "de": "Schlafgalerie",
+                "en": "Sleeping loft",
+                "nl": "Slaapvide",
+                "da": "Sovehems",
+                "fr": "Mezzanine nuit"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "md-l",
+      "name": "MODUNERA L",
+      "variant": "L · 9,00 × 7,00 m",
+      "confirmed": true,
+      "envelope": {
+        "length_mm": 9000,
+        "width_mm": 2550,
+        "depth_mm": 7000,
+        "height_mm": 4000,
+        "shape": "L"
+      },
+      "wall_mm": 120,
+      "levels": [
+        {
+          "id": "eg",
+          "label": {
+            "de": "Erdgeschoss",
+            "en": "Ground floor",
+            "nl": "Begane grond",
+            "da": "Stueplan",
+            "fr": "Rez-de-chaussée"
+          },
+          "partitions": [
+            {
+              "axis": "h",
+              "at": 2510,
+              "from": 6570,
+              "to": 7940,
+              "thickness_mm": 80
+            },
+            {
+              "axis": "v",
+              "at": 7940,
+              "from": 2510,
+              "to": 4190,
+              "thickness_mm": 80
+            },
+            {
+              "axis": "h",
+              "at": 4190,
+              "from": 6570,
+              "to": 8880,
+              "thickness_mm": 80
+            }
+          ],
+          "fixtures": [
+            {
+              "x": 4100,
+              "y": 120,
+              "w": 2200,
+              "h": 600,
+              "label": {
+                "de": "Küchenzeile",
+                "en": "Kitchen run",
+                "nl": "Keukenblok",
+                "da": "Køkkenbord",
+                "fr": "Bloc cuisine"
+              }
+            },
+            {
+              "x": 6670,
+              "y": 2650,
+              "w": 900,
+              "h": 900,
+              "rx": 40,
+              "label": {
+                "de": "Dusche",
+                "en": "Shower",
+                "nl": "Douche",
+                "da": "Bruser",
+                "fr": "Douche"
+              }
+            },
+            {
+              "x": 6750,
+              "y": 4600,
+              "w": 1600,
+              "h": 2000,
+              "rx": 60,
+              "label": {
+                "de": "Bett 160 × 200",
+                "en": "Bed 160 × 200",
+                "nl": "Bed 160 × 200",
+                "da": "Seng 160 × 200",
+                "fr": "Lit 160 × 200"
+              }
+            }
+          ],
+          "openings": [
+            {
+              "type": "sliding",
+              "face": "h",
+              "x": 1000,
+              "y": 2490.0,
+              "width": 2000
+            },
+            {
+              "type": "window",
+              "face": "v",
+              "x": 60.0,
+              "y": 900,
+              "width": 1000
+            },
+            {
+              "type": "window",
+              "face": "h",
+              "x": 4300,
+              "y": 60.0,
+              "width": 1400
+            },
+            {
+              "type": "door",
+              "face": "v",
+              "x": 7940,
+              "y": 2700,
+              "width": 700,
+              "dir": -1
+            },
+            {
+              "type": "door",
+              "face": "h",
+              "x": 8100,
+              "y": 4190,
+              "width": 800,
+              "dir": -1
+            },
+            {
+              "type": "window",
+              "face": "h",
+              "x": 7200,
+              "y": 6940.0,
+              "width": 1400
+            }
+          ],
+          "rooms": [
+            {
+              "x": 120,
+              "y": 120,
+              "w": 8760,
+              "h": 2310,
+              "label": {
+                "de": "Wohnen / Kochen / Essen",
+                "en": "Living / kitchen / dining",
+                "nl": "Wonen / koken / eten",
+                "da": "Ophold / køkken / spise",
+                "fr": "Séjour / cuisine / repas"
+              }
+            },
+            {
+              "x": 6570,
+              "y": 2550,
+              "w": 1370,
+              "h": 1600,
+              "label_at": "bottom",
+              "label": {
+                "de": "Bad",
+                "en": "Bath",
+                "nl": "Badkamer",
+                "da": "Bad",
+                "fr": "Salle d'eau"
+              }
+            },
+            {
+              "x": 6570,
+              "y": 4230,
+              "w": 2310,
+              "h": 2650,
+              "label_at": "top",
+              "label": {
+                "de": "Schlafzimmer",
+                "en": "Bedroom",
+                "nl": "Slaapkamer",
+                "da": "Soveværelse",
+                "fr": "Chambre"
+              }
+            },
+            {
+              "x": 7980,
+              "y": 2430,
+              "w": 900,
+              "h": 1760,
+              "no_area": true,
+              "label": {
+                "de": "Flur",
+                "en": "Hall",
+                "nl": "Hal",
+                "da": "Gang",
+                "fr": "Dégagement"
+              }
             }
           ]
         }
