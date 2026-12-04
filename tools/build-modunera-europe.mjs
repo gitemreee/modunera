@@ -3,6 +3,39 @@ import { dirname, extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
+
+/* Indicative figures for the location titles and descriptions.
+
+   These pages rank and are not clicked. Over the three months to 2 December
+   2026: Nettetal position 7.3 at 5.3% click-through, Dänemark 7.7 at 5.0%,
+   Kressbronn 18.3 at 5.2%. Position 7 normally takes 8-10%. Two reasons were
+   visible in the markup. The description was a list of nouns with no number in
+   it, and the title ran to 68 characters for Nettetal and 82 for Kressbronn,
+   so Google truncated it — on the longer ones "| MODUNERA" never appeared.
+
+   The figures come from data/pricing.json, which the site already publishes and
+   which build-modunera-v2.mjs fails the build over if it drifts from the
+   configurator. No delivery TIME is stated anywhere on this site, deliberately
+   — "Lieferzeitpunkt in einem Angebot ist eine Absicht" is the site's own line
+   — so none is invented here. The delivery PRICE is real, and is a harder
+   number for a reader than a lead time would be anyway. */
+const PRICING = JSON.parse(await readFile(join(ROOT, "data/pricing.json"), "utf8"));
+const FROM_EUR = Math.min(...Object.values(PRICING.models).map((m) => m.base_eur));
+const DELIVERY_BY_SLUG = {
+  deutschland: PRICING.delivery.DE.eur, niederlande: PRICING.delivery.NL.eur,
+  daenemark: PRICING.delivery.DK.eur, luxemburg: PRICING.delivery.LU.eur,
+  schweiz: PRICING.delivery.CH.eur,
+};
+const eurDe = (n) => n.toLocaleString("de-DE");
+const eurEn = (n) => n.toLocaleString("en-GB");
+
+/* Two of the five country names take an article in German: "für die Schweiz"
+   and "für die Niederlande". The other three do not. The old description said
+   "für Schweiz", which is simply wrong German on a page aimed at German
+   speakers; it is fixed here rather than left because this line is being
+   rewritten anyway. */
+const DE_ARTICLE = new Set(["Schweiz", "Niederlande"]);
+const fuer = (name) => (DE_ARTICLE.has(name) ? `die ${name}` : name);
 const BASE = "https://modunera.com/";
 const PHONE_DISPLAY = "+90 553 543 5342";
 const PHONE_TEL = "+905535435342";
@@ -235,18 +268,20 @@ function locationPage(city, lang) {
      in St. Gallen shipped with identical titles). When the caller marks the
      name ambiguous, the region joins the title and the two become distinct. */
   const shownPlace = city.ambiguous ? `${place} (${region})` : place;
-  const longName = shownPlace.length > 22;
+  /* The country is no longer in the title. It cost 20 characters, it is not in
+     the query — nobody searches "tiny house in Nettetal, Germany" — and it was
+     pushing the brand past the truncation point. The starting price takes its
+     place: shorter overall, and a figure no competitor's snippet carries. */
+  const ship = DELIVERY_BY_SLUG[city.country.deSlug];
   const title = isDe
-    ? (longName ? `Tiny House in ${shownPlace} | MODUNERA`
-                : `Tiny House in ${shownPlace}, ${country} | Lieferung & Planung | MODUNERA`)
-    : (longName ? `Tiny house in ${shownPlace} | MODUNERA`
-                : `Tiny house in ${shownPlace}, ${country} | Delivery & planning | MODUNERA`);
+    ? `Tiny House in ${shownPlace} ab ${eurDe(FROM_EUR)} € | MODUNERA`
+    : `Tiny house in ${shownPlace} from €${eurEn(FROM_EUR)} | MODUNERA`;
   const longDesc = isDe
-    ? `Tiny House für ${place}: Modelle, individuelle Möbel, Genehmigungsorientierung und Lieferung nach ${region}, ${country}. Projektcheck per WhatsApp.`
-    : `Tiny houses for ${place}: models, bespoke furniture, permit guidance and delivery to ${region}, ${country}. Start with a WhatsApp project check.`;
+    ? `Tiny House für ${place}: acht Modelle ab Werk ${eurDe(FROM_EUR)} €, Lieferung nach ${fuer(country)} ab ${eurDe(ship)} €. Möbel nach Maß, Projektcheck per WhatsApp.`
+    : `Tiny houses for ${place}: eight models from €${eurEn(FROM_EUR)} ex works, delivery to ${country} from €${eurEn(ship)}. Bespoke furniture, WhatsApp project check.`;
   const shortDesc = isDe
-    ? `Tiny House für ${place}: Modelle, Möbel nach Maß, Genehmigungsorientierung und Lieferung. Projektcheck per WhatsApp.`
-    : `Tiny houses for ${place}: models, bespoke furniture, permit guidance and delivery. WhatsApp project check.`;
+    ? `Tiny House für ${place}: acht Modelle ab Werk ${eurDe(FROM_EUR)} €, Lieferung ab ${eurDe(ship)} €. Projektcheck per WhatsApp.`
+    : `Tiny houses for ${place}: eight models from €${eurEn(FROM_EUR)} ex works, delivery from €${eurEn(ship)}. WhatsApp project check.`;
   const description = longDesc.length > 158 ? shortDesc : longDesc;
   const deUrl = canonicalFor(paths.de);
   const enUrl = canonicalFor(paths.en);
@@ -318,8 +353,15 @@ function countryPage(code, market, lang) {
   if (code === "DE") regions = DE_REGIONS.map(([label, slug]) => `<a class="state-card" href="${root}standorte/${slug}/"><span>${isDe ? "Bundesland" : "Federal state"}</span><h3>${esc(label)}</h3><p>${isDe ? "Lokale Seiten, Klima, Lieferung und FAQ" : "Local pages, climate, delivery and FAQ"}</p></a>`).join("");
   else regions = market.regions.map((region) => `<a class="state-card" href="${root}${isDe ? `standorte/${country.locationSlug}/${region.slug}/` : `en/locations/${country.enSlug}/${region.slug}/`}"><span>${region.cities.length} ${isDe ? "Orte" : "places"}</span><h3>${esc(region.display)}</h3><p>${isDe ? "Regionale Planung & Projektcheck" : "Regional planning & project check"}</p></a>`).join("");
   const count = code === "DE" ? "7.423+" : market.count.toLocaleString(isDe ? "de-DE" : "en-GB");
-  const title = isDe ? `Tiny House ${country.de}: kaufen, liefern & genehmigen | MODUNERA` : `Tiny houses in ${country.en}: delivery, permits & custom build | MODUNERA`;
-  const description = isDe ? `Premium Tiny Houses für ${country.de}: eigene Produktion, acht Modelle, individuelle Möbel, regionale Seiten, Genehmigungsorientierung und Transportplanung.` : `Premium tiny houses for ${country.en}: own production, eight models, bespoke furniture, regional pages, permit guidance and transport planning.`;
+  /* Same reasoning as the location pages: /laender/daenemark/ sat at position
+     7.7 with a 5.0% click-through on 499 impressions. The old description named
+     six things and quantified none of them. The delivery figure is per country,
+     which is the one number a reader cannot get from any rival snippet. */
+  const shipHere = PRICING.delivery[code]?.eur;
+  const title = isDe ? `Tiny House ${country.de} ab ${eurDe(FROM_EUR)} € | MODUNERA` : `Tiny houses in ${country.en} from €${eurEn(FROM_EUR)} | MODUNERA`;
+  const description = isDe
+    ? `Tiny Houses für ${fuer(country.de)}: acht Modelle ab Werk ${eurDe(FROM_EUR)} €, Lieferung ab ${eurDe(shipHere)} €. Möbel nach Maß, Genehmigungsorientierung, Projektcheck per WhatsApp.`
+    : `Tiny houses for ${country.en}: eight models from €${eurEn(FROM_EUR)} ex works, delivery from €${eurEn(shipHere)}. Bespoke furniture, permit guidance, WhatsApp project check.`;
   const guide = isDe ? `blog/europa/tiny-house-${country.deSlug}-genehmigung/` : `en/guides/tiny-house-${country.enSlug}-permits/`;
   const message = isDe ? `Hallo MODUNERA, ich plane ein Tiny House in ${country.de}. Ort/Region: __. Nutzung: __. Personen: __. Budget: __. Bitte senden Sie mir eine Ersteinschätzung.` : `Hello MODUNERA, I am planning a tiny house in ${country.en}. Place/region: __. Use: __. Occupants: __. Budget: __. Please send an initial assessment.`;
   return head({ file, lang, title, description, image: country.image, alternateDe: canonicalFor(isDe ? file : counterpart), alternateEn: canonicalFor(isDe ? counterpart : file), schema: [{ "@context": "https://schema.org", "@type": "WebPage", name: title, url: canonicalFor(file), description, dateModified: UPDATED, inLanguage: isDe ? "de-DE" : "en" }, faqSchema(faq)] }) + nav(root, lang) + `<main id="main"><header class="location-hero country-hero"><img src="${root}assets/images/gallery/${country.image}" alt="${esc(title)}"><div class="location-hero-overlay"></div><div class="container location-hero-content"><div class="breadcrumbs"><a href="${root}${isDe ? "laender/" : "en/countries/"}">${isDe ? "Länder" : "Countries"}</a> · ${esc(name)}</div><span class="hero-kicker">MODUNERA · ${esc(name)}</span><h1>${isDe ? `Tiny Houses für ${esc(name)}` : `Tiny houses for ${esc(name)}`}</h1><p>${isDe ? "Nach eigener Spezifikation gefertigt: acht Tiny-House-Modelle, individuelle Möbel, strukturierte Genehmigungsorientierung und Lieferung je Projekt." : "Direct from our own production: eight tiny-house models, bespoke furniture, structured permit guidance and delivery quoted per project."}</p><div class="hero-actions"><a class="btn btn-primary" href="${waLink(message)}" target="_blank" rel="noopener">${isDe ? "Schnellangebot per WhatsApp" : "Fast quote via WhatsApp"}</a><a class="btn btn-light" href="${root}konfigurator/">${isDe ? "Tiny konfigurieren" : "Configure a tiny house"}</a></div></div></header><section class="section section-tight"><div class="container"><div class="data-strip"><div><span>${isDe ? "Lokale Abdeckung" : "Local coverage"}</span><strong>${count} ${isDe ? "Seiten" : "pages"}</strong></div><div><span>${isDe ? "Modelle" : "Models"}</span><strong>MD 1–MD 8</strong></div><div><span>${isDe ? "Produktion" : "Production"}</span><strong>Türkiye</strong></div><div><span>${isDe ? "Direktkontakt" : "Direct contact"}</span><strong>WhatsApp</strong></div></div><div class="answer-box"><strong>${isDe ? "Direkte Antwort" : "Direct answer"}</strong><p>${isDe ? `MODUNERA liefert Tiny Houses nach ${country.de}, wenn Modell, Route, Dokumente, Zufahrt und Entladung freigegeben sind. Der Standort muss vor Bestellung mit der zuständigen Behörde geklärt werden; wir liefern technische Projektunterlagen, ersetzen aber keine lokale Rechts- oder Genehmigungsberatung.` : `MODUNERA delivers tiny houses to ${country.en} once the model, route, documents, access and unloading are approved. The site must be checked with the competent authority before ordering; we provide project documents but do not replace local legal or permit advice.`}</p></div></div></section><section class="section"><div class="container"><div class="section-header"><div><div class="eyebrow">${isDe ? "Warum MODUNERA" : "Why MODUNERA"}</div><h2>${isDe ? "Tiny-House-Spezialisierung mit breiter Fertigungskompetenz." : "Tiny-house specialisation backed by broad manufacturing capability."}</h2></div><p>${isDe ? "Tiny Houses bleiben unser Hauptgeschäft. Modulbau, Stahlkonstruktionen, Containerbau, Bungalows und Möbel nach Maß erweitern die Möglichkeiten für private und gewerbliche Projekte." : "Tiny houses remain our core business. Modular buildings, steel structures, containers, bungalows and bespoke furniture extend the possibilities for private and commercial projects."}</p></div><div class="benefit-grid"><div class="benefit"><span class="benefit-number">01</span><h3>${isDe ? "Acht Ausgangsmodelle" : "Eight base models"}</h3><p>${isDe ? "Schneller Einstieg ohne Individualisierung auszuschließen." : "A faster starting point without excluding customisation."}</p></div><div class="benefit"><span class="benefit-number">02</span><h3>${isDe ? "Eigene Möbel" : "In-house furniture"}</h3><p>${isDe ? "Einbauten werden zusammen mit Grundriss und Technik geplant." : "Built-ins are planned together with the layout and services."}</p></div><div class="benefit"><span class="benefit-number">03</span><h3>${isDe ? "Digitaler Projektstart" : "Digital project start"}</h3><p>${isDe ? "Konfigurator, Standortseiten und WhatsApp verkürzen die Erstklärung." : "Configurator, location pages and WhatsApp shorten the initial qualification."}</p></div><div class="benefit"><span class="benefit-number">04</span><h3>${isDe ? "Europa-Logistik" : "European logistics"}</h3><p>${isDe ? "Straße, Tieflader und kombinierte Fähr-/Ro-Ro-Routen werden verglichen." : "Road, low-loader and combined ferry/Ro-Ro routes are compared."}</p></div></div></div></section><section class="section section-dark"><div class="container wide-feature"><div class="visual"><img src="${root}assets/images/gallery/mc2-kitchen.webp" alt="MODUNERA Tiny House" loading="lazy"></div><div class="wide-copy"><div class="eyebrow">${isDe ? "Rechtliche Orientierung" : "Regulatory orientation"}</div><h2>${isDe ? `Was in ${esc(country.de)} zuerst zu klären ist.` : `What to check first in ${esc(country.en)}.`}</h2><p>${esc(isDe ? country.legalDe : country.legalEn)}</p><a class="btn btn-sand" href="${root}${guide}">${isDe ? "Länderleitfaden lesen →" : "Read country guide →"}</a><a class="source-link" href="${country.source}" target="_blank" rel="noopener">${isDe ? "Amtliche Quelle" : "Official source"} ↗</a></div></div></section><section class="section section-soft"><div class="container"><div class="section-header"><div><div class="eyebrow">${isDe ? country.regionDe : country.regionEn}</div><h2>${isDe ? "Ort oder Region auswählen." : "Choose a place or region."}</h2></div><p>${isDe ? "Lokale Seiten bündeln Suchintention, Klima, Nutzung, Genehmigung und Lieferung – ohne eine behördliche Freigabe vorzutäuschen." : "Local pages bring together search intent, climate, use, permission and delivery without implying authority approval."}</p></div><div class="state-grid">${regions}</div></div></section><section class="section"><div class="container"><div class="section-header"><div><div class="eyebrow">FAQ · ${esc(name)}</div><h2>${isDe ? "Schnelle Antworten, klare Grenzen." : "Fast answers, clear limits."}</h2></div></div><div class="faq-list">${faqMarkup(faq)}</div></div></section></main>` + footer(root, lang);
