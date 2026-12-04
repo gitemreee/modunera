@@ -1,0 +1,276 @@
+{
+  "_kaynak": {
+    "envelope.length_mm": "data/models.json -> length alanı. GERÇEK VERİ.",
+    "envelope.width_mm": "Model sayfalarındaki Schema.org Breite = 2,55 m. GERÇEK VERİ (karayolu taşıma standardı).",
+    "wall_mm": "TAHMİN. REQUIRED-BUSINESS-INPUTS.md §3 'Build-ups, material classes and thicknesses' hâlâ açık.",
+    "levels.*": "TAHMİN. assets/images/gallery/mc*-{living,loft,interior}.webp render'larından OKUNDU, ölçülmedi. Perspektif render'dan oda derinliği ölçülemez.",
+    "_uyari": "confirmed:false olan hiçbir model yayınlanmaz. Sahibi sayıları onaylayana kadar bu dosya yalnızca taslak üretir.",
+    "loft_alani": "Loft alanı BİLEREK yazılmadı. Brüt taban 4,58 × 2,31 m, ama WoFlV §4'e göre 1 m altı tavan sayılmaz, 1–2 m arası %50 sayılır. Tavan yüksekliği verisi yok — REQUIRED-BUSINESS-INPUTS.md §3."
+  },
+  "languages": [
+    "de",
+    "en",
+    "nl",
+    "da",
+    "fr"
+  ],
+  "strings": {
+    "envelope": {
+      "de": "Außenmaß",
+      "en": "External size",
+      "nl": "Buitenmaat",
+      "da": "Udvendigt mål",
+      "fr": "Dimensions hors-tout"
+    },
+    "wall": {
+      "de": "Wandstärke",
+      "en": "Wall thickness",
+      "nl": "Wanddikte",
+      "da": "Vægtykkelse",
+      "fr": "Épaisseur de mur"
+    },
+    "draft": {
+      "de": "VORABENTWURF — Maße nicht freigegeben, nicht zur Bestellung",
+      "en": "DRAFT — dimensions not approved, not for ordering",
+      "nl": "CONCEPT — maten niet goedgekeurd, niet om te bestellen",
+      "da": "UDKAST — mål ikke godkendt, ikke til bestilling",
+      "fr": "AVANT-PROJET — cotes non approuvées, pas pour commande"
+    }
+  },
+  "models": [
+    {
+      "id": "md-1",
+      "name": "MD 1",
+      "variant": "8,00 m",
+      "confirmed": false,
+      "envelope": {
+        "length_mm": 8000,
+        "width_mm": 2550
+      },
+      "wall_mm": 120,
+      "levels": [
+        {
+          "id": "eg",
+          "label": {
+            "de": "Erdgeschoss",
+            "en": "Ground floor",
+            "nl": "Begane grond",
+            "da": "Stueplan",
+            "fr": "Rez-de-chaussée"
+          },
+          "partitions": [
+            {
+              "axis": "v",
+              "at": 5340,
+              "from": 120,
+              "to": 2430,
+              "thickness_mm": 80
+            },
+            {
+              "axis": "h",
+              "at": 910,
+              "from": 5340,
+              "to": 7880,
+              "thickness_mm": 80
+            }
+          ],
+          "fixtures": [
+            {
+              "x": 3400,
+              "y": 120,
+              "w": 1900,
+              "h": 600,
+              "label": {
+                "de": "Küchenzeile",
+                "en": "Kitchen run",
+                "nl": "Keukenblok",
+                "da": "Køkkenbord",
+                "fr": "Bloc cuisine"
+              }
+            },
+            {
+              "x": 5420,
+              "y": 170,
+              "w": 2000,
+              "h": 690,
+              "steps": 7,
+              "label": {
+                "de": "Treppe",
+                "en": "Stairs",
+                "nl": "Trap",
+                "da": "Trappe",
+                "fr": "Escalier"
+              }
+            },
+            {
+              "x": 5420,
+              "y": 960,
+              "w": 900,
+              "h": 900,
+              "rx": 40,
+              "label": {
+                "de": "Dusche",
+                "en": "Shower",
+                "nl": "Douche",
+                "da": "Bruser",
+                "fr": "Douche"
+              }
+            }
+          ],
+          "openings": [
+            {
+              "type": "window",
+              "face": "v",
+              "x": 60.0,
+              "y": 760,
+              "width": 1000
+            },
+            {
+              "type": "sliding",
+              "face": "h",
+              "x": 900,
+              "y": 2490.0,
+              "width": 2000
+            },
+            {
+              "type": "window",
+              "face": "h",
+              "x": 3600,
+              "y": 60.0,
+              "width": 1300
+            },
+            {
+              "type": "window",
+              "face": "h",
+              "x": 6400,
+              "y": 2490.0,
+              "width": 700
+            }
+          ],
+          "rooms": [
+            {
+              "x": 120,
+              "y": 120,
+              "w": 5220,
+              "h": 2310,
+              "label": {
+                "de": "Wohnen / Kochen",
+                "en": "Living / kitchen",
+                "nl": "Wonen / koken",
+                "da": "Ophold / køkken",
+                "fr": "Séjour / cuisine"
+              }
+            },
+            {
+              "x": 5340,
+              "y": 910,
+              "w": 2540,
+              "h": 1520,
+              "label": {
+                "de": "Bad",
+                "en": "Bath",
+                "nl": "Badkamer",
+                "da": "Bad",
+                "fr": "Salle d'eau"
+              }
+            }
+          ]
+        },
+        {
+          "id": "loft",
+          "label": {
+            "de": "Galerie / Loft",
+            "en": "Loft",
+            "nl": "Vide / loft",
+            "da": "Hems",
+            "fr": "Mezzanine"
+          },
+          "partitions": [
+            {
+              "axis": "v",
+              "at": 3300,
+              "from": 120,
+              "to": 2430,
+              "thickness_mm": 60
+            }
+          ],
+          "fixtures": [
+            {
+              "x": 4100,
+              "y": 400,
+              "w": 2000,
+              "h": 1600,
+              "rx": 60,
+              "label": {
+                "de": "Bett 160 × 200",
+                "en": "Bed 160 × 200",
+                "nl": "Bed 160 × 200",
+                "da": "Seng 160 × 200",
+                "fr": "Lit 160 × 200"
+              }
+            },
+            {
+              "x": 6400,
+              "y": 300,
+              "w": 700,
+              "h": 1800,
+              "label": {
+                "de": "Schrank",
+                "en": "Wardrobe",
+                "nl": "Kast",
+                "da": "Skab",
+                "fr": "Penderie"
+              }
+            }
+          ],
+          "openings": [
+            {
+              "type": "window",
+              "face": "h",
+              "x": 4300,
+              "y": 60.0,
+              "width": 1400
+            },
+            {
+              "type": "window",
+              "face": "h",
+              "x": 4300,
+              "y": 2490.0,
+              "width": 1400
+            }
+          ],
+          "rooms": [
+            {
+              "x": 120,
+              "y": 120,
+              "w": 3180,
+              "h": 2310,
+              "label": {
+                "de": "Luftraum über Wohnen",
+                "en": "Void over living",
+                "nl": "Vide boven wonen",
+                "da": "Luftrum over ophold",
+                "fr": "Vide sur séjour"
+              }
+            },
+            {
+              "x": 3300,
+              "y": 120,
+              "w": 4580,
+              "h": 2310,
+              "no_area": true,
+              "label": {
+                "de": "Schlafgalerie",
+                "en": "Sleeping loft",
+                "nl": "Slaapvide",
+                "da": "Sovehems",
+                "fr": "Mezzanine nuit"
+              },
+              "label_at": "bottom"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
