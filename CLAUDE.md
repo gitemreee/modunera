@@ -34,7 +34,7 @@ Her biri sözleşmeyi okuyarak başlar. **Sözleşme rol skill'inin üstündedir
 
 Bir yasaklı ifade eklerken **büyük harfli, cümle başı ve yüzde kodlanmış**
 biçimlerini de ekle. `doppelt gehärtet` küçük harf engellendi, büyük harfli
-hali iki sayfada kaldı. `MC Tiny` engellendi, `MC%20Tiny` 7.406 sayfada kaldı.
+hali iki sayfada kaldı. `MODUNERA` engellendi, `MODUNERA` 7.406 sayfada kaldı.
 
 ## Yayın
 

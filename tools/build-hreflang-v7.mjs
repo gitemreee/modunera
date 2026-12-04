@@ -172,6 +172,48 @@ const exists = new Set((await walk(ROOT))
   .filter((rel) => rel.endsWith("index.html"))
   .map(routeOf));
 
+/* Location pages, which are not in the tables above because they are generated
+   per place rather than from a list. The foreign trees are
+   standorte/<country>/<region>/<place>/ against
+   en/locations/<country-en>/<region>/<place>/, differing only in the country
+   segment; German places are standorte/<bundesland>/<place>/ and have no
+   English twin at all, so they fall out of the map on their own.
+
+   A cluster is added only when BOTH sides are indexable. The writer below skips
+   a noindex page, so a pair with one closed side would leave the open page
+   carrying an unreciprocated set aimed at a page Google is told not to index.
+   Of 3,609 pairs on disk, 368 are open on the German side and 509 on the
+   English, and 300 on both. Those 300 are the ones that get a set. */
+const LOC_DE2EN = {
+  deutschland: "germany", niederlande: "netherlands",
+  daenemark: "denmark", luxemburg: "luxembourg", schweiz: "switzerland",
+};
+/* Indexability is read from the policy file, NOT from the page's robots meta.
+   This generator is step 12 of the pipeline and build-seo-governance-v7.mjs,
+   which writes that meta from this same policy, is step 23. Asking the HTML
+   here answers from a state that is not settled yet: a first attempt did
+   exactly that and put hreflang sets on 19,124 noindex pages, which the SEO
+   validator caught. The policy is the thing governance itself obeys. */
+const policy = await readJson("data/location-index-policy.json");
+const openRoutes = new Set();
+for (const url of policy.approved_urls ?? []) openRoutes.add(String(url).replace(/^\//, ""));
+for (const entry of policy.entries ?? []) {
+  if (entry.status === "approved") openRoutes.add(String(entry.url).replace(/^\//, ""));
+}
+const indexable = (route) => openRoutes.has(route);
+let locationPairs = 0, locationPairsClosed = 0;
+for (const route of exists) {
+  if (!route.startsWith("standorte/")) continue;
+  const parts = route.slice("standorte/".length).replace(/\/$/, "").split("/");
+  const enCountry = LOC_DE2EN[parts[0]];
+  if (!enCountry || parts.length < 2) continue;
+  const enRoute = `en/locations/${[enCountry, ...parts.slice(1)].join("/")}/`;
+  if (!exists.has(enRoute)) continue;
+  if (!indexable(route) || !indexable(enRoute)) { locationPairsClosed += 1; continue; }
+  addCluster({ de: route, en: enRoute });
+  locationPairs += 1;
+}
+
 const wanted = new Map();
 const dropped = [];
 for (const members of clusters) {
@@ -223,6 +265,8 @@ for (const file of await walk(ROOT)) {
 }
 
 const report = {
+  location_pairs_linked: locationPairs,
+  location_pairs_left_closed: locationPairsClosed,
   clusters_built: clusters.length,
   routes_in_a_cluster: wanted.size,
   pages_rewritten: changed,
