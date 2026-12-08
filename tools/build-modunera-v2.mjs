@@ -2075,15 +2075,15 @@ async function rewriteBrand() {
 /* The cookie notice on 7,545 pages called the site "diese Demo" — written by the
    legacy tools/generate_scale_v3.py, which is no longer in the pipeline, so the
    wording persisted in committed HTML. It is not a demo and saying so on every
-   page is a trust problem, not a wording problem. The text is also now accurate:
-   no analytics service is configured in assets/js/integration-config.json, so
-   none loads regardless of the choice made here. */
+   page is a trust problem, not a wording problem. The text names the one service
+   that "all" switches on — Google Ads conversion tracking, configured in
+   assets/js/integration-config.json — and must change if that list changes. */
 const COOKIE_NOTICE = {
-  de: ["Ihre Privatsphäre", "Wir speichern nur Ihre Auswahl lokal in Ihrem Browser. Analyse- und Marketingdienste sind nicht aktiv.", "Nur notwendig", "Alle akzeptieren"],
-  en: ["Your privacy", "We store only your choice, locally in your browser. No analytics or marketing services are active.", "Necessary only", "Accept all"],
-  nl: ["Uw privacy", "Wij bewaren alleen uw keuze, lokaal in uw browser. Er zijn geen analyse- of marketingdiensten actief.", "Alleen noodzakelijk", "Alles accepteren"],
-  da: ["Dit privatliv", "Vi gemmer kun dit valg, lokalt i din browser. Der er ingen analyse- eller marketingtjenester aktive.", "Kun nødvendige", "Accepter alle"],
-  fr: ["Votre vie privée", "Nous ne conservons que votre choix, localement dans votre navigateur. Aucun service d'analyse ou de marketing n'est actif.", "Nécessaires uniquement", "Tout accepter"],
+  de: ["Ihre Privatsphäre", "Mit „Alle akzeptieren“ erlauben Sie Google Ads Conversion-Tracking: Google erfährt, ob eine Anfrage über eine Anzeige kam. Mit „Nur notwendig“ wird nichts geladen.", "Nur notwendig", "Alle akzeptieren"],
+  en: ["Your privacy", "\"Accept all\" allows Google Ads conversion tracking: Google learns whether an enquiry came through an ad. With \"Necessary only\" nothing is loaded.", "Necessary only", "Accept all"],
+  nl: ["Uw privacy", "Met „Alles accepteren” staat u Google Ads-conversietracking toe: Google ziet of een aanvraag via een advertentie kwam. Met „Alleen noodzakelijk” wordt niets geladen.", "Alleen noodzakelijk", "Alles accepteren"],
+  da: ["Dit privatliv", "Med „Accepter alle“ tillader du Google Ads-konverteringssporing: Google ser, om en forespørgsel kom via en annonce. Med „Kun nødvendige“ indlæses intet.", "Kun nødvendige", "Accepter alle"],
+  fr: ["Votre vie privée", "« Tout accepter » autorise le suivi des conversions Google Ads : Google sait si une demande provient d'une annonce. Avec « Nécessaires uniquement », rien n'est chargé.", "Nécessaires uniquement", "Tout accepter"],
 };
 
 async function rewriteCookieNotice() {
