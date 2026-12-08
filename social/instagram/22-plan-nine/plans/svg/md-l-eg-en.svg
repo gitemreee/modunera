@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1440 -1700 11260 8820" width="100%" role="img"
+     aria-label="MODUNERA L Ground floor">
+  <title>MODUNERA L — Ground floor</title>
+  
+  <g>
+    <path d="M 0 0 L 9000 0 L 9000 7000 L 6450 7000 L 6450 2550 L 0 2550 Z" fill="#2E4733"/>
+    <path d="M 120 120 L 8880 120 L 8880 6880 L 6570 6880 L 6570 2430 L 120 2430 Z" fill="#F5F5F5"/>
+    <rect x="6570" y="2470" width="1370" height="80" fill="#2E4733"/>
+    <rect x="7900" y="2510" width="80" height="1680" fill="#2E4733"/>
+    <rect x="6570" y="4150" width="2310" height="80" fill="#2E4733"/>
+    <rect x="4100" y="120" width="2200" height="600" rx="0" fill="#D0D6C5" stroke="#3A5A40" stroke-width="10"/>
+    <text x="5200" y="497" font-size="220" fill="#3A5A40" text-anchor="middle" font-family="system-ui,sans-serif">Kitchen run</text>
+    <rect x="6670" y="2650" width="900" height="900" rx="40" fill="#D0D6C5" stroke="#3A5A40" stroke-width="10"/>
+    <rect x="6750" y="4600" width="1600" height="2000" rx="60" fill="#D0D6C5" stroke="#3A5A40" stroke-width="10"/>
+    <rect x="1000" y="2430" width="2000" height="120" fill="#F5F5F5"/>
+    <rect x="1000" y="2428.56" width="1000" height="38.4" fill="#D0D6C5" stroke="#3A5A40" stroke-width="8"/>
+    <rect x="2000" y="2513.04" width="1000" height="38.4" fill="#D0D6C5" stroke="#3A5A40" stroke-width="8"/>
+    <rect x="0" y="900" width="120" height="1000" fill="#F5F5F5" stroke="none"/>
+    <line x1="0" y1="900" x2="0" y2="1900" stroke="#2E4733" stroke-width="8"/>
+    <line x1="60" y1="900" x2="60" y2="1900" stroke="#2E4733" stroke-width="8"/>
+    <line x1="120" y1="900" x2="120" y2="1900" stroke="#2E4733" stroke-width="8"/>
+    <rect x="4300" y="0" width="1400" height="120" fill="#F5F5F5" stroke="none"/>
+    <line x1="4300" y1="0" x2="5700" y2="0" stroke="#2E4733" stroke-width="8"/>
+    <line x1="4300" y1="60" x2="5700" y2="60" stroke="#2E4733" stroke-width="8"/>
+    <line x1="4300" y1="120" x2="5700" y2="120" stroke="#2E4733" stroke-width="8"/>
+    <path d="M 7940 2700 L 7240 2700 A 700 700 0 0 0 7940 3400" fill="none" stroke="#3A5A40" stroke-width="8"/>
+    <path d="M 8100 4190 L 8100 4990 A 800 800 0 0 0 8900 4190" fill="none" stroke="#3A5A40" stroke-width="8"/>
+    <rect x="7200" y="6880" width="1400" height="120" fill="#F5F5F5" stroke="none"/>
+    <line x1="7200" y1="6880" x2="8600" y2="6880" stroke="#2E4733" stroke-width="8"/>
+    <line x1="7200" y1="6940" x2="8600" y2="6940" stroke="#2E4733" stroke-width="8"/>
+    <line x1="7200" y1="7000" x2="8600" y2="7000" stroke="#2E4733" stroke-width="8"/>
+    <text x="4500" y="1275" font-size="300" fill="#2E4733" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600">Living / kitchen / dining</text>
+    <text x="4500" y="1620" font-size="220" fill="#4A5748" text-anchor="middle" font-family="system-ui,sans-serif">20,2 m²</text>
+    <text x="7358" y="3619" font-size="300" fill="#2E4733" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600">Bath</text>
+    <text x="7358" y="3964" font-size="220" fill="#4A5748" text-anchor="middle" font-family="system-ui,sans-serif">2,2 m²</text>
+    <text x="8130" y="6349" font-size="300" fill="#2E4733" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600">Bedroom</text>
+    <text x="8130" y="6694" font-size="220" fill="#4A5748" text-anchor="middle" font-family="system-ui,sans-serif">6,1 m²</text>
+    <text x="8430" y="3310" font-size="300" fill="#2E4733" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600">Hall</text>
+    
+  </g>
+  <g>
+    <line x1="0" y1="-260" x2="0" y2="-372" stroke="#4A5748" stroke-width="7"/>
+    <line x1="7940" y1="-260" x2="7940" y2="-372" stroke="#4A5748" stroke-width="7"/>
+    <line x1="0" y1="-260" x2="7940" y2="-260" stroke="#4A5748" stroke-width="7"/>
+    <line x1="-35" y1="-295" x2="35" y2="-225" stroke="#4A5748" stroke-width="7"/>
+    <line x1="7905" y1="-295" x2="7975" y2="-225" stroke="#4A5748" stroke-width="7"/>
+    <text x="3970" y="-370" font-size="240" fill="#4A5748" text-anchor="middle" font-family="system-ui,sans-serif">7,94 m</text>
+    <line x1="7940" y1="-260" x2="7940" y2="-372" stroke="#4A5748" stroke-width="7"/>
+    <line x1="9000" y1="-260" x2="9000" y2="-372" stroke="#4A5748" stroke-width="7"/>
+    <line x1="7940" y1="-260" x2="9000" y2="-260" stroke="#4A5748" stroke-width="7"/>
+    <line x1="7905" y1="-295" x2="7975" y2="-225" stroke="#4A5748" stroke-width="7"/>
+    <line x1="8965" y1="-295" x2="9035" y2="-225" stroke="#4A5748" stroke-width="7"/>
+    <text x="8470" y="-370" font-size="240" fill="#4A5748" text-anchor="middle" font-family="system-ui,sans-serif">1,06 m</text>
+    <line x1="0" y1="-1296" x2="0" y2="-1408" stroke="#4A5748" stroke-width="7"/>
+    <line x1="9000" y1="-1296" x2="9000" y2="-1408" stroke="#4A5748" stroke-width="7"/>
+    <line x1="0" y1="-1296" x2="9000" y2="-1296" stroke="#4A5748" stroke-width="7"/>
+    <line x1="-35" y1="-1331" x2="35" y2="-1261" stroke="#4A5748" stroke-width="7"/>
+    <line x1="8965" y1="-1331" x2="9035" y2="-1261" stroke="#4A5748" stroke-width="7"/>
+    <text x="4500" y="-1406" font-size="240" fill="#4A5748" text-anchor="middle" font-family="system-ui,sans-serif">9,00 m</text>
+    <line x1="-768" y1="0" x2="-656" y2="0" stroke="#4A5748" stroke-width="7"/>
+    <line x1="-768" y1="2550" x2="-656" y2="2550" stroke="#4A5748" stroke-width="7"/>
+    <line x1="-768" y1="0" x2="-768" y2="2550" stroke="#4A5748" stroke-width="7"/>
+    <line x1="-803" y1="-35" x2="-733" y2="35" stroke="#4A5748" stroke-width="7"/>
+    <line x1="-803" y1="2515" x2="-733" y2="2585" stroke="#4A5748" stroke-width="7"/>
+    <text x="-768" y="1165" font-size="240" fill="#4A5748" text-anchor="middle" font-family="system-ui,sans-serif" transform="rotate(-90 -768 1275)">2,55 m</text>
+    <line x1="9600" y1="0" x2="9488" y2="0" stroke="#4A5748" stroke-width="7"/>
+    <line x1="9600" y1="7000" x2="9488" y2="7000" stroke="#4A5748" stroke-width="7"/>
+    <line x1="9600" y1="0" x2="9600" y2="7000" stroke="#4A5748" stroke-width="7"/>
+    <line x1="9565" y1="-35" x2="9635" y2="35" stroke="#4A5748" stroke-width="7"/>
+    <line x1="9565" y1="6965" x2="9635" y2="7035" stroke="#4A5748" stroke-width="7"/>
+    <text x="9600" y="3390" font-size="240" fill="#4A5748" text-anchor="middle" font-family="system-ui,sans-serif" transform="rotate(-90 9600 3500)">7,00 m</text>
+  </g>
+  
+</svg>

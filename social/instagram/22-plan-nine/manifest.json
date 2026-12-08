@@ -1,0 +1,109 @@
+{
+  "set": "plan nine — five floor plans on one standard",
+  "arrangement": "3x3 checkerboard; a card never touches a card",
+  "posting_order": "publish 9 first and 1 last, so 1 lands top left",
+  "sources": "data/floor-plans.json via tools/build-floor-plans.mjs --bare",
+  "figures": "2,55 m wide, 4,00 m high, 7/8/9/10 m and the L: the owner's standard, given 2026-12-08. No price, lead time or loft area.",
+  "posts": [
+    {
+      "n": 1,
+      "role": "picture",
+      "template": "plan",
+      "file": "post-1.jpg",
+      "why": "The shortest length opens the set: everything a household needs in seven metres, which is the plan people assume cannot work.",
+      "ground": "#F5F5F5",
+      "type": "#97311A",
+      "contrast": 6.95,
+      "plan": "md-7m",
+      "room_name_px": 25.5
+    },
+    {
+      "n": 2,
+      "role": "card",
+      "template": "card",
+      "file": "post-2.jpg",
+      "why": "The idea of the set in four words. The shell is fixed and the inside is drawn to it — which is how the range is actually built.",
+      "ground": "#2E4733",
+      "type": "#FFFFFF",
+      "contrast": 10.17
+    },
+    {
+      "n": 3,
+      "role": "picture",
+      "template": "plan",
+      "file": "post-3.jpg",
+      "why": "One metre more goes to the living space, not to a second room.",
+      "ground": "#F5F5F5",
+      "type": "#97311A",
+      "contrast": 6.95,
+      "plan": "md-8m",
+      "room_name_px": 25.5
+    },
+    {
+      "n": 4,
+      "role": "card",
+      "template": "numeral",
+      "file": "post-4.jpg",
+      "why": "The width is the one number every plan shares, and it is the road-transport width — the reason the house can arrive on a truck.",
+      "ground": "#3A5A40",
+      "type": "#FFFFFF",
+      "contrast": 7.73
+    },
+    {
+      "n": 5,
+      "role": "picture",
+      "template": "plan",
+      "file": "post-5.jpg",
+      "why": "The centre tile is the plan unlike the others: two modules at a right angle, a bedroom you do not climb to.",
+      "ground": "#F5F5F5",
+      "type": "#97311A",
+      "contrast": 6.95,
+      "plan": "md-l",
+      "room_name_px": 25.8
+    },
+    {
+      "n": 6,
+      "role": "card",
+      "template": "numeral",
+      "file": "post-6.jpg",
+      "why": "The height that makes a loft possible. The card stops at the height: what the loft gives in usable area is not claimed.",
+      "ground": "#97311A",
+      "type": "#FFFFFF",
+      "contrast": 7.58
+    },
+    {
+      "n": 7,
+      "role": "picture",
+      "template": "plan",
+      "file": "post-7.jpg",
+      "why": "The longest open plan in the range: kitchen, living, bath and stair in one line.",
+      "ground": "#F5F5F5",
+      "type": "#97311A",
+      "contrast": 6.95,
+      "plan": "md-9m",
+      "room_name_px": 25.5
+    },
+    {
+      "n": 8,
+      "role": "card",
+      "template": "card",
+      "file": "post-8.jpg",
+      "why": "The question the set exists to start. The answer happens on WhatsApp, which is where the caption sends it.",
+      "ground": "#232426",
+      "type": "#FFFFFF",
+      "contrast": 15.53
+    },
+    {
+      "n": 9,
+      "role": "picture",
+      "template": "plan",
+      "file": "post-9.jpg",
+      "why": "At ten metres the extra length becomes a separate ground-floor bedroom rather than a bigger room.",
+      "ground": "#F5F5F5",
+      "type": "#97311A",
+      "contrast": 6.95,
+      "plan": "md-10m",
+      "room_name_px": 24.5
+    }
+  ]
+}

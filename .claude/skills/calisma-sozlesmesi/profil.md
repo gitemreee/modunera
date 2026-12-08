@@ -42,6 +42,21 @@ Emre. Çalışma dili **Türkçe** — bütün raporlar, sorular ve açıklamala
 - `.github/workflows/` içinde üç iş: `build-modunera.yml`,
   `daily-post.yml`, `market-intelligence.yml`. Commit'leyen: `modunera-daily`.
 
+### Standart kabuk — sahibinden, 2026-12-08
+
+| | |
+|---|---|
+| Genişlik | **2,55 m** — her model |
+| Yükseklik | **4,00 m** — her model |
+| Uzunluklar | **7 / 8 / 9 / 10 m** |
+| L modeli | Aynı standartta iki modül, dik açıyla |
+| İç ölçüler | Sahipte **yok**. Planlar MODUNERA tasarımı, "Grundrissvariante" olarak etiketli |
+
+**Açık çelişki:** `data/models.json` MD 1 ve MD 3 için "8,00 oder 9,70 m" diyor,
+ve yayınlanmış interior-nine setinin 4. postu "9,70 METRES" gösteriyor. Sahibin
+listesinde 9,70 m yok. Sahibine soruldu; cevap gelene kadar 9,70 yeni içerikte
+kullanılmaz.
+
 ### Marka kuralları
 
 - **Mevcut MODUNERA logosu kullanılır.** Agoma tarzı logo denemesi

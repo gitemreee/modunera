@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1440 -1700 8860 4370" width="100%" role="img"
+     aria-label="MODUNERA 7,00 m Loft">
+  <title>MODUNERA 7,00 m — Loft</title>
+  
+  <g>
+    <rect x="0" y="0" width="7000" height="2550" fill="#2E4733"/>
+    <rect x="120" y="120" width="6760" height="2310" fill="#F5F5F5"/>
+    <rect x="3570" y="120" width="60" height="2310" fill="#2E4733"/>
+    <rect x="4300" y="355" width="2000" height="1600" rx="60" fill="#D0D6C5" stroke="#3A5A40" stroke-width="10"/>
+    <text x="5300" y="1232" font-size="220" fill="#3A5A40" text-anchor="middle" font-family="system-ui,sans-serif">Bed 160 × 200</text>
+    <rect x="4500" y="0" width="1400" height="120" fill="#F5F5F5" stroke="none"/>
+    <line x1="4500" y1="0" x2="5900" y2="0" stroke="#2E4733" stroke-width="8"/>
+    <line x1="4500" y1="60" x2="5900" y2="60" stroke="#2E4733" stroke-width="8"/>
+    <line x1="4500" y1="120" x2="5900" y2="120" stroke="#2E4733" stroke-width="8"/>
+    <rect x="4500" y="2430" width="1400" height="120" fill="#F5F5F5" stroke="none"/>
+    <line x1="4500" y1="2430" x2="5900" y2="2430" stroke="#2E4733" stroke-width="8"/>
+    <line x1="4500" y1="2490" x2="5900" y2="2490" stroke="#2E4733" stroke-width="8"/>
+    <line x1="4500" y1="2550" x2="5900" y2="2550" stroke="#2E4733" stroke-width="8"/>
+    <text x="1860" y="1275" font-size="300" fill="#2E4733" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600">Void over living</text>
+    <text x="1860" y="1620" font-size="220" fill="#4A5748" text-anchor="middle" font-family="system-ui,sans-serif">8,0 m²</text>
+    <text x="5240" y="2235" font-size="300" fill="#2E4733" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600">Sleeping loft</text>
+    
+  </g>
+  <g>
+    <line x1="0" y1="-260" x2="0" y2="-372" stroke="#4A5748" stroke-width="7"/>
+    <line x1="3600" y1="-260" x2="3600" y2="-372" stroke="#4A5748" stroke-width="7"/>
+    <line x1="0" y1="-260" x2="3600" y2="-260" stroke="#4A5748" stroke-width="7"/>
+    <line x1="-35" y1="-295" x2="35" y2="-225" stroke="#4A5748" stroke-width="7"/>
+    <line x1="3565" y1="-295" x2="3635" y2="-225" stroke="#4A5748" stroke-width="7"/>
+    <text x="1800" y="-370" font-size="240" fill="#4A5748" text-anchor="middle" font-family="system-ui,sans-serif">3,60 m</text>
+    <line x1="3600" y1="-260" x2="3600" y2="-372" stroke="#4A5748" stroke-width="7"/>
+    <line x1="7000" y1="-260" x2="7000" y2="-372" stroke="#4A5748" stroke-width="7"/>
+    <line x1="3600" y1="-260" x2="7000" y2="-260" stroke="#4A5748" stroke-width="7"/>
+    <line x1="3565" y1="-295" x2="3635" y2="-225" stroke="#4A5748" stroke-width="7"/>
+    <line x1="6965" y1="-295" x2="7035" y2="-225" stroke="#4A5748" stroke-width="7"/>
+    <text x="5300" y="-370" font-size="240" fill="#4A5748" text-anchor="middle" font-family="system-ui,sans-serif">3,40 m</text>
+    <line x1="0" y1="-1296" x2="0" y2="-1408" stroke="#4A5748" stroke-width="7"/>
+    <line x1="7000" y1="-1296" x2="7000" y2="-1408" stroke="#4A5748" stroke-width="7"/>
+    <line x1="0" y1="-1296" x2="7000" y2="-1296" stroke="#4A5748" stroke-width="7"/>
+    <line x1="-35" y1="-1331" x2="35" y2="-1261" stroke="#4A5748" stroke-width="7"/>
+    <line x1="6965" y1="-1331" x2="7035" y2="-1261" stroke="#4A5748" stroke-width="7"/>
+    <text x="3500" y="-1406" font-size="240" fill="#4A5748" text-anchor="middle" font-family="system-ui,sans-serif">7,00 m</text>
+    <line x1="-768" y1="0" x2="-656" y2="0" stroke="#4A5748" stroke-width="7"/>
+    <line x1="-768" y1="2550" x2="-656" y2="2550" stroke="#4A5748" stroke-width="7"/>
+    <line x1="-768" y1="0" x2="-768" y2="2550" stroke="#4A5748" stroke-width="7"/>
+    <line x1="-803" y1="-35" x2="-733" y2="35" stroke="#4A5748" stroke-width="7"/>
+    <line x1="-803" y1="2515" x2="-733" y2="2585" stroke="#4A5748" stroke-width="7"/>
+    <text x="-768" y="1165" font-size="240" fill="#4A5748" text-anchor="middle" font-family="system-ui,sans-serif" transform="rotate(-90 -768 1275)">2,55 m</text>
+    
+  </g>
+  
+</svg>

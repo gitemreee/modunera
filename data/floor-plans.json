@@ -76,7 +76,7 @@
             {
               "axis": "v",
               "at": 5040,
-              "from": 120,
+              "from": 910,
               "to": 2430,
               "thickness_mm": 80
             },
@@ -307,7 +307,7 @@
             {
               "axis": "v",
               "at": 5940,
-              "from": 120,
+              "from": 910,
               "to": 2430,
               "thickness_mm": 80
             },
@@ -538,7 +538,7 @@
             {
               "axis": "v",
               "at": 6840,
-              "from": 120,
+              "from": 910,
               "to": 2430,
               "thickness_mm": 80
             },
@@ -776,7 +776,7 @@
             {
               "axis": "v",
               "at": 7740,
-              "from": 120,
+              "from": 910,
               "to": 2430,
               "thickness_mm": 80
             },
