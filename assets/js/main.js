@@ -3,7 +3,11 @@
   const qs=(s,c=document)=>c.querySelector(s), qsa=(s,c=document)=>[...c.querySelectorAll(s)];
   const scriptEl=document.currentScript;const siteRoot=scriptEl?.src?.split('/assets/js/main.js')[0]+'/'||'/';
   const integrationPromise=fetch(siteRoot+'assets/js/integration-config.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
-  const initIntegrations=async()=>{if(localStorage.getItem('mcCookie')!=='all'||window.__mcIntegrationsLoaded)return;window.__mcIntegrationsLoaded=true;const c=await integrationPromise;if(c.gtmContainerId){const s=document.createElement('script');s.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(c.gtmContainerId);s.async=true;document.head.appendChild(s)}if(c.ga4MeasurementId){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',c.ga4MeasurementId)}if(c.clarityProjectId){(function(w,d,s,u,i){w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};const t=d.createElement(s);t.async=1;t.src=u+i;d.head.appendChild(t)})(window,document,'script','https://www.clarity.ms/tag/',c.clarityProjectId)}};
+  // Google tag (Google Ads and/or GA4). Runs only after "all" was chosen in the
+  // cookie notice, so consent is declared granted here; gtag.js itself is loaded
+  // too — before this, a configured GA4 id defined gtag() but never loaded the
+  // library, so nothing would have been sent.
+  const initIntegrations=async()=>{if(localStorage.getItem('mcCookie')!=='all'||window.__mcIntegrationsLoaded)return;window.__mcIntegrationsLoaded=true;const c=await integrationPromise;window.__mcConfig=c;if(c.gtmContainerId){const s=document.createElement('script');s.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(c.gtmContainerId);s.async=true;document.head.appendChild(s)}const tagIds=[c.googleAdsId,c.ga4MeasurementId].filter(Boolean);if(tagIds.length){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied',analytics_storage:'granted'});const s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(tagIds[0]);s.async=true;document.head.appendChild(s);gtag('js',new Date());tagIds.forEach(id=>gtag('config',id))}if(c.clarityProjectId){(function(w,d,s,u,i){w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};const t=d.createElement(s);t.async=1;t.src=u+i;d.head.appendChild(t)})(window,document,'script','https://www.clarity.ms/tag/',c.clarityProjectId)}};
   // the form posts to no server: it stores locally and hands the text to WhatsApp,
   // so the confirmation must not read as "we have received your enquiry"
   const LEAD_NOTE={de:'Angaben übernommen — bitte in WhatsApp absenden.',en:'Details prepared — please send them in WhatsApp.',nl:'Gegevens overgenomen — verstuur ze in WhatsApp.',da:'Oplysninger klar — send dem i WhatsApp.',fr:'Informations préparées — envoyez-les dans WhatsApp.'};
@@ -24,7 +28,11 @@
   const track=(name,params={})=>{try{
     const payload={...params,page_path:location.pathname,page_type:pageType(),page_lang:document.documentElement.lang||''};
     if(window.dataLayer)window.dataLayer.push({event:name,...payload});
-    if(typeof window.gtag==='function')window.gtag('event',name,payload);
+    if(typeof window.gtag==='function'){window.gtag('event',name,payload);
+      // Google Ads: an event listed in googleAdsConversions is also reported as
+      // that conversion. Only sent enquiries are listed; WhatsApp clicks are not,
+      // because a click is not yet a buyer.
+      const conv=(window.__mcConfig&&window.__mcConfig.googleAdsConversions||{})[name];if(conv)window.gtag('event','conversion',{send_to:conv});}
   }catch(err){/* measurement must never break the page it measures */}};
 
   // Which kind of page produced the click. With 15,000 pages a raw path is noise;

@@ -5,5 +5,10 @@
   "metaPixelId": "",
   "clarityProjectId": "",
   "quoteApiEndpoint": "",
-  "customerPortalApiEndpoint": ""
+  "customerPortalApiEndpoint": "",
+  "googleAdsId": "AW-948249694",
+  "googleAdsConversions": {
+    "lead_form_submit": "AW-948249694/dLvRCIT4ktYZEN7IlMQD",
+    "rfq_submit_success": "AW-948249694/dLvRCIT4ktYZEN7IlMQD"
+  }
 }
