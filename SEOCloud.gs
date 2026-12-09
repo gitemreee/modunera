@@ -291,7 +291,7 @@ function aiAnaliz_() {
 function aiZenginlestir() { return calistir_('aiZenginlestir', function () { return aiZenginlestir_(Date.now()); }); }
 
 /* Önerisi olmayan açık görevleri 8'li gruplar hâlinde Gemini'ye sorar; her grup hemen yazılır.
-   4 dakikayı geçince durur, kalanlar bir sonraki çalışmaya kalır (6 dk Apps Script sınırı). */
+   3 dakikayı geçince durur, kalanlar bir sonraki çalışmaya kalır (6 dk Apps Script sınırı). */
 function aiZenginlestir_(t0) {
   const anahtar = ayar_('GEMINI_KEY', '');
   if (!anahtar) return 'Gemini anahtarı yok';
@@ -305,7 +305,7 @@ function aiZenginlestir_(t0) {
   CLOUD.siteler.forEach(function (site) {
     const liste = bekleyen.filter(function (x) { return x.r[1] === site.id; });
     for (let i = 0; i < liste.length; i += 8) {
-      if (Date.now() - t0 > 4 * 60 * 1000) return;
+      if (Date.now() - t0 > 3 * 60 * 1000) return;
       const grup = liste.slice(i, i + 8);
       const girdi = grup.map(function (x, k) { let o = {}; try { o = JSON.parse(x.r[9]); } catch (e) {} return Object.assign({ i: k, tip: x.r[3], hedef: x.r[4] }, o); });
       let cevap = {};
