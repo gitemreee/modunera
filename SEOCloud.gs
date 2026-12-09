@@ -268,15 +268,17 @@ function aiAnaliz_() {
     const f = firsatlar_(site);
     if (!f.firsatlar.length) { ozet.push(site.id + ': fırsat yok'); return; }
     let ai = {};
+    let aiNot = anahtar ? '' : 'Gemini anahtarı yok: yalnızca ölçüm skoru';
     if (anahtar) {
-      ai = geminiGorevler_(anahtar, site, f);
+      try { ai = geminiGorevler_(anahtar, site, f); }
+      catch (e) { aiNot = 'Gemini bu çalışmada cevap vermedi, yalnızca ölçüm skoru (' + String(e.message).slice(0, 80) + ')'; }
     }
     const yeni = [];
     f.firsatlar.forEach(function (x, i) {
       const id = Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, site.id + '|' + x.tip + '|' + x.hedef)).slice(0, 12);
       const a = ai[i] || {};
       const skor = skorla_(x, a);
-      const satir = [id, site.id, f.son, x.tip, x.hedef, a.gorev || varsayilanGorev_(x), a.oneri || '', skor.toplam, skor.dokum, JSON.stringify(olcum_(x)), 'yeni', anahtar ? '' : 'Gemini anahtarı yok: yalnızca ölçüm skoru'];
+      const satir = [id, site.id, f.son, x.tip, x.hedef, a.gorev || varsayilanGorev_(x), a.oneri || '', skor.toplam, skor.dokum, JSON.stringify(olcum_(x)), 'yeni', aiNot];
       if (mevcut[id]) {
         // durum (onaylandı/yapıldı/reddedildi) korunur, veri ve öneri tazelenir
         satir[10] = mevcut[id].durum || 'yeni';
@@ -334,13 +336,25 @@ function geminiGorevler_(anahtar, site, f) {
     'Ayrıca 0-100 arası TAHMİN puanları ver: ticari_niyet, rekabet (yüksek=zor), donusum, zorluk (yüksek=zor).\n' +
     'Yalnızca JSON dizi döndür: [{"i":0,"gorev":"Türkçe kısa görev","oneri":"somut öneri: yeni title / meta / H2 / iç link hedefi","ticari_niyet":0,"rekabet":0,"donusum":0,"zorluk":0}]\n\n' +
     JSON.stringify(girdi);
-  API_SAYAC++;
-  const yanit = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-    headers: { 'x-goog-api-key': anahtar },
-    payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: istem }] }], generationConfig: { responseMimeType: 'application/json' } }),
-  });
-  if (yanit.getResponseCode() >= 300) throw new Error('Gemini ' + yanit.getResponseCode() + ': ' + yanit.getContentText().slice(0, 300));
+  // Yoğunlukta (429/500/503) bekleyip tekrar dener, sonra daha hafif modele geçer.
+  const modeller = [model, 'gemini-flash-lite-latest'];
+  let yanit = null, sonHata = '';
+  for (let mi = 0; mi < modeller.length && !yanit; mi++) {
+    for (let d = 0; d < 3; d++) {
+      API_SAYAC++;
+      const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modeller[mi]) + ':generateContent', {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        headers: { 'x-goog-api-key': anahtar },
+        payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: istem }] }], generationConfig: { responseMimeType: 'application/json' } }),
+      });
+      const kod = r.getResponseCode();
+      if (kod < 300) { yanit = r; break; }
+      sonHata = modeller[mi] + ' ' + kod + ': ' + r.getContentText().slice(0, 200);
+      if ([429, 500, 503].indexOf(kod) < 0) break;
+      Utilities.sleep([5000, 15000, 0][d]);
+    }
+  }
+  if (!yanit) throw new Error('Gemini ' + sonHata);
   const j = JSON.parse(yanit.getContentText());
   const kullanim = j.usageMetadata || {};
   const p = PropertiesService.getScriptProperties();
