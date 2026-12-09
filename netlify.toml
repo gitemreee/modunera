@@ -1,6 +1,14 @@
 [build]
   publish = "."
 
+# Google Ads (Modunera - Tiny House DE - Arama) ad final URL. The page never
+# existed, so ad clicks landed on a 404; send them to the home page instead.
+[[redirects]]
+  from = "/tiny-house/kaufen"
+  to = "/"
+  status = 301
+  force = true
+
 # The product codes moved from MC to MD, so the eight model URLs moved with them.
 # The old paths are indexed, so they redirect permanently rather than 404.
 [[redirects]]
