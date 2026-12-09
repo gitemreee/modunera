@@ -258,37 +258,78 @@ function firsatlar_(site) {
 function aiAnaliz() { return calistir_('aiAnaliz', aiAnaliz_); }
 
 function aiAnaliz_() {
-  const anahtar = ayar_('GEMINI_KEY', '');
-  const sh = sayfa_('ai_gorevler', ['ID', 'Site', 'Tarih', 'Tip', 'Hedef', 'Görev', 'Öneri', 'Skor', 'Skor dökümü', 'Ölçülen veri', 'Durum', 'Not']);
+  const t0 = Date.now();
+  const sh = gorevSayfasi_();
   const mevcut = {};
-  if (sh.getLastRow() >= 2) sh.getRange(2, 1, sh.getLastRow() - 1, 11).getValues().forEach(function (r, i) { mevcut[r[0]] = { satir: i + 2, durum: r[10] }; });
+  if (sh.getLastRow() >= 2) sh.getRange(2, 1, sh.getLastRow() - 1, 13).getValues().forEach(function (r, i) { mevcut[r[0]] = { satir: i + 2, r: r }; });
   const ozet = [];
 
+  // 1) Ölçüm: fırsatları bul ve skorla (hızlı, Gemini beklemez)
   CLOUD.siteler.forEach(function (site) {
     const f = firsatlar_(site);
-    if (!f.firsatlar.length) { ozet.push(site.id + ': fırsat yok'); return; }
-    let ai = {};
-    let aiNot = anahtar ? '' : 'Gemini anahtarı yok: yalnızca ölçüm skoru';
-    if (anahtar) {
-      try { ai = geminiGorevler_(anahtar, site, f); }
-      catch (e) { aiNot = 'Gemini bu çalışmada cevap vermedi, yalnızca ölçüm skoru (' + String(e.message).slice(0, 80) + ')'; }
-    }
     const yeni = [];
-    f.firsatlar.forEach(function (x, i) {
+    f.firsatlar.forEach(function (x) {
       const id = Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, site.id + '|' + x.tip + '|' + x.hedef)).slice(0, 12);
-      const a = ai[i] || {};
-      const skor = skorla_(x, a);
-      const satir = [id, site.id, f.son, x.tip, x.hedef, a.gorev || varsayilanGorev_(x), a.oneri || '', skor.toplam, skor.dokum, JSON.stringify(olcum_(x)), 'yeni', aiNot];
-      if (mevcut[id]) {
-        // durum (onaylandı/yapıldı/reddedildi) korunur, veri ve öneri tazelenir
-        satir[10] = mevcut[id].durum || 'yeni';
-        sh.getRange(mevcut[id].satir, 1, 1, satir.length).setValues([satir]);
-      } else yeni.push(satir);
+      const eski = mevcut[id] ? mevcut[id].r : null;
+      let ai = {};
+      try { ai = eski && eski[12] ? JSON.parse(eski[12]) : {}; } catch (e) { ai = {}; }
+      const skor = skorla_(x, ai);
+      const satir = [id, site.id, f.son, x.tip, x.hedef, ai.gorev || varsayilanGorev_(x), ai.oneri || '', skor.toplam, skor.dokum, JSON.stringify(olcum_(x)),
+        eski ? (eski[10] || 'yeni') : 'yeni', ai.gorev ? '' : 'Gemini önerisi bekleniyor: şimdilik yalnızca ölçüm skoru', eski ? eski[12] : ''];
+      if (eski) sh.getRange(mevcut[id].satir, 1, 1, 13).setValues([satir]);
+      else yeni.push(satir);
     });
-    if (yeni.length) sh.getRange(sh.getLastRow() + 1, 1, yeni.length, yeni[0].length).setValues(yeni);
-    ozet.push(site.id + ': ' + f.firsatlar.length + ' fırsat, ' + yeni.length + ' yeni görev');
+    if (yeni.length) sh.getRange(sh.getLastRow() + 1, 1, yeni.length, 13).setValues(yeni);
+    ozet.push(site.id + ': ' + f.firsatlar.length + ' fırsat, ' + yeni.length + ' yeni');
   });
+
+  // 2) Gemini: kalan süre içinde öneri bekleyen görevleri zenginleştir
+  ozet.push(aiZenginlestir_(t0));
   return ozet.join(' | ');
+}
+
+function aiZenginlestir() { return calistir_('aiZenginlestir', function () { return aiZenginlestir_(Date.now()); }); }
+
+/* Önerisi olmayan açık görevleri 8'li gruplar hâlinde Gemini'ye sorar; her grup hemen yazılır.
+   4 dakikayı geçince durur, kalanlar bir sonraki çalışmaya kalır (6 dk Apps Script sınırı). */
+function aiZenginlestir_(t0) {
+  const anahtar = ayar_('GEMINI_KEY', '');
+  if (!anahtar) return 'Gemini anahtarı yok';
+  const sh = gorevSayfasi_();
+  if (sh.getLastRow() < 2) return 'görev yok';
+  const v = sh.getRange(2, 1, sh.getLastRow() - 1, 13).getValues();
+  const bekleyen = [];
+  v.forEach(function (r, i) { if (!r[12] && (r[10] === 'yeni' || r[10] === 'onaylandı')) bekleyen.push({ satir: i + 2, r: r }); });
+  bekleyen.sort(function (a, b) { return b.r[7] - a.r[7]; });
+  let yapilan = 0, hata = '';
+  CLOUD.siteler.forEach(function (site) {
+    const liste = bekleyen.filter(function (x) { return x.r[1] === site.id; });
+    for (let i = 0; i < liste.length; i += 8) {
+      if (Date.now() - t0 > 4 * 60 * 1000) return;
+      const grup = liste.slice(i, i + 8);
+      const girdi = grup.map(function (x, k) { let o = {}; try { o = JSON.parse(x.r[9]); } catch (e) {} return Object.assign({ i: k, tip: x.r[3], hedef: x.r[4] }, o); });
+      let cevap = {};
+      try { cevap = geminiSor_(anahtar, site, girdi); } catch (e) { hata = String(e.message).slice(0, 120); continue; }
+      grup.forEach(function (x, k) {
+        const a = cevap[k];
+        if (!a) return;
+        let olc = {}; try { olc = JSON.parse(x.r[9]); } catch (e) {}
+        const skor = skorla_(olc, a);
+        const ai = { gorev: a.gorev, oneri: a.oneri, ticari_niyet: a.ticari_niyet, rekabet: a.rekabet, donusum: a.donusum, zorluk: a.zorluk };
+        sh.getRange(x.satir, 6, 1, 4).setValues([[a.gorev || x.r[5], a.oneri || '', skor.toplam, skor.dokum]]);
+        sh.getRange(x.satir, 12, 1, 2).setValues([['', JSON.stringify(ai)]]);
+        yapilan++;
+      });
+    }
+  });
+  const kalan = bekleyen.length - yapilan;
+  return 'Gemini: ' + yapilan + ' görev zenginleşti, ' + kalan + ' bekliyor' + (hata ? ' (son hata: ' + hata + ')' : '');
+}
+
+function gorevSayfasi_() {
+  const sh = sayfa_('ai_gorevler', ['ID', 'Site', 'Tarih', 'Tip', 'Hedef', 'Görev', 'Öneri', 'Skor', 'Skor dökümü', 'Ölçülen veri', 'Durum', 'Not', 'AI']);
+  if (sh.getRange(1, 13).getValue() !== 'AI') sh.getRange(1, 13).setValue('AI').setFontWeight('bold');
+  return sh;
 }
 
 function olcum_(x) {
@@ -325,48 +366,37 @@ function skorla_(x, a) {
   return { toplam: toplam, dokum: dokum };
 }
 
-function geminiGorevler_(anahtar, site, f) {
+function geminiSor_(anahtar, site, girdi) {
   const model = ayar_('GEMINI_MODEL', 'gemini-flash-latest');
-  const girdi = f.firsatlar.map(function (x, i) { return Object.assign({ i: i, tip: x.tip, hedef: x.hedef }, olcum_(x), x.beklenenCtrTahmin ? { beklenenCtrTahmin: x.beklenenCtrTahmin } : {}); });
-  const ust =
+  const istem =
     'Sen kıdemli bir uluslararası SEO uzmanısın. Marka: ' + site.ad + ' (' + site.alan + ').\n' +
     'Bağlam: ' + site.baglam + '\n' +
-    'Aşağıdaki fırsatlar Google Search Console\'dan ÖLÇÜLDÜ (' + f.aralik[0] + ' – ' + f.aralik[1] + ', 28 gün; gos=gösterim, tik=tıklama, poz=ortalama sıra, ctr=tıklama oranı; *0 sonekli alanlar önceki 28 gün).\n' +
+    'Aşağıdaki fırsatlar Google Search Console\'dan ÖLÇÜLDÜ (son 28 gün; gos=gösterim, tik=tıklama, poz=ortalama sıra, ctr=tıklama oranı; *0 sonekli alanlar önceki 28 gün).\n' +
     'Her fırsat için uygulanabilir TEK bir görev yaz. Kurallar: veri uydurma; ölçülmemiş sayı yazma; title önerisi 60, meta açıklama 155 karakteri geçmesin; sayfanın dilinde yaz (URL /en/ ise İngilizce, /nl/ Felemenkçe, /da/ Danca, /fr/ Fransızca, Modunera ana dil Almanca, DGT ana dil İngilizce); bağlamdaki kurallara uy (DGT için yeni sayfa önerme).\n' +
     'Ayrıca 0-100 arası TAHMİN puanları ver: ticari_niyet, rekabet (yüksek=zor), donusum, zorluk (yüksek=zor).\n' +
-    'Kısa yaz. Yalnızca JSON dizi döndür: [{"i":0,"gorev":"Türkçe kısa görev","oneri":"somut öneri: yeni title / meta / H2 / iç link hedefi","ticari_niyet":0,"rekabet":0,"donusum":0,"zorluk":0}]\n\n';
-
-  // 8'li parçalar, hepsi aynı anda (fetchAll): toplam süre ≈ tek çağrı süresi.
-  const parcalar = [];
-  for (let i = 0; i < girdi.length; i += 8) parcalar.push(girdi.slice(i, i + 8));
-  const istek = function (m, parca) {
-    return { url: 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-      headers: { 'x-goog-api-key': anahtar },
-      payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: ust + JSON.stringify(parca) }] }], generationConfig: { responseMimeType: 'application/json' } }) };
-  };
-  const out = {};
-  let bekleyen = parcalar.map(function (p, k) { return k; });
+    'Kısa yaz: gorev en çok 12 kelime, oneri en çok 60 kelime. Yalnızca JSON dizi döndür: [{"i":0,"gorev":"Türkçe kısa görev","oneri":"somut öneri: yeni title / meta / H2 / iç link hedefi","ticari_niyet":0,"rekabet":0,"donusum":0,"zorluk":0}]\n\n' +
+    JSON.stringify(girdi);
+  const modeller = [model, 'gemini-flash-lite-latest'];
   let sonHata = '';
-  const modeller = [model, model, 'gemini-flash-lite-latest'];
-  for (let tur = 0; tur < modeller.length && bekleyen.length; tur++) {
-    if (tur > 0) Utilities.sleep(5000);
-    API_SAYAC += bekleyen.length;
-    const yanitlar = UrlFetchApp.fetchAll(bekleyen.map(function (k) { return istek(modeller[tur], parcalar[k]); }));
-    const kalan = [];
-    yanitlar.forEach(function (y, n) {
-      const k = bekleyen[n], kod = y.getResponseCode();
-      if (kod >= 300) { sonHata = modeller[tur] + ' ' + kod; if ([429, 500, 503, 504].indexOf(kod) >= 0) kalan.push(k); return; }
-      const j = JSON.parse(y.getContentText());
-      tokenYaz_((j.usageMetadata || {}).totalTokenCount || 0);
-      const metin = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(function (x) { return x.text || ''; }).join('');
-      let liste = [];
-      try { liste = JSON.parse(metin); } catch (e) { const m = metin.match(/\[[\s\S]*\]/); try { liste = m ? JSON.parse(m[0]) : []; } catch (e2) { liste = []; } }
-      (liste || []).forEach(function (x) { if (x && typeof x.i === 'number') out[x.i] = x; });
+  for (let mi = 0; mi < modeller.length; mi++) {
+    API_SAYAC++;
+    const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modeller[mi]) + ':generateContent', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { 'x-goog-api-key': anahtar },
+      payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: istem }] }], generationConfig: { responseMimeType: 'application/json' } }),
     });
-    bekleyen = kalan;
+    const kod = r.getResponseCode();
+    if (kod >= 300) { sonHata = modeller[mi] + ' ' + kod; if ([429, 500, 503, 504].indexOf(kod) < 0) break; continue; }
+    const j = JSON.parse(r.getContentText());
+    tokenYaz_((j.usageMetadata || {}).totalTokenCount || 0);
+    const metin = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(function (x) { return x.text || ''; }).join('');
+    let liste = [];
+    try { liste = JSON.parse(metin); } catch (e) { const m = metin.match(/\[[\s\S]*\]/); try { liste = m ? JSON.parse(m[0]) : []; } catch (e2) { liste = []; } }
+    const out = {};
+    (liste || []).forEach(function (x) { if (x && typeof x.i === 'number') out[x.i] = x; });
+    return out;
   }
-  if (!Object.keys(out).length) throw new Error('Gemini ' + sonHata);
-  return out;
+  throw new Error('Gemini ' + sonHata);
 }
 
 function tokenYaz_(n) {
@@ -470,11 +500,13 @@ function kurulum() {
   const isler = { veriTopla: 6, gunlukIndeks: 6, aiAnaliz: 7, gunlukRapor: 8 };
   ScriptApp.getProjectTriggers().forEach(function (t) {
     const h = t.getHandlerFunction();
-    if (isler[h] !== undefined || h === 'aylikRapor') ScriptApp.deleteTrigger(t);
+    if (isler[h] !== undefined || h === 'aylikRapor' || h === 'aiZenginlestir') ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('veriTopla').timeBased().everyDays(1).atHour(6).nearMinute(0).inTimezone('Europe/Istanbul').create();
   ScriptApp.newTrigger('gunlukIndeks').timeBased().everyDays(1).atHour(6).nearMinute(30).inTimezone('Europe/Istanbul').create();
   ScriptApp.newTrigger('aiAnaliz').timeBased().everyDays(1).atHour(7).inTimezone('Europe/Istanbul').create();
+  ScriptApp.newTrigger('aiZenginlestir').timeBased().everyDays(1).atHour(7).nearMinute(30).inTimezone('Europe/Istanbul').create();
+  ScriptApp.newTrigger('aiZenginlestir').timeBased().everyDays(1).atHour(12).inTimezone('Europe/Istanbul').create();
   ScriptApp.newTrigger('gunlukRapor').timeBased().everyDays(1).atHour(8).inTimezone('Europe/Istanbul').create();
   ScriptApp.newTrigger('aylikRapor').timeBased().onMonthDay(1).atHour(8).inTimezone('Europe/Istanbul').create();
   try { const u = ScriptApp.getService().getUrl(); if (u) PropertiesService.getScriptProperties().setProperty('PANEL_URL', u); } catch (e) {}
@@ -582,7 +614,7 @@ function ayarKaydet(k, v) {
 }
 
 function manuelCalistir(is) {
-  const izin = { veriTopla: veriTopla, aiAnaliz: aiAnaliz, gunlukRapor: gunlukRapor, gunlukIndeks: gunlukIndeks };
+  const izin = { veriTopla: veriTopla, aiAnaliz: aiAnaliz, aiZenginlestir: aiZenginlestir, gunlukRapor: gunlukRapor, gunlukIndeks: gunlukIndeks };
   if (!izin[is]) throw new Error('bilinmeyen iş');
   CacheService.getScriptCache().removeAll(CLOUD.siteler.map(function (s) { return [7, 28, 90, 180, 365].map(function (g) { return 'pv_' + s.id + '_' + g + '_' + tarih_(new Date()); }); }).reduce(function (a, b) { return a.concat(b); }, []));
   return String(izin[is]() || 'tamam');
