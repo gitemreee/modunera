@@ -4,6 +4,7 @@
 <base target="_top">
 <meta charset="utf-8">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://www.gstatic.com/charts/loader.js"></script>
 <style>
 :root{--bg:#0B0D12;--bg2:#12151C;--card:#151922;--line:#232836;--tx:#E8EAF0;--mu:#8B93A7;--ac:#6E8BFF;--ok:#3CCB7F;--bad:#FF6B6B;--warn:#F5B84B}
 html.light{--bg:#F6F7F9;--bg2:#FFFFFF;--card:#FFFFFF;--line:#E4E7EC;--tx:#0F1A2E;--mu:#5B6472;--ac:#3B5BDB;--ok:#1E9E5A;--bad:#D64545;--warn:#B7791F}
@@ -32,6 +33,8 @@ th{color:var(--mu);font-weight:500;cursor:pointer;white-space:nowrap}td.n,th.n{t
 .task .meta{font-size:12px;color:var(--mu)}.task .act{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
 .task .act button{font-size:12px;padding:4px 9px}.bar{height:6px;background:var(--ac);border-radius:3px;opacity:.7}
 .sec{display:none}.sec.on{display:block}.load{color:var(--mu);padding:30px 0}
+.g{color:var(--ok);font-weight:600}.o{color:var(--warn);font-weight:600}.b{color:var(--bad);font-weight:600}
+#geo{width:100%;height:380px}.form{display:grid;gap:8px;max-width:520px}.form label{display:block}.form input{width:100%}
 @media(max-width:820px){nav{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;width:auto;display:flex;overflow-x:auto;padding:6px;border-right:0;border-top:1px solid var(--line);z-index:9}
 nav .logo{display:none}nav button{white-space:nowrap;width:auto;font-size:12px}main{padding:14px 12px 90px}.grid2{grid-template-columns:1fr}}
 </style>
@@ -40,20 +43,25 @@ nav .logo{display:none}nav button{white-space:nowrap;width:auto;font-size:12px}m
 <div class="app">
 <nav id="nav">
   <div class="logo">SEO Intelligence Cloud<span>Modunera · DentistGuideTurkey</span></div>
-  <button data-s="ozet" class="on">Overview</button>
-  <button data-s="perf">Search Performance</button>
-  <button data-s="kw">Keyword Intelligence</button>
-  <button data-s="ulke">Country Intelligence</button>
-  <button data-s="indeks">Indexing</button>
-  <button data-s="ai">AI Agent · Tasks</button>
-  <button data-s="api">API Integrations</button>
-  <button data-s="log">System Logs</button>
+  <button data-s="ozet" class="on">Genel bakış</button>
+  <button data-s="perf">Arama performansı</button>
+  <button data-s="kw">Anahtar kelimeler</button>
+  <button data-s="ulke">Ülkeler</button>
+  <button data-s="rakip">Rakipler</button>
+  <button data-s="ga4">Analytics (GA4)</button>
+  <button data-s="ads">Google Ads</button>
+  <button data-s="teknik">Teknik SEO</button>
+  <button data-s="indeks">İndeksleme</button>
+  <button data-s="ai">AI görevler</button>
+  <button data-s="api">Entegrasyonlar</button>
+  <button data-s="log">Sistem kayıtları</button>
 </nav>
 <main>
   <div class="top">
-    <h1 id="baslik">Overview</h1>
+    <h1 id="baslik">Genel bakış</h1>
     <select id="site"><option value="MOD">Modunera</option><option value="DGT">DentistGuideTurkey</option></select>
     <select id="gun"><option value="7">7 gün</option><option value="28" selected>28 gün</option><option value="90">90 gün</option><option value="180">180 gün</option><option value="365">365 gün</option></select>
+    <button class="btn" id="dil">EN</button>
     <button class="btn" id="tema">◐</button>
   </div>
   <div id="durum" class="note"></div>
@@ -82,7 +90,35 @@ nav .logo{display:none}nav button{white-space:nowrap;width:auto;font-size:12px}m
   </section>
 
   <section class="sec" id="s-ulke">
-    <div class="card"><h3>Ülkeler</h3><div class="tw" id="t-ulke"></div></div>
+    <div class="card"><h3>Gösterim haritası</h3><div id="geo"></div><p class="note">Renk koyulaştıkça gösterim artar. Search Console ülke verisi.</p></div>
+    <div class="card" style="margin-top:14px"><h3>Ülkeler</h3><div class="tw" id="t-ulke"></div></div>
+  </section>
+
+  <section class="sec" id="s-rakip">
+    <div class="card"><h3>Bizden önce çıkan alan adları</h3><div id="rk-ozet" class="note"></div><div class="tw" id="t-rk-alan"></div></div>
+    <div class="card" style="margin-top:14px"><h3>Sorgu bazında ilk rakipler</h3><div class="tw" id="t-rk-sorgu"></div>
+      <p class="note">Kaynak: lisanslı SERP sağlayıcısı (DataForSEO). Modunera için Google Almanya, DGT için Google İngiltere sonuçları. Google sonuç sayfası doğrudan kazınmaz.</p></div>
+  </section>
+
+  <section class="sec" id="s-ga4">
+    <div id="ga-yok" class="note"></div>
+    <div class="kpis" id="ga-kpi"></div>
+    <div class="card"><h3>Kanallar</h3><div class="tw" id="t-ga-kanal"></div></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card"><h3>Organik açılış sayfaları</h3><div class="tw" id="t-ga-org"></div></div>
+      <div class="card"><h3>Olaylar</h3><div class="tw" id="t-ga-olay"></div><p class="note">"Dönüşüm" sütunu GA4'te anahtar etkinlik (key event) olarak işaretlenmiş olaylardır.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-ads">
+    <div class="card"><h3>Kampanyalar</h3><div id="ads-yok" class="note"></div><div class="tw" id="t-ads"></div></div>
+  </section>
+
+  <section class="sec" id="s-teknik">
+    <div class="card"><h3>PageSpeed (mobil)</h3><div id="psi-ozet" class="note"></div><div class="tw" id="t-psi"></div>
+      <p class="note">Lab değerleri Lighthouse ölçümüdür; saha değerleri (p75) gerçek Chrome kullanıcılarından gelir ve az trafikli sayfalarda bulunmaz. Her pazartesi 05:00'te ölçülür.</p>
+      <button class="btn" onclick="calistir('psiKontrol')" style="margin-top:8px">PageSpeed şimdi ölç</button></div>
+    <div class="card" style="margin-top:14px"><h3>Netlify yayınları</h3><div id="nf-yok" class="note"></div><div class="tw" id="t-nf"></div></div>
   </section>
 
   <section class="sec" id="s-indeks">
@@ -92,21 +128,29 @@ nav .logo{display:none}nav button{white-space:nowrap;width:auto;font-size:12px}m
   <section class="sec" id="s-ai">
     <div class="card"><h3>AI görevleri</h3>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
-        <select id="gfil"><option value="acik">Açık (yeni + onaylandı)</option><option value="">Hepsi</option><option value="yapıldı">Yapıldı</option><option value="reddedildi">Reddedildi</option></select>
+        <select id="gfil"><option value="acik">Açık (yeni + onaylandı + işlemde)</option><option value="">Hepsi</option><option value="işlemde">İşlemde (GitHub)</option><option value="yapıldı">Yapıldı</option><option value="reddedildi">Reddedildi</option></select>
         <button class="btn" onclick="calistir('aiAnaliz')">AI analizini şimdi çalıştır</button>
       </div>
-      <p class="note">Skor 0–100. "ÖLÇÜM" kısmı Search Console verisidir; "TAHMİN" kısmı Gemini'nin değerlendirmesidir. Rekabet verisi için lisanslı SERP sağlayıcısı bağlı değil.</p>
+      <p class="note">Skor 0–100. "ÖLÇÜM" kısmı Search Console verisidir; "TAHMİN" kısmı Gemini'nin değerlendirmesidir. Onaylanan görevler saatte bir GitHub'a issue olarak açılır (token girildiyse); kod değişikliği yönetici onayıyla yapılır.</p>
       <div id="t-gorev"></div></div>
   </section>
 
   <section class="sec" id="s-api">
     <div class="card"><h3>Entegrasyonlar</h3><div id="api-l"></div></div>
     <div class="card" style="margin-top:14px"><h3>Ayarlar</h3>
-      <p class="note">Gemini anahtarı sunucu tarafında (Script Properties) saklanır, panele geri gönderilmez.</p>
-      <div style="display:grid;gap:8px;max-width:520px">
-        <label>Gemini API anahtarı <input id="a-key" type="password" placeholder="AIza…" style="width:100%"></label>
-        <label>Gemini modeli <input id="a-model" placeholder="gemini-flash-latest" style="width:100%"></label>
-        <label>Rapor e-postası <input id="a-mail" style="width:100%"></label>
+      <p class="note">Anahtarlar sunucu tarafında (Script Properties) saklanır, panele geri gönderilmez. Boş bırakılan alan değişmez.</p>
+      <div class="form">
+        <label>Gemini API anahtarı <input id="a-key" type="password" placeholder="AIza…"></label>
+        <label>Gemini modeli <input id="a-model" placeholder="gemini-flash-latest"></label>
+        <label>Rapor e-postası <input id="a-mail"></label>
+        <label>GitHub token (issues: yazma, yalnızca 2 depo) <input id="a-gh" type="password" placeholder="github_pat_…"></label>
+        <label>Netlify token <input id="a-nf" type="password" placeholder="nfp_…"></label>
+        <label>PageSpeed API anahtarı (isteğe bağlı) <input id="a-psi" type="password"></label>
+        <label>Google Ads geliştirici token <input id="a-adsd" type="password"></label>
+        <label>Google Ads müşteri kimliği <input id="a-adsc" placeholder="123-456-7890"></label>
+        <label>Google Ads yönetici (MCC) kimliği, varsa <input id="a-adsl" placeholder="123-456-7890"></label>
+        <label>DataForSEO kullanıcı adı <input id="a-dfl"></label>
+        <label>DataForSEO şifresi <input id="a-dfp" type="password"></label>
         <button class="btn p" onclick="ayarlar()">Kaydet</button>
       </div>
       <h3 style="margin-top:18px">Elle çalıştır</h3>
@@ -115,6 +159,11 @@ nav .logo{display:none}nav button{white-space:nowrap;width:auto;font-size:12px}m
         <button class="btn" onclick="calistir('gunlukIndeks')">İndeks kontrol</button>
         <button class="btn" onclick="calistir('aiAnaliz')">AI analizi</button>
         <button class="btn" onclick="calistir('gunlukRapor')">Günlük raporu gönder</button>
+        <button class="btn" onclick="calistir('ga4Topla')">GA4 topla</button>
+        <button class="btn" onclick="calistir('psiKontrol')">PageSpeed ölç</button>
+        <button class="btn" onclick="calistir('githubAktar')">Onaylıları GitHub'a aktar</button>
+        <button class="btn" onclick="calistir('rakipAnaliz')">Rakip analizi</button>
+        <button class="btn" onclick="calistir('ekKurulum')">Ek zamanlamaları kur</button>
       </div>
     </div>
   </section>
@@ -194,12 +243,13 @@ function ciz() {
   tablo('t-page', ['Sayfa', 'Tık', 'Gös.', 'CTR', 'Poz.'], v.sayfalar.map(function (r) { return [esc(kisa(r[0])), fmt(r[1]), fmt(r[2]), r[3] + '%', r[4]]; }), N);
   tablo('t-dev', ['Cihaz', 'Tık', 'Gös.', 'CTR', 'Poz.'], v.cihazlar.map(satir), N);
   var maxU = Math.max.apply(null, v.ulkeler.map(function (r) { return r[2]; }).concat([1]));
-  tablo('t-ulke', ['Ülke', 'Tık', 'Gös.', 'CTR', 'Poz.', ''], v.ulkeler.map(function (r) { return [r[0].toUpperCase(), fmt(r[1]), fmt(r[2]), r[3] + '%', r[4], '<div class="bar" style="width:' + Math.round(r[2] / maxU * 100) + '%"></div>']; }), N.concat(['']));
+  tablo('t-ulke', ['Ülke', 'Tık', 'Gös.', 'CTR', 'Poz.', ''], v.ulkeler.map(function (r) { return [esc(ulkeAd(r[0])), fmt(r[1]), fmt(r[2]), r[3] + '%', r[4], '<div class="bar" style="width:' + Math.round(r[2] / maxU * 100) + '%"></div>']; }), N.concat(['']));
   tablo('t-420', ['Sorgu', 'Gös.', 'Tık', 'Poz.'], v.firsat420.map(function (r) { return [esc(r[0]), fmt(r[1]), fmt(r[2]), r[3]]; }), N);
   tablo('t-kaz', ['Sorgu', 'Gös.', 'Poz.'], v.kazanilan.map(function (r) { return [esc(r[0]), fmt(r[1]), r[2]]; }), N);
   tablo('t-kay', ['Sorgu', 'Önceki gös.', 'Önceki poz.'], v.kaybedilen.map(function (r) { return [esc(r[0]), fmt(r[1]), r[2]]; }), N);
   gorevCiz();
-  $('t-g5').innerHTML = G.filter(function (g) { return g.durum === 'yeni' || g.durum === 'onaylandı'; }).slice(0, 5).map(gorevHtml).join('') || '<p class="note">Henüz görev yok. AI Agent sekmesinden analizi çalıştırın.</p>';
+  if (aktif() === 'ulke') haritaCiz();
+  $('t-g5').innerHTML = G.filter(function (g) { return g.durum === 'yeni' || g.durum === 'onaylandı' || g.durum === 'işlemde'; }).slice(0, 5).map(gorevHtml).join('') || '<p class="note">Henüz görev yok. AI Agent sekmesinden analizi çalıştırın.</p>';
 }
 
 function gorevHtml(g) {
@@ -207,12 +257,12 @@ function gorevHtml(g) {
     '<div style="margin-top:4px"><b>' + esc(g.gorev) + '</b></div><div class="meta">' + esc(kisa(g.hedef)) + ' · ' + esc(g.tarih) + '</div>' +
     (g.oneri ? '<div style="margin-top:4px">' + esc(g.oneri) + '</div>' : '') +
     '<div class="meta" style="margin-top:4px">' + esc(g.dokum) + '</div><div class="meta">Ölçüm: ' + esc(g.olcum) + '</div>' +
-    (g.not ? '<div class="meta">' + esc(g.not) + '</div>' : '') +
+    (g.not ? '<div class="meta">' + linkle(g.not) + '</div>' : '') +
     '<div class="act"><button class="btn" onclick="durum(\'' + g.id + '\',\'onaylandı\')">Onayla</button><button class="btn" onclick="durum(\'' + g.id + '\',\'yapıldı\')">Yapıldı</button><button class="btn" onclick="durum(\'' + g.id + '\',\'reddedildi\')">Reddet</button></div></div>';
 }
 function gorevCiz() {
   var f = $('gfil').value;
-  var l = G.filter(function (g) { return f === 'acik' ? (g.durum === 'yeni' || g.durum === 'onaylandı') : (!f || g.durum === f); });
+  var l = G.filter(function (g) { return f === 'acik' ? (g.durum === 'yeni' || g.durum === 'onaylandı' || g.durum === 'işlemde') : (!f || g.durum === f); });
   $('t-gorev').innerHTML = l.map(gorevHtml).join('') || '<p class="note">Bu filtrede görev yok.</p>';
 }
 function durum(id, d) {
@@ -230,13 +280,16 @@ function indeksYukle() {
 function apiYukle() {
   run('panelEntegrasyonlar').then(function (s) {
     var a = JSON.parse(s);
+    var d = function (x) { return /yok|girilmedi|değil|hata/.test(x) ? '<span class="mu">' + esc(x) + '</span>' : esc(x); };
     $('api-l').innerHTML = '<table><tbody>' + [
-      ['Google Search Console API', a.gsc], ['URL Inspection API', a.gsc], ['IndexNow (Bing, Yandex)', a.indexnow],
-      ['Gemini API', a.gemini + ' · model ' + esc(a.geminiModel) + ' · bu ay ' + fmt(a.geminiToken) + ' token'],
+      ['Google Search Console API', d(a.gsc)], ['URL Inspection API', d(a.gsc)], ['IndexNow (Bing, Yandex)', d(a.indexnow)],
+      ['Gemini API', d(a.gemini) + ' · ' + esc(a.geminiModel) + ' · ' + fmt(a.geminiToken) + ' token / ay'],
+      ['Google Analytics 4', d(a.ga4)], ['PageSpeed Insights API', d(a.psi)], ['GitHub API (görev → issue)', d(a.github)],
+      ['Netlify API', d(a.netlify)], ['Google Ads API', d(a.ads)], ['Rakip SERP (DataForSEO)', d(a.serp)],
       ['E-posta (Gmail)', esc(a.eposta)], ['Zamanlanmış görevler', esc(a.tetikler.join(', '))]
-    ].map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') +
-      a.bekleyen.map(function (b) { return '<tr><td>' + esc(b) + '</td><td class="mu">henüz bağlı değil</td></tr>'; }).join('') + '</tbody></table>';
+    ].map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>';
     $('a-model').value = a.geminiModel; $('a-mail').value = a.eposta;
+    $('a-adsc').value = a.adsCustomer; $('a-adsl').value = a.adsLogin; $('a-dfl').value = a.serpLogin;
   });
 }
 function logYukle() {
@@ -244,10 +297,153 @@ function logYukle() {
 }
 function ayarlar() {
   var p = [];
-  if ($('a-key').value) p.push(run('ayarKaydet', 'GEMINI_KEY', $('a-key').value));
+  var al = function (id, k) { if ($(id).value) p.push(run('ayarKaydet', k, $(id).value)); };
+  al('a-key', 'GEMINI_KEY'); al('a-gh', 'GITHUB_TOKEN'); al('a-nf', 'NETLIFY_TOKEN'); al('a-psi', 'PSI_KEY');
+  al('a-adsd', 'ADS_DEV_TOKEN'); al('a-dfp', 'DATAFORSEO_PASSWORD');
   p.push(run('ayarKaydet', 'GEMINI_MODEL', $('a-model').value || 'gemini-flash-latest'));
-  if ($('a-mail').value) p.push(run('ayarKaydet', 'RAPOR_EPOSTA', $('a-mail').value));
-  Promise.all(p).then(function () { $('a-key').value = ''; apiYukle(); alert('Kaydedildi'); }).catch(function (e) { alert(e.message); });
+  al('a-mail', 'RAPOR_EPOSTA');
+  p.push(run('ayarKaydet', 'ADS_CUSTOMER_ID', $('a-adsc').value)); p.push(run('ayarKaydet', 'ADS_LOGIN_CUSTOMER_ID', $('a-adsl').value));
+  p.push(run('ayarKaydet', 'DATAFORSEO_LOGIN', $('a-dfl').value));
+  Promise.all(p).then(function () { ['a-key', 'a-gh', 'a-nf', 'a-psi', 'a-adsd', 'a-dfp'].forEach(function (i) { $(i).value = ''; }); apiYukle(); alert(t('Kaydedildi')); }).catch(function (e) { alert(e.message); });
+}
+
+/* ---- yeni bölümler ---- */
+var A3 = {}; 'abwAW,afgAF,agoAO,aiaAI,alaAX,albAL,andAD,areAE,argAR,armAM,asmAS,ataAQ,atfTF,atgAG,ausAU,autAT,azeAZ,bdiBI,belBE,benBJ,besBQ,bfaBF,bgdBD,bgrBG,bhrBH,bhsBS,bihBA,blmBL,blrBY,blzBZ,bmuBM,bolBO,braBR,brbBB,brnBN,btnBT,bvtBV,bwaBW,cafCF,canCA,cckCC,cheCH,chlCL,chnCN,civCI,cmrCM,codCD,cogCG,cokCK,colCO,comKM,cpvCV,criCR,cubCU,cuwCW,cxrCX,cymKY,cypCY,czeCZ,deuDE,djiDJ,dmaDM,dnkDK,domDO,dzaDZ,ecuEC,egyEG,eriER,eshEH,espES,estEE,ethET,finFI,fjiFJ,flkFK,fraFR,froFO,fsmFM,gabGA,gbrGB,geoGE,ggyGG,ghaGH,gibGI,ginGN,glpGP,gmbGM,gnbGW,gnqGQ,grcGR,grdGD,grlGL,gtmGT,gufGF,gumGU,guyGY,hkgHK,hmdHM,hndHN,hrvHR,htiHT,hunHU,idnID,imnIM,indIN,iotIO,irlIE,irnIR,irqIQ,islIS,isrIL,itaIT,jamJM,jeyJE,jorJO,jpnJP,kazKZ,kenKE,kgzKG,khmKH,kirKI,knaKN,korKR,kwtKW,laoLA,lbnLB,lbrLR,lbyLY,lcaLC,lieLI,lkaLK,lsoLS,ltuLT,luxLU,lvaLV,macMO,mafMF,marMA,mcoMC,mdaMD,mdgMG,mdvMV,mexMX,mhlMH,mkdMK,mliML,mltMT,mmrMM,mneME,mngMN,mnpMP,mozMZ,mrtMR,msrMS,mtqMQ,musMU,mwiMW,mysMY,mytYT,namNA,nclNC,nerNE,nfkNF,ngaNG,nicNI,niuNU,nldNL,norNO,nplNP,nruNR,nzlNZ,omnOM,pakPK,panPA,pcnPN,perPE,phlPH,plwPW,pngPG,polPL,priPR,prkKP,prtPT,pryPY,psePS,pyfPF,qatQA,reuRE,rouRO,rusRU,rwaRW,sauSA,sdnSD,senSN,sgpSG,sgsGS,shnSH,sjmSJ,slbSB,sleSL,slvSV,smrSM,somSO,spmPM,srbRS,ssdSS,stpST,surSR,svkSK,svnSI,sweSE,swzSZ,sxmSX,sycSC,syrSY,tcaTC,tcdTD,tgoTG,thaTH,tjkTJ,tklTK,tkmTM,tlsTL,tonTO,ttoTT,tunTN,turTR,tuvTV,twnTW,tzaTZ,ugaUG,ukrUA,umiUM,uryUY,usaUS,uzbUZ,vatVA,vctVC,venVE,vgbVG,virVI,vnmVN,vutVU,wlfWF,wsmWS,yemYE,zafZA,zmbZM,zweZW,xkxXK'.split(',').forEach(function (x) { A3[x.slice(0, 3)] = x.slice(3); });
+function ulkeAd(a3) {
+  var a2 = A3[String(a3).toLowerCase()];
+  if (!a2) return String(a3).toUpperCase();
+  try { return new Intl.DisplayNames([LANG === 'en' ? 'en' : 'tr'], { type: 'region' }).of(a2); } catch (e) { return a2; }
+}
+var GEO_HAZIR = false;
+function haritaCiz() {
+  if (!V || !window.google || !google.charts) return;
+  var ciz2 = function () {
+    var cs = getComputedStyle(document.documentElement);
+    var d = [['Country', t('Gösterim')]];
+    V.ulkeler.forEach(function (r) { var a2 = A3[String(r[0]).toLowerCase()]; if (a2) d.push([{ v: a2, f: ulkeAd(r[0]) }, r[2]]); });
+    new google.visualization.GeoChart($('geo')).draw(google.visualization.arrayToDataTable(d), {
+      backgroundColor: 'transparent', datalessRegionColor: cs.getPropertyValue('--line').trim(), legend: 'none',
+      colorAxis: { colors: [cs.getPropertyValue('--card').trim() || '#ddd', cs.getPropertyValue('--ac').trim()] } });
+  };
+  if (GEO_HAZIR) return ciz2();
+  google.charts.load('current', { packages: ['geochart'] }); google.charts.setOnLoadCallback(function () { GEO_HAZIR = true; ciz2(); });
+}
+function puan(x) { if (x === '' || x == null) return '—'; var n = +x; return '<span class="' + (n >= 90 ? 'g' : n >= 50 ? 'o' : 'b') + '">' + n + '</span>'; }
+function ms(x) { return x === '' ? '—' : (+x / 1000).toFixed(1) + ' sn'; }
+function teknikYukle() {
+  var site = $('site').value;
+  run('panelPsi', site).then(function (s) {
+    var r = JSON.parse(s);
+    $('psi-ozet').textContent = r.length ? t('Son ölçüm') + ': ' + r[0][1] : t('Henüz PageSpeed ölçümü yok.');
+    tablo('t-psi', ['Sayfa', 'Perf.', 'SEO', 'LCP (lab)', 'CLS (lab)', 'TBT (lab)', 'LCP p75', 'INP p75', 'Saha'], r.map(function (x) {
+      return [esc(kisa(x[2])), puan(x[3]), puan(x[4]), ms(x[5]), esc(x[6]), x[7] === '' ? '—' : esc(x[7]) + ' ms', ms(x[8]), x[9] === '' ? '—' : esc(x[9]) + ' ms', esc(x[11])];
+    }), ['', 'n', 'n', 'n', 'n', 'n', 'n', 'n', '']);
+  }).catch(function (e) { $('psi-ozet').textContent = e.message; });
+  run('panelNetlify').then(function (s) {
+    var r = JSON.parse(s);
+    if (r.yok) { $('nf-yok').textContent = t(r.yok); $('t-nf').innerHTML = ''; return; }
+    $('nf-yok').textContent = '';
+    tablo('t-nf', ['Zaman', 'Durum', 'Başlık', 'Commit', 'Süre (sn)', 'Hata'], (r[site] || []).map(function (x) {
+      return [esc(String(x[0]).replace('T', ' ').slice(0, 16)), '<span class="' + (x[1] === 'ready' ? 'g' : x[1] === 'error' ? 'b' : 'o') + '">' + esc(x[1]) + '</span>', esc(x[2]), esc(x[3]), esc(x[5]), esc(x[4])];
+    }));
+  });
+}
+function ga4Yukle() {
+  $('ga-yok').textContent = t('Yükleniyor…');
+  run('panelGa4', $('site').value, $('gun').value).then(function (s) {
+    var r = JSON.parse(s);
+    if (r.yok) { $('ga-yok').textContent = t(r.yok); ['ga-kpi', 't-ga-kanal', 't-ga-org', 't-ga-olay'].forEach(function (i) { $(i).innerHTML = ''; }); return; }
+    $('ga-yok').textContent = 'GA4 ' + r.mulk;
+    var k = {}; r.kanal.forEach(function (x) { var o = k[x[0]] || (k[x[0]] = { simdi: [0, 0, 0], once: [0, 0, 0] }); o[x[1]] = [x[2], x[3], x[4]]; });
+    var top = function (n, i) { return Object.keys(k).reduce(function (a, c) { return a + k[c][n][i]; }, 0); };
+    var org = k['Organic Search'] || { simdi: [0, 0, 0], once: [0, 0, 0] };
+    $('ga-kpi').innerHTML = [
+      ['Organik oturum', org.simdi[0], org.once[0]], ['Organik dönüşüm', org.simdi[2], org.once[2]],
+      ['Toplam oturum', top('simdi', 0), top('once', 0)], ['Toplam dönüşüm', top('simdi', 2), top('once', 2)]
+    ].map(function (x) { return '<div class="card kpi"><div class="l">' + x[0] + '</div><div class="v">' + fmt(x[1]) + '</div><div class="d">' + fark(x[1], x[2], false, fmt) + '</div></div>'; }).join('');
+    tablo('t-ga-kanal', ['Kanal', 'Oturum', 'Önceki', 'Etkileşimli', 'Dönüşüm', 'Önceki dön.'], Object.keys(k).sort(function (a, b) { return k[b].simdi[0] - k[a].simdi[0]; }).map(function (c) {
+      return [esc(c), fmt(k[c].simdi[0]), fmt(k[c].once[0]), fmt(k[c].simdi[1]), fmt(k[c].simdi[2]), fmt(k[c].once[2])];
+    }), ['', 'n', 'n', 'n', 'n', 'n']);
+    tablo('t-ga-org', ['Sayfa', 'Oturum', 'Dönüşüm'], r.organik.map(function (x) { return [esc(x[0]), fmt(x[1]), fmt(x[2])]; }), ['', 'n', 'n']);
+    tablo('t-ga-olay', ['Olay', 'Sayı', 'Dönüşüm'], r.olay.map(function (x) { return [esc(x[0]), fmt(x[1]), fmt(x[2])]; }), ['', 'n', 'n']);
+  }).catch(function (e) { $('ga-yok').textContent = e.message; });
+}
+function adsYukle() {
+  $('ads-yok').textContent = t('Yükleniyor…');
+  run('panelAds', $('gun').value).then(function (s) {
+    var r = JSON.parse(s);
+    if (r.yok) { $('ads-yok').textContent = t(r.yok); $('t-ads').innerHTML = ''; return; }
+    $('ads-yok').textContent = '';
+    tablo('t-ads', ['Kampanya', 'Durum', 'Gösterim', 'Tıklama', 'Maliyet', 'Dönüşüm', 'Dönüşüm başı'], r.satirlar.map(function (x) {
+      return [esc(x[0]), esc(x[1]), fmt(x[2]), fmt(x[3]), x[4].toFixed(2), x[5], x[5] ? (x[4] / x[5]).toFixed(2) : '—'];
+    }), ['', '', 'n', 'n', 'n', 'n', 'n']);
+  }).catch(function (e) { $('ads-yok').textContent = e.message; });
+}
+function rakipYukle() {
+  run('panelRakip', $('site').value).then(function (s) {
+    var r = JSON.parse(s);
+    if (r.yok) { $('rk-ozet').textContent = t(r.yok); $('t-rk-alan').innerHTML = ''; $('t-rk-sorgu').innerHTML = ''; return; }
+    $('rk-ozet').textContent = t('Son ölçüm') + ': ' + r.tarih;
+    tablo('t-rk-alan', ['Alan adı', 'Bizden önce çıktığı sorgu', 'İlk 3\'te'], r.alanlar.map(function (x) { return [esc(x[0]), x[1], x[2]]; }), ['', 'n', 'n']);
+    tablo('t-rk-sorgu', ['Sorgu', 'Bizim sıra', 'Önümüzdeki ilk rakipler'], r.sorgular.map(function (x) { return [esc(x[0]), esc(x[1]), esc(x[2])]; }), ['', 'n', '']);
+  });
+}
+function linkle(x) { return esc(x).replace(/(https:\/\/github\.com\/[^\s<]+)/g, '<a href="$1" target="_blank">$1</a>'); }
+function aktif() { var b = document.querySelector('nav button.on'); return b ? b.dataset.s : ''; }
+function bolumYukle(sec) {
+  if (sec === 'indeks') indeksYukle(); if (sec === 'api') apiYukle(); if (sec === 'log') logYukle();
+  if (sec === 'teknik') teknikYukle(); if (sec === 'ga4') ga4Yukle(); if (sec === 'ads') adsYukle(); if (sec === 'rakip') rakipYukle();
+  if (sec === 'ulke') haritaCiz();
+}
+
+/* ---- TR / EN ---- */
+var LANG = 'tr'; try { LANG = localStorage.getItem('seo_dil') || 'tr'; } catch (e) {}
+var EN = {
+  'Genel bakış': 'Overview', 'Arama performansı': 'Search Performance', 'Anahtar kelimeler': 'Keyword Intelligence', 'Ülkeler': 'Countries',
+  'Rakipler': 'Competitors', 'Teknik SEO': 'Technical SEO', 'İndeksleme': 'Indexing', 'AI görevler': 'AI Agent · Tasks', 'Entegrasyonlar': 'API Integrations',
+  'Sistem kayıtları': 'System Logs', '7 gün': '7 days', '28 gün': '28 days', '90 gün': '90 days', '180 gün': '180 days', '365 gün': '365 days',
+  'Tıklama ve gösterim': 'Clicks and impressions', 'En çok tıklanan sorgular': 'Top queries by clicks', 'En yüksek skorlu AI görevleri': 'Highest-scoring AI tasks',
+  'Açılış sayfaları': 'Landing pages', 'Cihazlar': 'Devices', 'Fırsat: 4–20. sıradaki sorgular': 'Opportunity: queries ranking 4–20',
+  'Yeni görünürlük kazanan': 'Newly visible', 'Kaybedilen (önceki dönemde vardı)': 'Lost (present in previous period)', 'Tüm sorgular': 'All queries',
+  'Gösterim haritası': 'Impressions map', 'Renk koyulaştıkça gösterim artar. Search Console ülke verisi.': 'Darker means more impressions. Search Console country data.',
+  'Bizden önce çıkan alan adları': 'Domains ranking above us', 'Sorgu bazında ilk rakipler': 'Top competitors per query',
+  'Kanallar': 'Channels', 'Organik açılış sayfaları': 'Organic landing pages', 'Olaylar': 'Events', 'Kampanyalar': 'Campaigns',
+  'PageSpeed (mobil)': 'PageSpeed (mobile)', 'Netlify yayınları': 'Netlify deploys', 'PageSpeed şimdi ölç': 'Run PageSpeed now', 'PageSpeed ölç': 'Run PageSpeed',
+  'İndeks durumu (URL Inspection API, kademeli kontrol)': 'Index status (URL Inspection API, rolling checks)', 'AI görevleri': 'AI tasks',
+  'Açık (yeni + onaylandı + işlemde)': 'Open (new + approved + in progress)', 'Hepsi': 'All', 'İşlemde (GitHub)': 'In progress (GitHub)', 'Yapıldı': 'Done', 'Reddedildi': 'Rejected',
+  'AI analizini şimdi çalıştır': 'Run AI analysis now', 'Ayarlar': 'Settings', 'Elle çalıştır': 'Run manually', 'Veri topla': 'Collect data', 'İndeks kontrol': 'Index check',
+  'AI analizi': 'AI analysis', 'Günlük raporu gönder': 'Send daily report', 'GA4 topla': 'Collect GA4', "Onaylıları GitHub'a aktar": 'Push approved to GitHub',
+  'Rakip analizi': 'Competitor analysis', 'Ek zamanlamaları kur': 'Install extra schedules', 'Kaydet': 'Save', 'Kaydedildi': 'Saved', 'Sistem kayıtları ': 'System logs',
+  'Gemini API anahtarı': 'Gemini API key', 'Gemini modeli': 'Gemini model', 'Rapor e-postası': 'Report email', 'GitHub token (issues: yazma, yalnızca 2 depo)': 'GitHub token (issues: write, 2 repos only)',
+  'PageSpeed API anahtarı (isteğe bağlı)': 'PageSpeed API key (optional)', 'Google Ads geliştirici token': 'Google Ads developer token', 'Google Ads müşteri kimliği': 'Google Ads customer ID',
+  'Google Ads yönetici (MCC) kimliği, varsa': 'Google Ads manager (MCC) ID, if any', 'DataForSEO kullanıcı adı': 'DataForSEO login', 'DataForSEO şifresi': 'DataForSEO password',
+  'Tıklama': 'Clicks', 'Gösterim': 'Impressions', 'Ort. pozisyon': 'Avg. position', 'Sorgu': 'Query', 'Sayfa': 'Page', 'Tık': 'Clicks', 'Gös.': 'Impr.', 'Poz.': 'Pos.', 'Ülke': 'Country',
+  'Önceki gös.': 'Prev. impr.', 'Önceki poz.': 'Prev. pos.', 'Durum': 'Status', 'Dizinde': 'Indexed', 'Son tarama': 'Last crawl', 'Son kontrol': 'Last check', 'Son IndexNow': 'Last IndexNow',
+  'Zaman': 'Time', 'İş': 'Job', 'Mesaj': 'Message', 'Süre (sn)': 'Duration (s)', 'Başlık': 'Title', 'Hata': 'Error', 'Saha': 'Field',
+  'Kanal': 'Channel', 'Oturum': 'Sessions', 'Önceki': 'Previous', 'Etkileşimli': 'Engaged', 'Dönüşüm': 'Conversions', 'Önceki dön.': 'Prev. conv.', 'Olay': 'Event', 'Sayı': 'Count',
+  'Organik oturum': 'Organic sessions', 'Organik dönüşüm': 'Organic conversions', 'Toplam oturum': 'Total sessions', 'Toplam dönüşüm': 'Total conversions',
+  'Kampanya': 'Campaign', 'Maliyet': 'Cost', 'Dönüşüm başı': 'Cost / conv.', 'Alan adı': 'Domain', 'Bizden önce çıktığı sorgu': 'Queries above us', "İlk 3'te": 'In top 3',
+  'Bizim sıra': 'Our rank', 'Önümüzdeki ilk rakipler': 'Top competitors above us', 'Son ölçüm': 'Last measured', 'Yükleniyor…': 'Loading…',
+  'Henüz PageSpeed ölçümü yok.': 'No PageSpeed measurement yet.', 'NETLIFY_TOKEN girilmedi': 'NETLIFY_TOKEN not set',
+  'Google Ads geliştirici token ve müşteri kimliği girilmedi': 'Google Ads developer token and customer ID not set',
+  'Lisanslı SERP sağlayıcısı bağlı değil (DataForSEO kullanıcı adı/şifre girilmedi).': 'No licensed SERP provider connected (DataForSEO login/password not set).',
+  'Henüz rakip verisi yok. Ayarlardan "Rakip analizi" çalıştırın.': 'No competitor data yet. Run "Competitor analysis" in settings.',
+  'Bu site için GA4 mülkü bulunamadı (Analytics hesabında yoksa veya yetki verilmediyse).': 'No GA4 property found for this site (missing in Analytics or not authorised).',
+  'Henüz görev yok. AI Agent sekmesinden analizi çalıştırın.': 'No tasks yet. Run the analysis from the AI tab.', 'Bu filtrede görev yok.': 'No tasks for this filter.',
+  'Onayla': 'Approve', 'Reddet': 'Reject', 'Entegrasyonlar ': 'Integrations'
+};
+function t(s) { return LANG === 'en' && EN[s] ? EN[s] : s; }
+var ORJ = new WeakMap();
+function cevir() {
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) {
+    var pe = n.parentNode; if (!pe || pe.closest('script,td,#geo')) continue;
+    if (!ORJ.has(n)) ORJ.set(n, n.nodeValue);
+    var o = ORJ.get(n), k = o.trim(); if (!k) continue;
+    var y = LANG === 'en' && EN[k] ? o.replace(k, EN[k]) : o;
+    if (n.nodeValue !== y) n.nodeValue = y;
+  }
+  document.documentElement.lang = LANG; $('dil').textContent = LANG === 'en' ? 'TR' : 'EN';
 }
 function calistir(is) {
   $('durum').textContent = is + ' çalışıyor… (birkaç dakika sürebilir)';
@@ -255,15 +451,19 @@ function calistir(is) {
 }
 
 document.querySelectorAll('nav button').forEach(function (b) {
+  b.dataset.ad = b.textContent;
   b.onclick = function () {
     document.querySelectorAll('nav button').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on');
     document.querySelectorAll('.sec').forEach(function (x) { x.classList.remove('on'); }); $('s-' + b.dataset.s).classList.add('on');
-    $('baslik').textContent = b.textContent;
-    if (b.dataset.s === 'indeks') indeksYukle(); if (b.dataset.s === 'api') apiYukle(); if (b.dataset.s === 'log') logYukle();
+    $('baslik').textContent = b.dataset.ad;
+    bolumYukle(b.dataset.s);
   };
 });
-$('site').onchange = function () { yukle(); var on = document.querySelector('nav button.on').dataset.s; if (on === 'indeks') indeksYukle(); };
-$('gun').onchange = yukle; $('gfil').onchange = gorevCiz;
+$('site').onchange = function () { yukle(); var on = aktif(); if (on !== 'ulke') bolumYukle(on); };
+$('gun').onchange = function () { yukle(); var on = aktif(); if (on === 'ga4' || on === 'ads') bolumYukle(on); };
+$('dil').onclick = function () { LANG = LANG === 'en' ? 'tr' : 'en'; try { localStorage.setItem('seo_dil', LANG); } catch (e) {} cevir(); if (V) ciz(); };
+new MutationObserver(function () { clearTimeout(window._cv); window._cv = setTimeout(cevir, 30); }).observe(document.body, { childList: true, subtree: true });
+cevir(); $('gfil').onchange = gorevCiz;
 $('ara').oninput = function () { var q = this.value.toLowerCase(); $('t-q').querySelectorAll('tbody tr').forEach(function (r) { r.style.display = r.cells[0].innerText.toLowerCase().indexOf(q) >= 0 ? '' : 'none'; }); };
 $('tema').onclick = function () { var l = document.documentElement.classList.toggle('light'); try { localStorage.setItem('seo_tema', l ? 'light' : 'dark'); } catch (e) {} if (V) ciz(); };
 yukle();

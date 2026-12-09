@@ -468,7 +468,8 @@ function siteRaporu_(site) {
     '<h4 style="margin:12px 0 0">Ülke fırsatları</h4>' + li(ulkF.map(function (r) { return '<li>' + r.k.toUpperCase() + ': ' + r.gos0 + ' → ' + r.gos + ' gösterim</li>'; })) +
     '<h4 style="margin:12px 0 0">Teknik</h4><p style="margin:4px 0">' + teknik + '</p>' +
     '<h4 style="margin:12px 0 0">Bugün ne yapmalıyız</h4>' + li(gorevler.map(function (r) { return '<li><b>' + r[7] + '</b> · ' + e(r[3]) + ': ' + e(r[5]) + ' <span style="color:#666">(' + e(String(r[4]).replace(/^https?:\/\/[^/]+/, '')) + ')</span>' + (r[6] ? '<br><span style="color:#444">' + e(r[6]).slice(0, 220) + '</span>' : '') + '</li>'; })) +
-    '<p style="margin:8px 0 0">Onay bekleyen görev: <b>' + bekleyen + '</b> · Hazırlanmış geliştirme (PR): 0 (GitHub ajanı sonraki aşama)</p>' +
+    '<h4 style="margin:12px 0 0">Analytics ve hız</h4>' + (ekRaporHtml_(site) || '<p style="margin:4px 0;color:#888">GA4 / PageSpeed verisi henüz yok</p>') +
+    '<p style="margin:8px 0 0">Onay bekleyen görev: <b>' + bekleyen + '</b> · GitHub\'da işlemdeki görev: <b>' + githubIssueSayisi_(site.id) + '</b>' + (ayar_('GITHUB_TOKEN', '') ? '' : ' (GitHub token girilmedi)') + '</p>' +
     '<p style="margin:4px 0 0">Potansiyel ticari etki (TAHMİN): CTR\'ı sıraya göre beklenen seviyeye çıkan sayfalarla ayda yaklaşık <b>' + Math.round(ek) + '</b> ek tıklama.</p>';
 }
 
@@ -565,7 +566,7 @@ function panelGorevler(siteId) {
 }
 
 function gorevDurum(id, durum) {
-  const izin = ['yeni', 'onaylandı', 'yapıldı', 'reddedildi'];
+  const izin = ['yeni', 'onaylandı', 'işlemde', 'yapıldı', 'reddedildi'];
   if (izin.indexOf(durum) < 0) throw new Error('geçersiz durum');
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('ai_gorevler');
   const v = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues();
@@ -591,22 +592,32 @@ function panelEntegrasyonlar() {
   const ay = Utilities.formatDate(new Date(), 'Europe/Istanbul', 'yyyy-MM');
   let gsc = 'bağlı';
   try { mulkleriGetir_(); } catch (e) { gsc = 'hata: ' + e.message; }
+  let ga4 = '';
+  try { const m = ga4Mulkleri_(); ga4 = Object.keys(m).length ? 'bağlı · ' + Object.keys(m).map(function (k) { return k + ' ' + m[k]; }).join(', ') : 'yetki var, bu sitelere ait GA4 mülkü bulunamadı'; }
+  catch (e) { ga4 = 'yetki yok: ' + e.message.slice(0, 120); }
+  const kayit = function (k) { const v = p.getProperty(k); return v ? 'kayıtlı (••••' + v.slice(-4) + ')' : ''; };
   const tetikler = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); });
   return JSON.stringify({
     gsc: gsc,
-    gemini: p.getProperty('GEMINI_KEY') ? 'anahtar kayıtlı (••••' + p.getProperty('GEMINI_KEY').slice(-4) + ')' : 'anahtar yok',
+    gemini: kayit('GEMINI_KEY') || 'anahtar yok',
     geminiModel: ayar_('GEMINI_MODEL', 'gemini-flash-latest'),
     geminiToken: Number(p.getProperty('GEMINI_TOKEN_' + ay) || 0),
     indexnow: 'bağlı (anahtar dosyaları sitelerde)',
+    ga4: ga4,
+    psi: 'bağlı (anahtarsız kota)' + (kayit('PSI_KEY') ? ' · anahtar ' + kayit('PSI_KEY') : ''),
+    github: kayit('GITHUB_TOKEN') || 'token girilmedi',
+    netlify: kayit('NETLIFY_TOKEN') || 'token girilmedi',
+    ads: kayit('ADS_DEV_TOKEN') && p.getProperty('ADS_CUSTOMER_ID') ? 'geliştirici token ' + kayit('ADS_DEV_TOKEN') + ' · müşteri ' + p.getProperty('ADS_CUSTOMER_ID') : 'geliştirici token / müşteri kimliği girilmedi',
+    serp: kayit('DATAFORSEO_PASSWORD') ? 'DataForSEO · ' + p.getProperty('DATAFORSEO_LOGIN') : 'sağlayıcı bağlı değil',
     eposta: ayar_('RAPOR_EPOSTA', Session.getEffectiveUser().getEmail()),
+    adsCustomer: p.getProperty('ADS_CUSTOMER_ID') || '', adsLogin: p.getProperty('ADS_LOGIN_CUSTOMER_ID') || '', serpLogin: p.getProperty('DATAFORSEO_LOGIN') || '',
     tetikler: tetikler,
-    bekleyen: ['Google Analytics Data API', 'Google Ads API (geliştirici token gerekir)', 'PageSpeed Insights API', 'GitHub API (PR ajanı)', 'Netlify API', 'Rakip SERP sağlayıcısı (lisanslı, ücretli)'],
   });
 }
 
 /* Anahtar yalnızca yazılır; panel geri okuyamaz (son 4 hane hariç). */
 function ayarKaydet(k, v) {
-  const izin = ['GEMINI_KEY', 'GEMINI_MODEL', 'RAPOR_EPOSTA', 'PANEL_URL'];
+  const izin = ['GEMINI_KEY', 'GEMINI_MODEL', 'RAPOR_EPOSTA', 'PANEL_URL', 'PSI_KEY', 'GITHUB_TOKEN', 'NETLIFY_TOKEN', 'ADS_DEV_TOKEN', 'ADS_CUSTOMER_ID', 'ADS_LOGIN_CUSTOMER_ID', 'DATAFORSEO_LOGIN', 'DATAFORSEO_PASSWORD'];
   if (izin.indexOf(k) < 0) throw new Error('izin verilmeyen ayar');
   const p = PropertiesService.getScriptProperties();
   if (v === '' || v === null) p.deleteProperty(k); else p.setProperty(k, String(v).trim());
@@ -614,7 +625,7 @@ function ayarKaydet(k, v) {
 }
 
 function manuelCalistir(is) {
-  const izin = { veriTopla: veriTopla, aiAnaliz: aiAnaliz, aiZenginlestir: aiZenginlestir, gunlukRapor: gunlukRapor, gunlukIndeks: gunlukIndeks };
+  const izin = { veriTopla: veriTopla, aiAnaliz: aiAnaliz, aiZenginlestir: aiZenginlestir, gunlukRapor: gunlukRapor, gunlukIndeks: gunlukIndeks, psiKontrol: psiKontrol, ga4Topla: ga4Topla, githubAktar: githubAktar, rakipAnaliz: rakipAnaliz, ekKurulum: ekKurulum };
   if (!izin[is]) throw new Error('bilinmeyen iş');
   CacheService.getScriptCache().removeAll(CLOUD.siteler.map(function (s) { return [7, 28, 90, 180, 365].map(function (g) { return 'pv_' + s.id + '_' + g + '_' + tarih_(new Date()); }); }).reduce(function (a, b) { return a.concat(b); }, []));
   return String(izin[is]() || 'tamam');
