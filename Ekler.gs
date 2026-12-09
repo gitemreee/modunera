@@ -45,8 +45,9 @@ function psiKontrol_() {
     yanitlar.forEach(function (y, i) { if (y.getResponseCode() === 401 || y.getResponseCode() === 403) yanitlar[i] = UrlFetchApp.fetch(istek(liste[i], false).url, { muteHttpExceptions: true }); });
     const satirlar = [];
     let hata = 0;
+    let ilkHata = '';
     yanitlar.forEach(function (y, i) {
-      if (y.getResponseCode() >= 300) { hata++; return; }
+      if (y.getResponseCode() >= 300) { hata++; if (!ilkHata) { try { ilkHata = y.getResponseCode() + ' ' + JSON.parse(y.getContentText()).error.message.slice(0, 120); } catch (e) { ilkHata = 'HTTP ' + y.getResponseCode(); } } return; }
       const j = JSON.parse(y.getContentText());
       const lh = j.lighthouseResult || {}, c = lh.categories || {}, a = lh.audits || {};
       const le = (j.loadingExperience || {}).metrics || {};
@@ -60,7 +61,7 @@ function psiKontrol_() {
         (j.loadingExperience || {}).overall_category || 'saha verisi yok']);
     });
     yerineYaz_(sh, site.id, function (t) { return t === bugun; }, satirlar);
-    ozet.push(site.id + ': ' + satirlar.length + ' sayfa' + (hata ? ', ' + hata + ' hata' : ''));
+    ozet.push(site.id + ': ' + satirlar.length + ' sayfa' + (hata ? ', ' + hata + ' hata (' + ilkHata + ')' : ''));
   });
   return ozet.join(' | ');
 }
