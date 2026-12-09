@@ -3,9 +3,11 @@
 
 # Google Ads (Modunera - Tiny House DE - Arama) ad final URL. The page never
 # existed, so ad clicks landed on a 404; send them to the home page instead.
+# 2026-12-09: now the buying page with the full price list (/tiny-house-preise/),
+# which answers the search the ad was bought on; the home page did not show a price table.
 [[redirects]]
   from = "/tiny-house/kaufen"
-  to = "/"
+  to = "/tiny-house-preise/"
   status = 301
   force = true
 
