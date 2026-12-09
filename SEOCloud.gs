@@ -457,6 +457,7 @@ function kurulum() {
   ScriptApp.newTrigger('aiAnaliz').timeBased().everyDays(1).atHour(7).inTimezone('Europe/Istanbul').create();
   ScriptApp.newTrigger('gunlukRapor').timeBased().everyDays(1).atHour(8).inTimezone('Europe/Istanbul').create();
   ScriptApp.newTrigger('aylikRapor').timeBased().onMonthDay(1).atHour(8).inTimezone('Europe/Istanbul').create();
+  try { const u = ScriptApp.getService().getUrl(); if (u) PropertiesService.getScriptProperties().setProperty('PANEL_URL', u); } catch (e) {}
   return 'zamanlama kuruldu';
 }
 

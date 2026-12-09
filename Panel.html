@@ -153,10 +153,10 @@ function sirala(tb, i) {
   rs.sort(function (a, b) { var x = a.cells[i].innerText.replace(/\./g, '').replace(',', '.'), y = b.cells[i].innerText.replace(/\./g, '').replace(',', '.'); var nx = parseFloat(x), ny = parseFloat(y); var c = (!isNaN(nx) && !isNaN(ny)) ? nx - ny : x.localeCompare(y); return asc ? c : -c; });
   rs.forEach(function (r) { tb.appendChild(r); }); tb.dataset.s = i; tb.dataset.a = asc ? '1' : '0';
 }
-function fark(a, b, ters) {
+function fark(a, b, ters, goster) {
   if (!b) return '<span class="mu">önceki dönem verisi yok</span>';
   var p = (a - b) / b * 100; var iyi = ters ? p < 0 : p > 0;
-  return '<span class="' + (iyi ? 'up' : 'down') + '">' + (p > 0 ? '+' : '') + p.toFixed(0) + '%</span> <span class="mu">önceki ' + fmt(b) + '</span>';
+  return '<span class="' + (iyi ? 'up' : 'down') + '">' + (p > 0 ? '+' : '') + p.toFixed(0) + '%</span> <span class="mu">önceki ' + (goster ? goster(b) : fmt(b)) + '</span>';
 }
 var N = ['', 'n', 'n', 'n', 'n'];
 
@@ -175,8 +175,8 @@ function ciz() {
   $('kpis').innerHTML = [
     ['Tıklama', fmt(s.clicks), fark(s.clicks, o.clicks)],
     ['Gösterim', fmt(s.impressions), fark(s.impressions, o.impressions)],
-    ['CTR', (s.ctr * 100).toFixed(2) + '%', fark(s.ctr, o.ctr)],
-    ['Ort. pozisyon', (s.position || 0).toFixed(1), fark(s.position, o.position, true)],
+    ['CTR', (s.ctr * 100).toFixed(2) + '%', fark(s.ctr, o.ctr, false, function (x) { return (x * 100).toFixed(2) + '%'; })],
+    ['Ort. pozisyon', (s.position || 0).toFixed(1), fark(s.position, o.position, true, function (x) { return x.toFixed(1); })],
     ['AI Overviews/Mode gösterim', fmt(v.ai.impressions), '<span class="mu">' + fmt(v.ai.clicks) + ' tıklama</span>'],
   ].map(function (k) { return '<div class="card kpi"><div class="l">' + k[0] + '</div><div class="v">' + k[1] + '</div><div class="d">' + k[2] + '</div></div>'; }).join('');
 
