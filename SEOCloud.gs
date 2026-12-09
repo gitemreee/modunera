@@ -328,45 +328,51 @@ function skorla_(x, a) {
 function geminiGorevler_(anahtar, site, f) {
   const model = ayar_('GEMINI_MODEL', 'gemini-flash-latest');
   const girdi = f.firsatlar.map(function (x, i) { return Object.assign({ i: i, tip: x.tip, hedef: x.hedef }, olcum_(x), x.beklenenCtrTahmin ? { beklenenCtrTahmin: x.beklenenCtrTahmin } : {}); });
-  const istem =
+  const ust =
     'Sen kıdemli bir uluslararası SEO uzmanısın. Marka: ' + site.ad + ' (' + site.alan + ').\n' +
     'Bağlam: ' + site.baglam + '\n' +
     'Aşağıdaki fırsatlar Google Search Console\'dan ÖLÇÜLDÜ (' + f.aralik[0] + ' – ' + f.aralik[1] + ', 28 gün; gos=gösterim, tik=tıklama, poz=ortalama sıra, ctr=tıklama oranı; *0 sonekli alanlar önceki 28 gün).\n' +
     'Her fırsat için uygulanabilir TEK bir görev yaz. Kurallar: veri uydurma; ölçülmemiş sayı yazma; title önerisi 60, meta açıklama 155 karakteri geçmesin; sayfanın dilinde yaz (URL /en/ ise İngilizce, /nl/ Felemenkçe, /da/ Danca, /fr/ Fransızca, Modunera ana dil Almanca, DGT ana dil İngilizce); bağlamdaki kurallara uy (DGT için yeni sayfa önerme).\n' +
     'Ayrıca 0-100 arası TAHMİN puanları ver: ticari_niyet, rekabet (yüksek=zor), donusum, zorluk (yüksek=zor).\n' +
-    'Yalnızca JSON dizi döndür: [{"i":0,"gorev":"Türkçe kısa görev","oneri":"somut öneri: yeni title / meta / H2 / iç link hedefi","ticari_niyet":0,"rekabet":0,"donusum":0,"zorluk":0}]\n\n' +
-    JSON.stringify(girdi);
-  // Yoğunlukta (429/500/503) bekleyip tekrar dener, sonra daha hafif modele geçer.
-  const modeller = [model, 'gemini-flash-lite-latest'];
-  let yanit = null, sonHata = '';
-  for (let mi = 0; mi < modeller.length && !yanit; mi++) {
-    for (let d = 0; d < 3; d++) {
-      API_SAYAC++;
-      const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modeller[mi]) + ':generateContent', {
-        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-        headers: { 'x-goog-api-key': anahtar },
-        payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: istem }] }], generationConfig: { responseMimeType: 'application/json' } }),
-      });
-      const kod = r.getResponseCode();
-      if (kod < 300) { yanit = r; break; }
-      sonHata = modeller[mi] + ' ' + kod + ': ' + r.getContentText().slice(0, 200);
-      if ([429, 500, 503].indexOf(kod) < 0) break;
-      Utilities.sleep([5000, 15000, 0][d]);
-    }
-  }
-  if (!yanit) throw new Error('Gemini ' + sonHata);
-  const j = JSON.parse(yanit.getContentText());
-  const kullanim = j.usageMetadata || {};
-  const p = PropertiesService.getScriptProperties();
-  const ay = Utilities.formatDate(new Date(), 'Europe/Istanbul', 'yyyy-MM');
-  const k = 'GEMINI_TOKEN_' + ay;
-  p.setProperty(k, String(Number(p.getProperty(k) || 0) + (kullanim.totalTokenCount || 0)));
-  const metin = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(function (x) { return x.text || ''; }).join('');
-  let liste = [];
-  try { liste = JSON.parse(metin); } catch (e) { const m = metin.match(/\[[\s\S]*\]/); liste = m ? JSON.parse(m[0]) : []; }
+    'Kısa yaz. Yalnızca JSON dizi döndür: [{"i":0,"gorev":"Türkçe kısa görev","oneri":"somut öneri: yeni title / meta / H2 / iç link hedefi","ticari_niyet":0,"rekabet":0,"donusum":0,"zorluk":0}]\n\n';
+
+  // 8'li parçalar, hepsi aynı anda (fetchAll): toplam süre ≈ tek çağrı süresi.
+  const parcalar = [];
+  for (let i = 0; i < girdi.length; i += 8) parcalar.push(girdi.slice(i, i + 8));
+  const istek = function (m, parca) {
+    return { url: 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { 'x-goog-api-key': anahtar },
+      payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: ust + JSON.stringify(parca) }] }], generationConfig: { responseMimeType: 'application/json' } }) };
+  };
   const out = {};
-  (liste || []).forEach(function (x) { if (x && typeof x.i === 'number') out[x.i] = x; });
+  let bekleyen = parcalar.map(function (p, k) { return k; });
+  let sonHata = '';
+  const modeller = [model, model, 'gemini-flash-lite-latest'];
+  for (let tur = 0; tur < modeller.length && bekleyen.length; tur++) {
+    if (tur > 0) Utilities.sleep(5000);
+    API_SAYAC += bekleyen.length;
+    const yanitlar = UrlFetchApp.fetchAll(bekleyen.map(function (k) { return istek(modeller[tur], parcalar[k]); }));
+    const kalan = [];
+    yanitlar.forEach(function (y, n) {
+      const k = bekleyen[n], kod = y.getResponseCode();
+      if (kod >= 300) { sonHata = modeller[tur] + ' ' + kod; if ([429, 500, 503, 504].indexOf(kod) >= 0) kalan.push(k); return; }
+      const j = JSON.parse(y.getContentText());
+      tokenYaz_((j.usageMetadata || {}).totalTokenCount || 0);
+      const metin = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(function (x) { return x.text || ''; }).join('');
+      let liste = [];
+      try { liste = JSON.parse(metin); } catch (e) { const m = metin.match(/\[[\s\S]*\]/); try { liste = m ? JSON.parse(m[0]) : []; } catch (e2) { liste = []; } }
+      (liste || []).forEach(function (x) { if (x && typeof x.i === 'number') out[x.i] = x; });
+    });
+    bekleyen = kalan;
+  }
+  if (!Object.keys(out).length) throw new Error('Gemini ' + sonHata);
   return out;
+}
+
+function tokenYaz_(n) {
+  const p = PropertiesService.getScriptProperties();
+  const k = 'GEMINI_TOKEN_' + Utilities.formatDate(new Date(), 'Europe/Istanbul', 'yyyy-MM');
+  p.setProperty(k, String(Number(p.getProperty(k) || 0) + n));
 }
 
 /* =====================================================================
