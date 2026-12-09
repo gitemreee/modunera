@@ -25,6 +25,7 @@ node tools/build-nordic-redirects.mjs     # 301s for the corrected Danish slugs
 node tools/build-title-lengths.mjs        # shortens the boilerplate suffix where the title already says it
 node tools/build-privacy.mjs              # privacy notice, DE and EN, from data/privacy.json
 node tools/build-impressum.mjs            # the Impressum, from data/company.json
+node tools/build-money-pages.mjs          # /tiny-house-preise/ buying page, from pricing.json + company.json
 node tools/build-budget-bands.mjs         # enquiry budget bands, derived from pricing
 node tools/build-location-enquiry.mjs     # enquiry form on the pages that carry the traffic
 node tools/build-about-topic.mjs          # `about` names a topic, not a Product (GSC product-snippet error)

@@ -18,9 +18,9 @@ incomplete one should not be a search result.
 - [x] Registered address — Yeşiltepe Mah. 8036 Sk. No: 3A, Erenler / Sakarya (2026-10-20)
 - [x] MERSİS number — 0613200110100001 (2026-10-20); trade-register (ticaret sicil) number welcome if it differs
 - [x] Tax office and tax number — Ali Fuat Cebesoy Vergi Dairesi, 6132001101 (2026-10-20)
-- [ ] Name and role of the authorised representative(s)
+- [x] Name and role of the authorised representative(s) — Yunus Emre Çelebi (owner, 2026-12-09)
 - [x] Official e-mail address — emre@modunera.com (receives mail since 2026-10-18)
-- [ ] Written approval to publish `+90 553 543 5342` as the public number
+- [x] Written approval to publish `+90 553 543 5342` as the public number — given in writing by the owner, 2026-12-09
 - [ ] Any EU branch, subsidiary, representative or service point, with its registration
 - [ ] Named data controller, and a representative under Art. 27 GDPR if there is no EU establishment
 - [ ] Confirmation of the actual data flow: hosting, forms, WhatsApp, analytics, CRM, e-mail
@@ -30,7 +30,7 @@ incomplete one should not be a search result.
 
 Both claims have been removed from the site until this arrives.
 
-- [ ] Factory or workshop address, and the legal relationship to it (owned, leased, contracted)
+- [~] Factory or workshop address, and the legal relationship to it (owned, leased, contracted) — location Erenler, Sakarya (owner, 2026-12-09); relationship still open
 - [ ] Actual year production started, and the basis for any experience figure
 - [ ] Rights to publish real production photographs or video
 - [ ] Quality control and factory acceptance test procedure

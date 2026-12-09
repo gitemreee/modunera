@@ -124,7 +124,7 @@ function head({ rel, title, description, image, extraLd = [] }) {
 function footer(rel) {
   const root = rootFor(rel);
   return `<footer class="footer"><div class="container"><div class="footer-bottom">` +
-    `<span>&copy; <span data-year>2026</span> MODUNERA.</span>` +
+    `<span>&copy; <span data-year>2026</span> MODUNERA · MC TİNY HOUSE LTD. ŞTİ., Erenler/Sakarya.</span>` +
     `<span><a href="${root}legal/impressum/">Impressum</a> &middot; <a href="${root}legal/datenschutz/">Datenschutz</a></span>` +
     `</div></div></footer><script src="${root}assets/js/main.js"></script></body></html>`;
 }

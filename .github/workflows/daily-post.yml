@@ -12,9 +12,12 @@ name: Publish the daily practice post
 # pushed — a broken build must not reach the site just because a date arrived.
 
 on:
-  schedule:
-    # 05:12 UTC. Not on the hour: scheduled runs cluster there and get delayed.
-    - cron: "12 5 * * *"
+  # 2026-12-09: schedule switched off by the owner. Automated daily publishing
+  # is the same pattern that took dentistguideturkey.com out of Google in the
+  # August 2026 spam update; posts are now published by hand, one at a time.
+  # The queue in data/blog-daily-*.json was already empty after 2026-10-24.
+  # schedule:
+  #   - cron: "12 5 * * *"
   workflow_dispatch:
 
 permissions:

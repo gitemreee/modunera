@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-09T18:23:26.769Z",
+  "generated_at": "2026-12-09T18:39:50.353Z",
   "html_pages_seen": 15226,
-  "indexable_canonical_pages": 2249,
+  "indexable_canonical_pages": 1352,
   "approved_location_routes": 1561,
-  "excluded_location_pages": 12966,
+  "excluded_location_pages": 13864,
   "excluded_non_market_pages": 2,
-  "excluded_incomplete_legal_pages": 4,
-  "robots_tags_changed": 6572,
+  "excluded_incomplete_legal_pages": 3,
+  "robots_tags_changed": 0,
   "sitemap_files": [
     "sitemap-0001.xml"
   ],
-  "sitemap_urls": 2249,
-  "pages_with_images": 2249,
-  "pages_with_explicit_lastmod": 574
+  "sitemap_urls": 1352,
+  "pages_with_images": 1352,
+  "pages_with_explicit_lastmod": 575
 }

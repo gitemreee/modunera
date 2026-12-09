@@ -96,7 +96,7 @@ function head({ lang, rel, title, description, alternates, extraLd }) {
 function footer(lang, rel) {
   const root = rootFor(rel);
   return `<footer class="footer"><div class="container"><div class="footer-bottom">` +
-    `<span>© <span data-year>2026</span> MODUNERA.</span>` +
+    `<span>© <span data-year>2026</span> MODUNERA · MC TİNY HOUSE LTD. ŞTİ., Erenler/Sakarya.</span>` +
     `<span><a href="${root}legal/impressum/">Impressum</a> · <a href="${root}legal/datenschutz/">Datenschutz</a></span>` +
     `</div></div></footer><script src="${root}assets/js/main.js"></script></body></html>`;
 }

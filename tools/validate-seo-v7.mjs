@@ -38,7 +38,8 @@ const fail = (check, detail) => failures.push(`${check}: ${detail}`);
 const PRIVATE = ["/admin-demo/", "/customer-portal/", "/booking/", "/saved-designs/"];
 const LOCATION = ["/standorte/", "/en/locations/", "/nl/locaties/", "/da/steder/", "/fr/lieux/"];
 const VALID_HREFLANG = new Set(["de-DE", "en", "nl-NL", "da-DK", "fr", "x-default"]);
-const LEGAL = ["/legal/impressum/", "/legal/datenschutz/", "/legal/cookies/"];
+// 2026-12-09: Impressum complete (representative named, phone approved) and allowed to index.
+const LEGAL = ["/legal/datenschutz/", "/legal/cookies/"];
 /* "Demo" is legitimate in "Design Studio Demo" style product copy nowhere on this
    site, so the words below are treated as faults wherever they appear in markup. */
 const DEMO_MARKERS = ["Platzhalterseite", "vor Livegang", "Diese Demo", "This demo", "placeholder page"];

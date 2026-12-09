@@ -124,7 +124,7 @@ function footer(lang, rel) {
     `<span><a href="${root}${MODELS[lang]}">${esc(f.models)}</a> · ` +
     `<a href="${root}${hubPath(lang)}">${esc(FAQ.hub[lang].label)}</a> · ` +
     `<a href="${root}${NEWS_HUB[lang]}">${esc(f.news)}</a></span></div>` +
-    `<div class="footer-bottom"><span>© <span data-year>2026</span> MODUNERA.</span>` +
+    `<div class="footer-bottom"><span>© <span data-year>2026</span> MODUNERA · MC TİNY HOUSE LTD. ŞTİ., Erenler/Sakarya.</span>` +
     `<span><a href="${root}legal/impressum/">${esc(f.legal)}</a> · ` +
     `<a href="${root}legal/datenschutz/">${esc(f.privacy)}</a></span></div>` +
     `</div></footer><script src="${root}assets/js/main.js"></script></body></html>`;

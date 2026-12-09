@@ -100,7 +100,9 @@ function isNonMarket(route) {
 // same gap as its German twin — no legal entity named, section 1 of
 // REQUIRED-BUSINESS-INPUTS.md — and an incomplete notice should not be
 // indexed in one language while it is withheld in the other.
-const INCOMPLETE_LEGAL = ["/legal/impressum/", "/legal/datenschutz/", "/legal/cookies/", "/en/legal/privacy/"];
+// 2026-12-09: Impressum complete (representative named by the owner) and indexable.
+const COMPLETE_LEGAL = ["/legal/impressum/"];
+const INCOMPLETE_LEGAL = ["/legal/datenschutz/", "/legal/cookies/", "/en/legal/privacy/"];
 
 function collectImages(html, canonical) {
   const images = [];
@@ -135,6 +137,10 @@ for (const entry of policy.entries || []) {
   }
 }
 
+// 2026-12-09: location leaves with zero impressions in 120 days (data/location-prune.json).
+const prune = await loadJson("data/location-prune.json", { routes: [] });
+const pruned = new Set((prune.routes || []).map(normaliseRoute).filter(Boolean));
+
 const htmlFiles = (await walk(ROOT)).filter(file => file.endsWith("index.html"));
 const pages = [];
 const failures = [];
@@ -163,6 +169,13 @@ for (const file of htmlFiles) {
       html = updated;
       changedRobots += 1;
     }
+  } else if (COMPLETE_LEGAL.includes(route)) {
+    const updated = setRobots(html, INDEX_ROBOTS);
+    if (updated !== html) {
+      await writeFile(file, updated);
+      html = updated;
+      changedRobots += 1;
+    }
   } else if (location) {
     /* Hubs are not leaves. The gate exists for the 14,514 programmatic CITY
        pages; the 127 country/region hubs above them are navigation — the pages
@@ -174,7 +187,7 @@ for (const file of htmlFiles) {
     const dir = path.dirname(file);
     const hasChildDirs = (await readdir(dir, { withFileTypes: true }))
       .some((e) => e.isDirectory() && existsSync(path.join(dir, e.name, "index.html")));
-    const shouldIndex = hasChildDirs || approved.has(normaliseRoute(route));
+    const shouldIndex = hasChildDirs || (approved.has(normaliseRoute(route)) && !pruned.has(normaliseRoute(route)));
     const updated = setRobots(html, shouldIndex ? INDEX_ROBOTS : NOINDEX_ROBOTS);
     if (updated !== html) {
       await writeFile(file, updated);

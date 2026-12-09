@@ -1,18 +1,16 @@
 {
   "_comment": [
-    "The legal entity behind MODUNERA, as supplied by the owner on 2026-10-20.",
+    "The legal entity behind MODUNERA, as supplied by the owner on 2026-10-20 and 2026-12-09.",
     "Read by tools/build-impressum.mjs (the Impressum), tools/build-privacy.mjs",
     "(the controller in the privacy notice) and the English home's Organization",
     "schema. Nothing here is inferred: a field the owner has not supplied is null",
     "and the Impressum lists it as still to be added.",
     "",
-    "Still open (REQUIRED-BUSINESS-INPUTS.md section 1): the authorised",
-    "Still open (REQUIRED-BUSINESS-INPUTS.md section 1): the authorised",
-    "representative(s) (Müdür) by name and written approval for the public phone",
-    "number. MERSİS was supplied on 2026-10-20. Until the representative is here,",
-    "the Impressum is incomplete under § 5 DDG and the legal pages stay noindex."
+    "2026-12-09: owner named himself (Yunus Emre Çelebi) as the authorised representative,",
+    "approved publishing +90 553 543 5342, and stated production is in Erenler, Sakarya.",
+    "Still open: EU representative under Art. 27 GDPR (privacy notice stays noindex until then)."
   ],
-  "updated": "2026-10-20",
+  "updated": "2026-12-09",
   "legal_name": "MC TİNY HOUSE ÜRETİM VE DIŞ TİCARET LİMİTED ŞİRKETİ",
   "legal_form": {
     "tr": "Limited Şirketi",
@@ -35,7 +33,7 @@
   "tax_number": "6132001101",
   "email": "emre@modunera.com",
   "phone": "+90 553 543 5342",
-  "representatives": null,
+  "representatives": "Yunus Emre Çelebi",
   "trade_register": null,
   "mersis": "0613200110100001",
   "history": {
@@ -48,5 +46,12 @@
       "destination_en": "Bremen, Germany"
     },
     "units_shipped_since_2019": "500+"
+  },
+  "phone_publication_approved": "2026-12-09",
+  "production": {
+    "_source": "Owner's statement, 2026-12-09.",
+    "district": "Erenler",
+    "province": "Sakarya",
+    "country_code": "TR"
   }
 }
