@@ -14,10 +14,14 @@ Site sahibinin seçimi (2026-12-09). Sunucu, veritabanı ve fatura gerektirmiyor
 
 | Saat | İş | Ne yapar |
 |---|---|---|
+| Pazartesi 05:00 | `psiKontrol` | PageSpeed (mobil): site başına ana sayfa + en çok gösterim alan 5 sayfa → db_psi. |
+| Çarşamba 05:00 | `rakipAnaliz` | En çok gösterim alan 20 sorgu için Google ilk 20 sonucu (DataForSEO, yalnızca kimlik bilgisi girildiyse) → db_rakip. |
 | 06:00 | `veriTopla` | Search Console'dan son tamamlanmış günün toplamları, 250 sorgu, 250 sayfa, ülke ve cihaz verisi → db_* sekmeleri. Aynı gün tekrar çalışırsa üzerine yazar, mükerrer kayıt oluşmaz. İlk çalışmada geçmişi doldurur. |
+| 06:15 | `ga4Topla` | GA4: son 7 gün, kanal bazında oturum / etkileşimli oturum / dönüşüm → db_ga4. |
 | 06:30 | `gunlukIndeks` | Site başına 40 URL'yi URL Inspection API ile kontrol eder, 5+5 sayfayı IndexNow'a gönderir. |
 | 07:00 | `aiAnaliz` | Fırsat bulucu (4–20. sıra, düşük CTR, trafik kaybı, yamyamlık, ülke fırsatı, yeni görünürlük) + Gemini görevleri → ai_gorevler. |
 | 08:00 | `gunlukRapor` | İki marka için yönetici e-postası. |
+| Saatte bir | `githubAktar` | Panelde onaylanan görevi ilgili depoda `seo-gorev` etiketli issue olarak açar, görevi "işlemde" yapar (yalnızca GITHUB_TOKEN girildiyse). Kod değiştirmez. |
 | Pazartesi 09:00 | `raporuCalistir` | Haftalık AI görünürlük raporu. |
 | Ayın 1'i 08:00 | `aylikRapor` | 28/90/365 gün karşılaştırmalı rapor. |
 
@@ -32,7 +36,7 @@ Her iş hata alırsa 20 sn sonra bir kez yeniden dener, yine düşerse e-posta a
 | Veri güvenilirliği | 10 | ÖLÇÜM (gösterim hacmi) |
 | Ticari niyet | 20 | TAHMİN (Gemini) |
 | Dönüşüm potansiyeli | 15 | TAHMİN (Gemini) |
-| Rekabet | 10 | TAHMİN (Gemini). Lisanslı SERP verisi bağlı değil. |
+| Rekabet | 10 | TAHMİN (Gemini). DataForSEO bağlanınca rakip tablosu panelde ölçüm olarak görünür; skora henüz katılmıyor. |
 | Uygulama zorluğu | 10 | TAHMİN (Gemini) |
 
 Gemini anahtarı yoksa tahmin bileşenleri 50 sayılır ve görevde "yalnızca ölçüm skoru" yazar. Düşük CTR tespiti, pozisyona göre beklenen CTR eğrisini kullanır; bu eğri de tahmindir.
@@ -45,6 +49,12 @@ Gemini anahtarı yoksa tahmin bileşenleri 50 sayılır ve görevde "yalnızca �
 | `GEMINI_MODEL` | Varsayılan `gemini-flash-latest` (her zaman güncel Flash). |
 | `RAPOR_EPOSTA` | Rapor alıcısı. |
 | `PANEL_URL` | `kurulum()` yazar. |
+| `GITHUB_TOKEN` | Fine-grained token: yalnızca gitemreee/modunera ve gitemreee/dentistguideturkey, izin "Issues: Read and write". |
+| `NETLIFY_TOKEN` | Netlify → User settings → Applications → Personal access token. Yalnızca okunur (yayın listesi). |
+| `PSI_KEY` | İsteğe bağlı. Boşsa PageSpeed çağrısı OAuth ile kendi projemizin kotasından gider. |
+| `ADS_DEV_TOKEN`, `ADS_CUSTOMER_ID`, `ADS_LOGIN_CUSTOMER_ID` | Google Ads API geliştirici token (API Center'dan başvuru) ve hesap kimlikleri. |
+| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` | Lisanslı SERP sağlayıcısı. Google sonuç sayfası doğrudan kazınmaz. |
+| `GA4_MOD`, `GA4_DGT` | GA4 mülk kimliği; ilk çalışmada otomatik bulunur. |
 
 ## Kotalar ve maliyet
 
@@ -56,14 +66,22 @@ Gemini anahtarı yoksa tahmin bileşenleri 50 sayılır ve görevde "yalnızca �
 | Apps Script (ücretsiz hesap) | 6 dk/çalıştırma, 90 dk/gün tetikleyici, 100 e-posta/gün | ~3 dk, 2–3 e-posta | 0 |
 | Google Sheets | 10 milyon hücre | yılda ~3 milyon (400 günden eski kırılımlar ayın 1'inde silinir) | 0 |
 | Gemini API | AI Studio ücretsiz katmanı yeterli | günde 2 çağrı | 0 (ücretli katmanda ayda < 1 $) |
+| PageSpeed Insights | 25.000/gün (proje kotası) | haftada 12 | 0 |
+| GA4 Data/Admin API | 200.000 token/gün | ~10 istek | 0 |
+| GitHub / Netlify API | 5.000/saat / 500/dk | birkaç | 0 |
+| DataForSEO (isteğe bağlı) | ücretli | haftada 40 sorgu | ~0,08 $/hafta (tahmin, sağlayıcı fiyatı) |
 
-## Henüz yok (sonraki aşamalar)
+## Bağlantı bekleyenler (kod hazır, anahtar/karar sahibinde)
 
-- GitHub PR ajanı (değişiklikleri ayrı dalda hazırlayıp onaya sunma)
-- Google Analytics Data API, Google Ads API (geliştirici token başvurusu gerekir), PageSpeed Insights, Netlify API
-- Rakip analizi: lisanslı SERP sağlayıcısı gerekir (ücretli). Search Console rakip verisi vermez.
-- Ülke haritası (şu an ülke tablosu + çubuk), panelde İngilizce dil seçeneği
-- Çok kullanıcılı rol yönetimi: panel şu an yalnızca sahibine açık
+- **GitHub görev ajanı:** GITHUB_TOKEN girilince çalışır. Bilinçli olarak issue açar, PR açmaz: iki site de üreticiden çıkıyor (gen.cjs, tools/*.mjs) ve bir değişikliğin doğru yolu o depoların kurallarına bağlı. Kod değişikliği ayrı dalda, yönetici onayıyla yapılır.
+- **Netlify:** NETLIFY_TOKEN girilince Teknik SEO sayfasında son 6 yayın görünür.
+- **Google Ads:** geliştirici token başvurusu (Google Ads → Araçlar → API Center) onaylanınca.
+- **Rakip analizi:** DataForSEO hesabı açılırsa. Açılmazsa rakip sütunu Gemini tahmini olarak kalır.
+- **Modunera GA4:** bu Google hesabında modunera.com'a ait GA4 akışı yok. Mülk başka hesaptaysa o hesaba yns01022@gmail.com'a Görüntüleyici yetkisi verilmeli.
+
+## Yapılmayan
+
+- Çok kullanıcılı roller: panel "yalnızca ben" olarak yayında. Kişisel Gmail hesaplarında Apps Script başka kullanıcının kim olduğunu güvenilir biçimde göremez; rol yönetimi için Google Workspace veya ayrı bir sunucu (Cloud Run + giriş) gerekir.
 
 ## Kod güncelleme
 
