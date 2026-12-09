@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-09T18:39:50.353Z",
+  "generated_at": "2026-12-09T18:45:25.190Z",
   "html_pages_seen": 15226,
   "indexable_canonical_pages": 1352,
   "approved_location_routes": 1561,
   "excluded_location_pages": 13864,
   "excluded_non_market_pages": 2,
   "excluded_incomplete_legal_pages": 3,
-  "robots_tags_changed": 0,
+  "robots_tags_changed": 6961,
   "sitemap_files": [
     "sitemap-0001.xml"
   ],
