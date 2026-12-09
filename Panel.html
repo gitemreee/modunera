@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#0B0D12;--bg2:#12151C;--card:#151922;--line:#232836;--tx:#E8EAF0;--mu:#8B93A7;--ac:#6E8BFF;--ok:#3CCB7F;--bad:#FF6B6B;--warn:#F5B84B}
+html.light{--bg:#F6F7F9;--bg2:#FFFFFF;--card:#FFFFFF;--line:#E4E7EC;--tx:#0F1A2E;--mu:#5B6472;--ac:#3B5BDB;--ok:#1E9E5A;--bad:#D64545;--warn:#B7791F}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+a{color:var(--ac)}.app{display:flex;min-height:100vh}
+nav{width:220px;background:var(--bg2);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;flex-shrink:0}
+nav .logo{font-weight:600;font-size:15px;padding:0 8px 14px}nav .logo span{color:var(--mu);font-weight:400;font-size:12px;display:block}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mu);padding:8px 10px;border-radius:7px;font:inherit;cursor:pointer}
+nav button.on,nav button:hover{background:var(--card);color:var(--tx)}
+main{flex:1;min-width:0;padding:22px 26px 60px}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:20px;font-weight:600;margin:0 auto 0 0}
+select,input,.btn{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
+.btn{cursor:pointer}.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .l{color:var(--mu);font-size:12px}.kpi .v{font-size:24px;font-weight:600;margin-top:4px}.kpi .d{font-size:12px;margin-top:2px}
+.up{color:var(--ok)}.down{color:var(--bad)}.mu{color:var(--mu)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+h3{font-size:14px;margin:0 0 10px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mu);font-weight:500;cursor:pointer;white-space:nowrap}td.n,th.n{text-align:right}
+.tw{overflow-x:auto}.note{font-size:12px;color:var(--mu);margin:8px 0 0}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;border:1px solid var(--line);color:var(--mu)}
+.score{font-weight:700;font-size:16px}.task{border-bottom:1px solid var(--line);padding:12px 0}.task:last-child{border:0}
+.task .meta{font-size:12px;color:var(--mu)}.task .act{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.task .act button{font-size:12px;padding:4px 9px}.bar{height:6px;background:var(--ac);border-radius:3px;opacity:.7}
+.sec{display:none}.sec.on{display:block}.load{color:var(--mu);padding:30px 0}
+@media(max-width:820px){nav{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;width:auto;display:flex;overflow-x:auto;padding:6px;border-right:0;border-top:1px solid var(--line);z-index:9}
+nav .logo{display:none}nav button{white-space:nowrap;width:auto;font-size:12px}main{padding:14px 12px 90px}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav id="nav">
+  <div class="logo">SEO Intelligence Cloud<span>Modunera · DentistGuideTurkey</span></div>
+  <button data-s="ozet" class="on">Overview</button>
+  <button data-s="perf">Search Performance</button>
+  <button data-s="kw">Keyword Intelligence</button>
+  <button data-s="ulke">Country Intelligence</button>
+  <button data-s="indeks">Indexing</button>
+  <button data-s="ai">AI Agent · Tasks</button>
+  <button data-s="api">API Integrations</button>
+  <button data-s="log">System Logs</button>
+</nav>
+<main>
+  <div class="top">
+    <h1 id="baslik">Overview</h1>
+    <select id="site"><option value="MOD">Modunera</option><option value="DGT">DentistGuideTurkey</option></select>
+    <select id="gun"><option value="7">7 gün</option><option value="28" selected>28 gün</option><option value="90">90 gün</option><option value="180">180 gün</option><option value="365">365 gün</option></select>
+    <button class="btn" id="tema">◐</button>
+  </div>
+  <div id="durum" class="note"></div>
+
+  <section class="sec on" id="s-ozet">
+    <div class="kpis" id="kpis"></div>
+    <div class="card"><h3>Tıklama ve gösterim</h3><canvas id="ch" height="110"></canvas></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card"><h3>En çok tıklanan sorgular</h3><div class="tw" id="t-q5"></div></div>
+      <div class="card"><h3>En yüksek skorlu AI görevleri</h3><div id="t-g5"></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-perf">
+    <div class="card"><h3>Açılış sayfaları</h3><div class="tw" id="t-page"></div></div>
+    <div class="card" style="margin-top:14px"><h3>Cihazlar</h3><div class="tw" id="t-dev"></div></div>
+  </section>
+
+  <section class="sec" id="s-kw">
+    <div class="card"><h3>Fırsat: 4–20. sıradaki sorgular</h3><div class="tw" id="t-420"></div></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card"><h3>Yeni görünürlük kazanan</h3><div class="tw" id="t-kaz"></div></div>
+      <div class="card"><h3>Kaybedilen (önceki dönemde vardı)</h3><div class="tw" id="t-kay"></div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Tüm sorgular</h3><input id="ara" placeholder="Sorgu ara…" style="margin-bottom:8px;width:100%"><div class="tw" id="t-q"></div></div>
+  </section>
+
+  <section class="sec" id="s-ulke">
+    <div class="card"><h3>Ülkeler</h3><div class="tw" id="t-ulke"></div></div>
+  </section>
+
+  <section class="sec" id="s-indeks">
+    <div class="card"><h3>İndeks durumu (URL Inspection API, kademeli kontrol)</h3><div id="ind-ozet" class="note"></div><div class="tw" id="t-ind"></div></div>
+  </section>
+
+  <section class="sec" id="s-ai">
+    <div class="card"><h3>AI görevleri</h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+        <select id="gfil"><option value="acik">Açık (yeni + onaylandı)</option><option value="">Hepsi</option><option value="yapıldı">Yapıldı</option><option value="reddedildi">Reddedildi</option></select>
+        <button class="btn" onclick="calistir('aiAnaliz')">AI analizini şimdi çalıştır</button>
+      </div>
+      <p class="note">Skor 0–100. "ÖLÇÜM" kısmı Search Console verisidir; "TAHMİN" kısmı Gemini'nin değerlendirmesidir. Rekabet verisi için lisanslı SERP sağlayıcısı bağlı değil.</p>
+      <div id="t-gorev"></div></div>
+  </section>
+
+  <section class="sec" id="s-api">
+    <div class="card"><h3>Entegrasyonlar</h3><div id="api-l"></div></div>
+    <div class="card" style="margin-top:14px"><h3>Ayarlar</h3>
+      <p class="note">Gemini anahtarı sunucu tarafında (Script Properties) saklanır, panele geri gönderilmez.</p>
+      <div style="display:grid;gap:8px;max-width:520px">
+        <label>Gemini API anahtarı <input id="a-key" type="password" placeholder="AIza…" style="width:100%"></label>
+        <label>Gemini modeli <input id="a-model" placeholder="gemini-flash-latest" style="width:100%"></label>
+        <label>Rapor e-postası <input id="a-mail" style="width:100%"></label>
+        <button class="btn p" onclick="ayarlar()">Kaydet</button>
+      </div>
+      <h3 style="margin-top:18px">Elle çalıştır</h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn" onclick="calistir('veriTopla')">Veri topla</button>
+        <button class="btn" onclick="calistir('gunlukIndeks')">İndeks kontrol</button>
+        <button class="btn" onclick="calistir('aiAnaliz')">AI analizi</button>
+        <button class="btn" onclick="calistir('gunlukRapor')">Günlük raporu gönder</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-log">
+    <div class="card"><h3>Sistem kayıtları</h3><div class="tw" id="t-log"></div></div>
+  </section>
+</main>
+</div>
+<script>
+var V = null, G = [], CH = null;
+var $ = function (id) { return document.getElementById(id); };
+var fmt = function (n) { return Number(n || 0).toLocaleString('tr-TR'); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+var kisa = function (u) { return String(u).replace(/^https?:\/\/[^/]+/, '') || '/'; };
+try { if (localStorage.getItem('seo_tema') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+
+function run(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function (ok, no) {
+    var r = google.script.run.withSuccessHandler(ok).withFailureHandler(no);
+    r[fn].apply(r, args);
+  });
+}
+
+function tablo(el, bas, rows, sinif) {
+  var h = '<table><thead><tr>' + bas.map(function (b, i) { return '<th class="' + ((sinif || [])[i] || '') + '" data-i="' + i + '">' + b + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return '<td class="' + ((sinif || [])[i] || '') + '">' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  $(el).innerHTML = rows.length ? h : '<p class="note">Bu dönemde veri yok.</p>';
+  var ths = $(el).querySelectorAll('th');
+  ths.forEach(function (th) { th.onclick = function () { sirala($(el).querySelector('tbody'), +th.dataset.i); }; });
+}
+function sirala(tb, i) {
+  var rs = Array.prototype.slice.call(tb.rows);
+  var asc = tb.dataset.s == i ? !(tb.dataset.a === '1') : false;
+  rs.sort(function (a, b) { var x = a.cells[i].innerText.replace(/\./g, '').replace(',', '.'), y = b.cells[i].innerText.replace(/\./g, '').replace(',', '.'); var nx = parseFloat(x), ny = parseFloat(y); var c = (!isNaN(nx) && !isNaN(ny)) ? nx - ny : x.localeCompare(y); return asc ? c : -c; });
+  rs.forEach(function (r) { tb.appendChild(r); }); tb.dataset.s = i; tb.dataset.a = asc ? '1' : '0';
+}
+function fark(a, b, ters) {
+  if (!b) return '<span class="mu">önceki dönem verisi yok</span>';
+  var p = (a - b) / b * 100; var iyi = ters ? p < 0 : p > 0;
+  return '<span class="' + (iyi ? 'up' : 'down') + '">' + (p > 0 ? '+' : '') + p.toFixed(0) + '%</span> <span class="mu">önceki ' + fmt(b) + '</span>';
+}
+var N = ['', 'n', 'n', 'n', 'n'];
+
+function yukle() {
+  $('durum').textContent = 'Search Console\'dan yükleniyor…';
+  var site = $('site').value, gun = $('gun').value;
+  Promise.all([run('panelVerisi', site, gun), run('panelGorevler', site)]).then(function (s) {
+    V = JSON.parse(s[0]); G = JSON.parse(s[1]); ciz();
+  }).catch(function (e) { $('durum').textContent = 'Hata: ' + e.message; });
+}
+
+function ciz() {
+  var v = V;
+  $('durum').innerHTML = 'Veri: ' + v.aralik[0] + ' – ' + v.aralik[1] + ' (karşılaştırma ' + v.onceAralik[0] + ' – ' + v.onceAralik[1] + '). Search Console 2–3 gün geriden gelir; gerçek zamanlı değildir.' + (v.guncel ? ' Son toplu veri toplama: ' + new Date(v.guncel).toLocaleString('tr-TR') + '.' : '');
+  var s = v.simdi, o = v.once;
+  $('kpis').innerHTML = [
+    ['Tıklama', fmt(s.clicks), fark(s.clicks, o.clicks)],
+    ['Gösterim', fmt(s.impressions), fark(s.impressions, o.impressions)],
+    ['CTR', (s.ctr * 100).toFixed(2) + '%', fark(s.ctr, o.ctr)],
+    ['Ort. pozisyon', (s.position || 0).toFixed(1), fark(s.position, o.position, true)],
+    ['AI Overviews/Mode gösterim', fmt(v.ai.impressions), '<span class="mu">' + fmt(v.ai.clicks) + ' tıklama</span>'],
+  ].map(function (k) { return '<div class="card kpi"><div class="l">' + k[0] + '</div><div class="v">' + k[1] + '</div><div class="d">' + k[2] + '</div></div>'; }).join('');
+
+  if (CH) CH.destroy();
+  var cs = getComputedStyle(document.documentElement);
+  CH = new Chart($('ch'), { type: 'line', data: { labels: v.trend.map(function (r) { return r[0].slice(5); }), datasets: [
+    { label: 'Tıklama', data: v.trend.map(function (r) { return r[1]; }), borderColor: cs.getPropertyValue('--ac'), yAxisID: 'y', tension: .3, pointRadius: 0 },
+    { label: 'Gösterim', data: v.trend.map(function (r) { return r[2]; }), borderColor: cs.getPropertyValue('--mu'), yAxisID: 'y1', tension: .3, pointRadius: 0 }] },
+    options: { interaction: { mode: 'index', intersect: false }, plugins: { legend: { labels: { color: cs.getPropertyValue('--mu') } } },
+      scales: { x: { ticks: { color: cs.getPropertyValue('--mu'), maxTicksLimit: 8 }, grid: { display: false } }, y: { ticks: { color: cs.getPropertyValue('--mu') } }, y1: { position: 'right', ticks: { color: cs.getPropertyValue('--mu') }, grid: { display: false } } } } });
+
+  var satir = function (r) { return [esc(r[0]), fmt(r[1]), fmt(r[2]), r[3] + '%', r[4]]; };
+  tablo('t-q5', ['Sorgu', 'Tık', 'Gös.', 'CTR', 'Poz.'], v.sorgular.slice(0, 10).map(satir), N);
+  tablo('t-q', ['Sorgu', 'Tık', 'Gös.', 'CTR', 'Poz.'], v.sorgular.map(satir), N);
+  tablo('t-page', ['Sayfa', 'Tık', 'Gös.', 'CTR', 'Poz.'], v.sayfalar.map(function (r) { return [esc(kisa(r[0])), fmt(r[1]), fmt(r[2]), r[3] + '%', r[4]]; }), N);
+  tablo('t-dev', ['Cihaz', 'Tık', 'Gös.', 'CTR', 'Poz.'], v.cihazlar.map(satir), N);
+  var maxU = Math.max.apply(null, v.ulkeler.map(function (r) { return r[2]; }).concat([1]));
+  tablo('t-ulke', ['Ülke', 'Tık', 'Gös.', 'CTR', 'Poz.', ''], v.ulkeler.map(function (r) { return [r[0].toUpperCase(), fmt(r[1]), fmt(r[2]), r[3] + '%', r[4], '<div class="bar" style="width:' + Math.round(r[2] / maxU * 100) + '%"></div>']; }), N.concat(['']));
+  tablo('t-420', ['Sorgu', 'Gös.', 'Tık', 'Poz.'], v.firsat420.map(function (r) { return [esc(r[0]), fmt(r[1]), fmt(r[2]), r[3]]; }), N);
+  tablo('t-kaz', ['Sorgu', 'Gös.', 'Poz.'], v.kazanilan.map(function (r) { return [esc(r[0]), fmt(r[1]), r[2]]; }), N);
+  tablo('t-kay', ['Sorgu', 'Önceki gös.', 'Önceki poz.'], v.kaybedilen.map(function (r) { return [esc(r[0]), fmt(r[1]), r[2]]; }), N);
+  gorevCiz();
+  $('t-g5').innerHTML = G.filter(function (g) { return g.durum === 'yeni' || g.durum === 'onaylandı'; }).slice(0, 5).map(gorevHtml).join('') || '<p class="note">Henüz görev yok. AI Agent sekmesinden analizi çalıştırın.</p>';
+}
+
+function gorevHtml(g) {
+  return '<div class="task" id="g-' + g.id + '"><div><span class="score">' + g.skor + '</span> <span class="pill">' + esc(g.tip) + '</span> <span class="pill">' + esc(g.durum) + '</span></div>' +
+    '<div style="margin-top:4px"><b>' + esc(g.gorev) + '</b></div><div class="meta">' + esc(kisa(g.hedef)) + ' · ' + esc(g.tarih) + '</div>' +
+    (g.oneri ? '<div style="margin-top:4px">' + esc(g.oneri) + '</div>' : '') +
+    '<div class="meta" style="margin-top:4px">' + esc(g.dokum) + '</div><div class="meta">Ölçüm: ' + esc(g.olcum) + '</div>' +
+    (g.not ? '<div class="meta">' + esc(g.not) + '</div>' : '') +
+    '<div class="act"><button class="btn" onclick="durum(\'' + g.id + '\',\'onaylandı\')">Onayla</button><button class="btn" onclick="durum(\'' + g.id + '\',\'yapıldı\')">Yapıldı</button><button class="btn" onclick="durum(\'' + g.id + '\',\'reddedildi\')">Reddet</button></div></div>';
+}
+function gorevCiz() {
+  var f = $('gfil').value;
+  var l = G.filter(function (g) { return f === 'acik' ? (g.durum === 'yeni' || g.durum === 'onaylandı') : (!f || g.durum === f); });
+  $('t-gorev').innerHTML = l.map(gorevHtml).join('') || '<p class="note">Bu filtrede görev yok.</p>';
+}
+function durum(id, d) {
+  run('gorevDurum', id, d).then(function () { G.forEach(function (g) { if (g.id === id) g.durum = d; }); gorevCiz(); }).catch(function (e) { alert(e.message); });
+}
+
+function indeksYukle() {
+  var ad = $('site').value === 'MOD' ? 'Modunera' : 'DentistGuideTurkey';
+  run('panelIndeks', ad).then(function (s) {
+    var r = JSON.parse(s), ic = r.filter(function (x) { return x[3] === 'evet'; }).length;
+    $('ind-ozet').textContent = r.length + ' sayfa kontrol edildi · ' + ic + ' Google dizininde · ' + (r.length - ic) + ' değil. Her gün en eski kontrol edilenlerden 40 sayfa yeniden kontrol edilir.';
+    tablo('t-ind', ['URL', 'Durum', 'Dizinde', 'Son tarama', 'Son kontrol', 'Son IndexNow'], r.map(function (x) { return [esc(kisa(x[1])), esc(x[2]), x[3], x[4], x[5], x[6]]; }));
+  });
+}
+function apiYukle() {
+  run('panelEntegrasyonlar').then(function (s) {
+    var a = JSON.parse(s);
+    $('api-l').innerHTML = '<table><tbody>' + [
+      ['Google Search Console API', a.gsc], ['URL Inspection API', a.gsc], ['IndexNow (Bing, Yandex)', a.indexnow],
+      ['Gemini API', a.gemini + ' · model ' + esc(a.geminiModel) + ' · bu ay ' + fmt(a.geminiToken) + ' token'],
+      ['E-posta (Gmail)', esc(a.eposta)], ['Zamanlanmış görevler', esc(a.tetikler.join(', '))]
+    ].map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') +
+      a.bekleyen.map(function (b) { return '<tr><td>' + esc(b) + '</td><td class="mu">henüz bağlı değil</td></tr>'; }).join('') + '</tbody></table>';
+    $('a-model').value = a.geminiModel; $('a-mail').value = a.eposta;
+  });
+}
+function logYukle() {
+  run('panelLog').then(function (s) { tablo('t-log', ['Zaman', 'İş', 'Durum', 'Mesaj', 'Süre (sn)', 'API'], JSON.parse(s).map(function (r) { return r.map(esc); })); });
+}
+function ayarlar() {
+  var p = [];
+  if ($('a-key').value) p.push(run('ayarKaydet', 'GEMINI_KEY', $('a-key').value));
+  p.push(run('ayarKaydet', 'GEMINI_MODEL', $('a-model').value || 'gemini-flash-latest'));
+  if ($('a-mail').value) p.push(run('ayarKaydet', 'RAPOR_EPOSTA', $('a-mail').value));
+  Promise.all(p).then(function () { $('a-key').value = ''; apiYukle(); alert('Kaydedildi'); }).catch(function (e) { alert(e.message); });
+}
+function calistir(is) {
+  $('durum').textContent = is + ' çalışıyor… (birkaç dakika sürebilir)';
+  run('manuelCalistir', is).then(function (r) { $('durum').textContent = is + ': ' + r; yukle(); }).catch(function (e) { $('durum').textContent = is + ' hata: ' + e.message; });
+}
+
+document.querySelectorAll('nav button').forEach(function (b) {
+  b.onclick = function () {
+    document.querySelectorAll('nav button').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on');
+    document.querySelectorAll('.sec').forEach(function (x) { x.classList.remove('on'); }); $('s-' + b.dataset.s).classList.add('on');
+    $('baslik').textContent = b.textContent;
+    if (b.dataset.s === 'indeks') indeksYukle(); if (b.dataset.s === 'api') apiYukle(); if (b.dataset.s === 'log') logYukle();
+  };
+});
+$('site').onchange = function () { yukle(); var on = document.querySelector('nav button.on').dataset.s; if (on === 'indeks') indeksYukle(); };
+$('gun').onchange = yukle; $('gfil').onchange = gorevCiz;
+$('ara').oninput = function () { var q = this.value.toLowerCase(); $('t-q').querySelectorAll('tbody tr').forEach(function (r) { r.style.display = r.cells[0].innerText.toLowerCase().indexOf(q) >= 0 ? '' : 'none'; }); };
+$('tema').onclick = function () { var l = document.documentElement.classList.toggle('light'); try { localStorage.setItem('seo_tema', l ? 'light' : 'dark'); } catch (e) {} if (V) ciz(); };
+yukle();
+</script>
+</body>
+</html>
