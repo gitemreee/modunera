@@ -240,7 +240,8 @@ const RAKIP_BASLIK = ['Site', 'Tarih', 'Sorgu', 'Bizim sıra', 'Rakip alan', 'Ra
 function rakipAnaliz_() {
   const login = ayar_('DATAFORSEO_LOGIN', ''), sifre = ayar_('DATAFORSEO_PASSWORD', '');
   const gKey = ayar_('GEMINI_KEY', '');
-  if (!(login && sifre) && !gKey) return 'Ne DataForSEO ne Gemini anahtarı var';
+  const serper = ayar_('SERPER_KEY', '');
+  if (!serper && !(login && sifre) && !gKey) return 'Rakip kaynağı yok (Serper, DataForSEO veya Gemini)';
   const sh = sayfa_('db_rakip', RAKIP_BASLIK);
   const bugun = tarih_(new Date());
   const t0 = Date.now();
@@ -250,7 +251,8 @@ function rakipAnaliz_() {
     const sorgular = q_(su, { startDate: gunEkle_(son, -27), endDate: son, type: 'web', dimensions: ['query'], rowLimit: 300 })
       .filter(function (r) { return r.keys[0].indexOf(site.alan.split('.')[0]) < 0; }) // marka sorguları hariç
       .sort(function (a, b) { return b.impressions - a.impressions; }).slice(0, EK.rakipSorgu);
-    const satirlar = login && sifre ? rakipDataForSeo_(site, sorgular, ay, login, sifre, bugun) : rakipGemini_(site, sorgular, ay, gKey, bugun, t0);
+    const satirlar = serper ? rakipSerper_(site, sorgular, ay, serper, bugun)
+      : login && sifre ? rakipDataForSeo_(site, sorgular, ay, login, sifre, bugun) : rakipGemini_(site, sorgular, ay, gKey, bugun, t0);
     yerineYaz_(sh, site.id, function (t) { return t === bugun; }, satirlar.rows);
     ozet.push(site.id + ': ' + satirlar.n + ' sorgu, ' + satirlar.rows.length + ' rakip satırı' + (satirlar.hata ? ' (' + satirlar.hata + ')' : ''));
   });
@@ -258,6 +260,29 @@ function rakipAnaliz_() {
 }
 
 function alan_(u) { return String(u || '').replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].toLowerCase(); }
+
+
+/* Serper.dev: gerçek Google sonuçları (canlı, önbelleksiz). Kayıtta 2.500 ücretsiz sorgu, kart yok.
+   İlk 10 sonuç = 1 kredi (11–100 sonuç 2 kredi). Haftada 2 × 12 sorgu = 24 kredi → ücretsiz kota yaklaşık iki yıl. */
+function rakipSerper_(site, sorgular, ay, anahtar, bugun) {
+  API_SAYAC += sorgular.length;
+  const gl = ay.dil === 'de' ? 'de' : 'gb';
+  const yan = UrlFetchApp.fetchAll(sorgular.map(function (r) {
+    return { url: 'https://google.serper.dev/search', method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { 'X-API-KEY': anahtar }, payload: JSON.stringify({ q: r.keys[0], gl: gl, hl: ay.dil, num: 10 }) };
+  }));
+  const rows = []; let hata = '', n = 0;
+  yan.forEach(function (y, i) {
+    if (y.getResponseCode() >= 300) { hata = 'Serper ' + y.getResponseCode() + ' ' + y.getContentText().slice(0, 120); return; }
+    const org = JSON.parse(y.getContentText()).organic || [];
+    const biz = org.filter(function (x) { return alan_(x.link) === site.alan; })[0];
+    org.filter(function (x) { return alan_(x.link) !== site.alan && (!biz || x.position < biz.position); }).slice(0, 10).forEach(function (x) {
+      rows.push([site.id, bugun, sorgular[i].keys[0], biz ? biz.position : '10+', alan_(x.link), x.position, x.link, x.title || '', 'Serper: Google ' + gl.toUpperCase() + ' sonuçları']);
+    });
+    n++;
+  });
+  return { rows: rows, n: n, hata: hata };
+}
 
 function rakipDataForSeo_(site, sorgular, ay, login, sifre, bugun) {
   const auth = 'Basic ' + Utilities.base64Encode(login + ':' + sifre);

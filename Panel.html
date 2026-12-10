@@ -97,7 +97,7 @@ nav .logo{display:none}nav button{white-space:nowrap;width:auto;font-size:12px}m
   <section class="sec" id="s-rakip">
     <div class="card"><h3>Rakip alan adları</h3><div id="rk-ozet" class="note"></div><div class="tw" id="t-rk-alan"></div></div>
     <div class="card" style="margin-top:14px"><h3>Sorgu bazında rakipler</h3><div class="tw" id="t-rk-sorgu"></div>
-      <p class="note">Modunera için Almanya, DGT için İngiltere aramaları; markalı sorgular hariç, en çok gösterim alan sorgular. DataForSEO bağlıysa gerçek Google sırası, değilse Gemini'nin Google aramasında kullandığı kaynaklar (sıra Google sırası değildir). Google sonuç sayfası doğrudan kazınmaz.</p></div>
+      <p class="note">Modunera için Almanya, DGT için İngiltere aramaları; markalı sorgular hariç, en çok gösterim alan sorgular. Serper veya DataForSEO bağlıysa gerçek Google sırası; yalnız Gemini varsa Gemini'nin aramada kullandığı kaynaklar (sıra Google sırası değildir). Google sonuç sayfası doğrudan kazınmaz.</p></div>
   </section>
 
   <section class="sec" id="s-ga4">
@@ -149,6 +149,7 @@ nav .logo{display:none}nav button{white-space:nowrap;width:auto;font-size:12px}m
         <label>Google Ads geliştirici token <input id="a-adsd" type="password"></label>
         <label>Google Ads müşteri kimliği <input id="a-adsc" placeholder="123-456-7890"></label>
         <label>Google Ads yönetici (MCC) kimliği, varsa <input id="a-adsl" placeholder="123-456-7890"></label>
+        <label>Serper API anahtarı (rakip analizi, ücretsiz 2.500 sorgu) <input id="a-serper" type="password"></label>
         <label>DataForSEO kullanıcı adı <input id="a-dfl"></label>
         <label>DataForSEO şifresi <input id="a-dfp" type="password"></label>
         <button class="btn p" onclick="ayarlar()">Kaydet</button>
@@ -299,12 +300,12 @@ function ayarlar() {
   var p = [];
   var al = function (id, k) { if ($(id).value) p.push(run('ayarKaydet', k, $(id).value)); };
   al('a-key', 'GEMINI_KEY'); al('a-gh', 'GITHUB_TOKEN'); al('a-nf', 'NETLIFY_TOKEN'); al('a-psi', 'PSI_KEY');
-  al('a-adsd', 'ADS_DEV_TOKEN'); al('a-dfp', 'DATAFORSEO_PASSWORD');
+  al('a-adsd', 'ADS_DEV_TOKEN'); al('a-dfp', 'DATAFORSEO_PASSWORD'); al('a-serper', 'SERPER_KEY');
   p.push(run('ayarKaydet', 'GEMINI_MODEL', $('a-model').value || 'gemini-flash-latest'));
   al('a-mail', 'RAPOR_EPOSTA');
   p.push(run('ayarKaydet', 'ADS_CUSTOMER_ID', $('a-adsc').value)); p.push(run('ayarKaydet', 'ADS_LOGIN_CUSTOMER_ID', $('a-adsl').value));
   p.push(run('ayarKaydet', 'DATAFORSEO_LOGIN', $('a-dfl').value));
-  Promise.all(p).then(function () { ['a-key', 'a-gh', 'a-nf', 'a-psi', 'a-adsd', 'a-dfp'].forEach(function (i) { $(i).value = ''; }); apiYukle(); alert(t('Kaydedildi')); }).catch(function (e) { alert(e.message); });
+  Promise.all(p).then(function () { ['a-key', 'a-gh', 'a-nf', 'a-psi', 'a-adsd', 'a-dfp', 'a-serper'].forEach(function (i) { $(i).value = ''; }); apiYukle(); alert(t('Kaydedildi')); }).catch(function (e) { alert(e.message); });
 }
 
 /* ---- yeni bölümler ---- */
@@ -416,7 +417,7 @@ var EN = {
   'Rakip analizi': 'Competitor analysis', 'Ek zamanlamaları kur': 'Install extra schedules', 'Kaydet': 'Save', 'Kaydedildi': 'Saved', 'Sistem kayıtları ': 'System logs',
   'Gemini API anahtarı': 'Gemini API key', 'Gemini modeli': 'Gemini model', 'Rapor e-postası': 'Report email', 'GitHub token (issues: yazma, yalnızca 2 depo)': 'GitHub token (issues: write, 2 repos only)',
   'PageSpeed API anahtarı (isteğe bağlı)': 'PageSpeed API key (optional)', 'Google Ads geliştirici token': 'Google Ads developer token', 'Google Ads müşteri kimliği': 'Google Ads customer ID',
-  'Google Ads yönetici (MCC) kimliği, varsa': 'Google Ads manager (MCC) ID, if any', 'DataForSEO kullanıcı adı': 'DataForSEO login', 'DataForSEO şifresi': 'DataForSEO password',
+  'Google Ads yönetici (MCC) kimliği, varsa': 'Google Ads manager (MCC) ID, if any', 'DataForSEO kullanıcı adı': 'DataForSEO login', 'DataForSEO şifresi': 'DataForSEO password', 'Serper API anahtarı (rakip analizi, ücretsiz 2.500 sorgu)': 'Serper API key (competitors, 2,500 free queries)',
   'Tıklama': 'Clicks', 'Gösterim': 'Impressions', 'Ort. pozisyon': 'Avg. position', 'Sorgu': 'Query', 'Sayfa': 'Page', 'Tık': 'Clicks', 'Gös.': 'Impr.', 'Poz.': 'Pos.', 'Ülke': 'Country',
   'Önceki gös.': 'Prev. impr.', 'Önceki poz.': 'Prev. pos.', 'Durum': 'Status', 'Dizinde': 'Indexed', 'Son tarama': 'Last crawl', 'Son kontrol': 'Last check', 'Son IndexNow': 'Last IndexNow',
   'Zaman': 'Time', 'İş': 'Job', 'Mesaj': 'Message', 'Süre (sn)': 'Duration (s)', 'Başlık': 'Title', 'Hata': 'Error', 'Saha': 'Field',

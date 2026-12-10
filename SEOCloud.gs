@@ -608,7 +608,7 @@ function panelEntegrasyonlar() {
     github: kayit('GITHUB_TOKEN') || 'token girilmedi',
     netlify: kayit('NETLIFY_TOKEN') || 'token girilmedi',
     ads: kayit('ADS_DEV_TOKEN') && p.getProperty('ADS_CUSTOMER_ID') ? 'geliştirici token ' + kayit('ADS_DEV_TOKEN') + ' · müşteri ' + p.getProperty('ADS_CUSTOMER_ID') : 'geliştirici token / müşteri kimliği girilmedi',
-    serp: kayit('DATAFORSEO_PASSWORD') ? 'DataForSEO · ' + p.getProperty('DATAFORSEO_LOGIN') : (p.getProperty('GEMINI_KEY') ? 'Gemini Google araması: ücretsiz katmanda kapalı (Gemini faturalandırması veya DataForSEO gerekir)' : 'kaynak yok'),
+    serp: kayit('SERPER_KEY') ? 'Serper (Google sonuçları) · anahtar ' + kayit('SERPER_KEY') : kayit('DATAFORSEO_PASSWORD') ? 'DataForSEO · ' + p.getProperty('DATAFORSEO_LOGIN') : (p.getProperty('GEMINI_KEY') ? 'Gemini Google araması: ücretsiz katmanda kapalı (Gemini faturalandırması veya DataForSEO gerekir)' : 'kaynak yok'),
     eposta: ayar_('RAPOR_EPOSTA', Session.getEffectiveUser().getEmail()),
     adsCustomer: p.getProperty('ADS_CUSTOMER_ID') || '', adsLogin: p.getProperty('ADS_LOGIN_CUSTOMER_ID') || '', serpLogin: p.getProperty('DATAFORSEO_LOGIN') || '',
     tetikler: tetikler,
@@ -617,7 +617,7 @@ function panelEntegrasyonlar() {
 
 /* Anahtar yalnızca yazılır; panel geri okuyamaz (son 4 hane hariç). */
 function ayarKaydet(k, v) {
-  const izin = ['GEMINI_KEY', 'GEMINI_MODEL', 'RAPOR_EPOSTA', 'PANEL_URL', 'PSI_KEY', 'GITHUB_TOKEN', 'NETLIFY_TOKEN', 'ADS_DEV_TOKEN', 'ADS_CUSTOMER_ID', 'ADS_LOGIN_CUSTOMER_ID', 'DATAFORSEO_LOGIN', 'DATAFORSEO_PASSWORD'];
+  const izin = ['GEMINI_KEY', 'GEMINI_MODEL', 'RAPOR_EPOSTA', 'PANEL_URL', 'PSI_KEY', 'GITHUB_TOKEN', 'NETLIFY_TOKEN', 'ADS_DEV_TOKEN', 'ADS_CUSTOMER_ID', 'ADS_LOGIN_CUSTOMER_ID', 'DATAFORSEO_LOGIN', 'DATAFORSEO_PASSWORD', 'SERPER_KEY'];
   if (izin.indexOf(k) < 0) throw new Error('izin verilmeyen ayar');
   const p = PropertiesService.getScriptProperties();
   if (v === '' || v === null) p.deleteProperty(k); else p.setProperty(k, String(v).trim());
