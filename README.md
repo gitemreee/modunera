@@ -76,8 +76,8 @@ Gemini anahtarı yoksa tahmin bileşenleri 50 sayılır ve görevde "yalnızca �
 - **GitHub görev ajanı:** GITHUB_TOKEN girilince çalışır. Bilinçli olarak issue açar, PR açmaz: iki site de üreticiden çıkıyor (gen.cjs, tools/*.mjs) ve bir değişikliğin doğru yolu o depoların kurallarına bağlı. Kod değişikliği ayrı dalda, yönetici onayıyla yapılır.
 - **Netlify:** NETLIFY_TOKEN girilince Teknik SEO sayfasında son 6 yayın görünür.
 - **Google Ads:** geliştirici token başvurusu (Google Ads → Araçlar → API Center) onaylanınca.
-- **Rakip analizi:** DataForSEO hesabı açılırsa. Açılmazsa rakip sütunu Gemini tahmini olarak kalır.
-- **Modunera GA4:** bu Google hesabında modunera.com'a ait GA4 akışı yok. Mülk başka hesaptaysa o hesaba yns01022@gmail.com'a Görüntüleyici yetkisi verilmeli.
+- **Rakip analizi:** iki yol kodda hazır. (1) DataForSEO hesabı: gerçek Google sırası. (2) Gemini Google Search grounding: 2026-12-10'da ölçüldü, ücretsiz katmanda kapalı (429); AI Studio'da faturalandırma açılınca kod değişmeden çalışır. İkisi de yoksa rakip puanı Gemini tahmini olarak kalır.
+- **Modunera GA4:** 2026-12-10 kuruldu (mülk 569072906, G-LTYWMNYHDP). Sitede etiketin çalışması modunera deposundaki PR'ın birleştirilmesine bağlı. Olaylar gelince lead_form_submit, rfq_submit_success ve whatsapp_click anahtar etkinlik olarak işaretlenecek. DGT'de whatsapp_click işaretlendi.
 
 ## Yapılmayan
 
