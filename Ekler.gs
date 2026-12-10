@@ -248,8 +248,16 @@ function rakipAnaliz_() {
   const ozet = [];
   CLOUD.siteler.forEach(function (site) {
     const su = siteUrl_(site), son = sonGun_(su), ay = EK.serp[site.id];
-    const sorgular = q_(su, { startDate: gunEkle_(son, -27), endDate: son, type: 'web', dimensions: ['query'], rowLimit: 300 })
-      .filter(function (r) { return r.keys[0].indexOf(site.alan.split('.')[0]) < 0; }) // marka sorguları hariç
+    // Sorgu + ülke: her sorgu en çok gösterim aldığı ülkenin Google'ında aranır (Danca sorgu Danimarka'da).
+    const toplam = {};
+    q_(su, { startDate: gunEkle_(son, -27), endDate: son, type: 'web', dimensions: ['query', 'country'], rowLimit: 2000 }).forEach(function (r) {
+      const k = r.keys[0];
+      if (k.indexOf(site.alan.split('.')[0]) >= 0) return; // marka sorguları hariç
+      const t = toplam[k] || (toplam[k] = { keys: [k], impressions: 0, enIyi: null });
+      t.impressions += r.impressions;
+      if (!t.enIyi || r.impressions > t.enIyi.impressions) t.enIyi = { ulke: r.keys[1], impressions: r.impressions, position: r.position };
+    });
+    const sorgular = Object.keys(toplam).map(function (k) { const t = toplam[k]; t.position = t.enIyi.position; t.ulke = t.enIyi.ulke; return t; })
       .sort(function (a, b) { return b.impressions - a.impressions; }).slice(0, EK.rakipSorgu);
     const satirlar = serper ? rakipSerper_(site, sorgular, ay, serper, bugun)
       : login && sifre ? rakipDataForSeo_(site, sorgular, ay, login, sifre, bugun) : rakipGemini_(site, sorgular, ay, gKey, bugun, t0);
@@ -264,12 +272,18 @@ function alan_(u) { return String(u || '').replace(/^https?:\/\//, '').replace(/
 
 /* Serper.dev: gerçek Google sonuçları (canlı, önbelleksiz). Kayıtta 2.500 ücretsiz sorgu, kart yok.
    İlk 10 sonuç = 1 kredi (11–100 sonuç 2 kredi). Haftada 2 × 12 sorgu = 24 kredi → ücretsiz kota yaklaşık iki yıl. */
+// Search Console ülke kodu (ISO-3) → Google gl / hl
+const PAZAR = { deu: ['de', 'de'], aut: ['at', 'de'], che: ['ch', 'de'], lux: ['lu', 'de'], nld: ['nl', 'nl'], bel: ['be', 'nl'], dnk: ['dk', 'da'],
+  swe: ['se', 'sv'], nor: ['no', 'no'], fin: ['fi', 'fi'], fra: ['fr', 'fr'], esp: ['es', 'es'], ita: ['it', 'it'], pol: ['pl', 'pl'],
+  gbr: ['gb', 'en'], irl: ['ie', 'en'], usa: ['us', 'en'], can: ['ca', 'en'], aus: ['au', 'en'], tur: ['tr', 'tr'] };
+
 function rakipSerper_(site, sorgular, ay, anahtar, bugun) {
   API_SAYAC += sorgular.length;
-  const gl = ay.dil === 'de' ? 'de' : 'gb';
-  const yan = UrlFetchApp.fetchAll(sorgular.map(function (r) {
+  const varsayilan = ay.dil === 'de' ? ['de', 'de'] : ['gb', 'en'];
+  const pazar = sorgular.map(function (r) { return PAZAR[r.ulke] || varsayilan; });
+  const yan = UrlFetchApp.fetchAll(sorgular.map(function (r, i) {
     return { url: 'https://google.serper.dev/search', method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-      headers: { 'X-API-KEY': anahtar }, payload: JSON.stringify({ q: r.keys[0], gl: gl, hl: ay.dil, num: 10 }) };
+      headers: { 'X-API-KEY': anahtar }, payload: JSON.stringify({ q: r.keys[0], gl: pazar[i][0], hl: pazar[i][1], num: 10 }) };
   }));
   const rows = []; let hata = '', n = 0;
   yan.forEach(function (y, i) {
@@ -277,7 +291,7 @@ function rakipSerper_(site, sorgular, ay, anahtar, bugun) {
     const org = JSON.parse(y.getContentText()).organic || [];
     const biz = org.filter(function (x) { return alan_(x.link) === site.alan; })[0];
     org.filter(function (x) { return alan_(x.link) !== site.alan && (!biz || x.position < biz.position); }).slice(0, 10).forEach(function (x) {
-      rows.push([site.id, bugun, sorgular[i].keys[0], biz ? biz.position : '10+', alan_(x.link), x.position, x.link, x.title || '', 'Serper: Google ' + gl.toUpperCase() + ' sonuçları']);
+      rows.push([site.id, bugun, sorgular[i].keys[0], biz ? biz.position : '10+', alan_(x.link), x.position, x.link, x.title || '', 'Serper: Google ' + pazar[i][0].toUpperCase() + ' sonuçları']);
     });
     n++;
   });
@@ -368,7 +382,7 @@ function panelRakip(siteId) {
   const ozet = Object.keys(alan).map(function (k) { return [k, Object.keys(alan[k].sorgu).length, alan[k].top]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 25);
   const sorgu = {};
   s.forEach(function (r) { if (!sorgu[r[2]]) sorgu[r[2]] = [r[2], r[3], []]; if (sorgu[r[2]][2].length < 3) sorgu[r[2]][2].push(r[4] + ' (' + r[5] + ')'); });
-  return JSON.stringify({ tarih: son, kaynak: (s[0] || [])[8] || '', alanlar: ozet, sorgular: Object.keys(sorgu).map(function (k) { return [sorgu[k][0], sorgu[k][1], sorgu[k][2].join(', ')]; }) });
+  return JSON.stringify({ tarih: son, kaynak: s.map(function (r) { return r[8]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' · '), alanlar: ozet, sorgular: Object.keys(sorgu).map(function (k) { return [sorgu[k][0], sorgu[k][1], sorgu[k][2].join(', ')]; }) });
 }
 
 /* ---------------- e-posta raporu eki ---------------- */
