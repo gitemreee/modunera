@@ -158,7 +158,9 @@ function githubAktar_() {
   const v = sh.getRange(2, 1, sh.getLastRow() - 1, 13).getValues();
   let acilan = 0;
   v.forEach(function (r, i) {
-    if (r[10] !== 'onaylandı' || String(r[11]).indexOf('github.com') >= 0) return;
+    // Yalnızca başarı notu ("GitHub: https://github.com/...") atlatır; hata notunda da
+    // docs.github.com geçtiği için eski kontrol başarısız görevleri bir daha hiç denemiyordu.
+    if (r[10] !== 'onaylandı' || String(r[11]).indexOf('GitHub: https://github.com/') === 0) return;
     const repo = EK.github[r[1]];
     if (!repo) return;
     const govde = '**SEO Intelligence Cloud görevi** (skor ' + r[7] + ')\n\n' +
