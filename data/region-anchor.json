@@ -1,0 +1,65 @@
+{
+  "_comment": "Pages that Google already ranks for a regional buying query, and the regional block they carry. A page is listed here only with Search Console evidence (query, impressions, position, period) and only when the regional page itself does not rank for that query. Read by tools/build-region-anchor.mjs. Every price and tariff on the block is taken from data/pricing.json at build time; nothing numeric is written here.",
+  "pages": [
+    {
+      "page": "standorte/baden-wuerttemberg/kressbronn-am-bodensee/index.html",
+      "region": "bodensee",
+      "evidence": {
+        "source": "Search Console, 90 days to 2026-12-07",
+        "queries": [
+          {
+            "q": "tiny house bodensee kaufen",
+            "impressions": 47,
+            "clicks": 5,
+            "position": 8.4
+          },
+          {
+            "q": "tiny house mit grundstück kaufen bodensee",
+            "impressions": 38,
+            "clicks": 1,
+            "position": 31.4
+          },
+          {
+            "q": "tiny house am bodensee kaufen",
+            "impressions": 21,
+            "clicks": 3,
+            "position": 7.3
+          }
+        ],
+        "note": "/regionen/bodensee/ had no impressions for these queries in the same period. Approved in the SEO Intelligence Cloud task list (task 0g1khWzMOfFF)."
+      },
+      "description": "Tiny House am Bodensee kaufen: ab Werk ab {lo}, nach Deutschland geliefert ab rund {loDe}. Modelle, Lieferung in die Schweiz, Stellplatz und Ufer.",
+      "eyebrow": "Bodenseeregion",
+      "h2": "Tiny House am Bodensee kaufen: Preis, Lieferung, Stellplatz",
+      "lead": "Kressbronn liegt am Nordufer zwischen Friedrichshafen und Lindau. Wer hier nach einem Tiny House sucht, sucht meist für den ganzen See: deutsches Ufer, Schweizer Ufer oder Vorarlberg. Was sich dabei unterscheidet, sind Lieferung, Einfuhr und Stellplatz, nicht das Haus.",
+      "cards": [
+        {
+          "h3": "Preis",
+          "p": "Die acht Modelle kosten ab Werk {lo} bis {hi}. Mit der Lieferung nach Deutschland ({de}) beginnt ein geliefertes Haus am deutschen Ufer bei rund {loDe}. Fundament, Anschlüsse, Genehmigung und die Einfuhrabwicklung kommen je nach Grundstück hinzu."
+        },
+        {
+          "h3": "Schweizer und österreichisches Ufer",
+          "p": "Für die Schweiz rechnet der Konfigurator mit {ch} Lieferung; Einfuhr und Bewilligung behandelt die Länderseite Schweiz. Für Vorarlberg gibt es im Konfigurator keinen festen Tarif: Die Lieferung dorthin wird für den Ort angefragt und im Angebot ausgewiesen."
+        },
+        {
+          "h3": "Mit Grundstück?",
+          "p": "MODUNERA liefert das Haus, kein Grundstück. Ob ein Grundstück ein Tiny House trägt, entscheidet der Bebauungsplan der Gemeinde; am Ufer kommen Ufer- und Landschaftsschutz hinzu. Häufig kommen Flächen in der zweiten Reihe infrage, etwa auf Campingplätzen oder in Ferienparks. Diese Frage wird vor der Modellwahl geklärt."
+        }
+      ],
+      "links": [
+        {
+          "href": "/tiny-house-preise/",
+          "label": "Preise und Lieferung aller Modelle"
+        },
+        {
+          "href": "/regionen/bodensee/",
+          "label": "Region Bodensee: Ufer, Saison, Dreiländereck"
+        },
+        {
+          "href": "/laender/schweiz/",
+          "label": "Tiny House in der Schweiz"
+        }
+      ]
+    }
+  ]
+}
