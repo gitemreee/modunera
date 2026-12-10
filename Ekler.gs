@@ -14,7 +14,7 @@ const EK = {
   psiSayfa: 6,
   // Rakip SERP: pazar başına konum/dil (DataForSEO kodları). MOD ana pazar Almanya, DGT İngiltere.
   serp: { MOD: { loc: 2276, dil: 'de' }, DGT: { loc: 2826, dil: 'en' } },
-  rakipSorgu: 20,
+  rakipSorgu: 12,
 };
 
 function siteById_(id) { return CLOUD.siteler.filter(function (s) { return s.id === id; })[0]; }
@@ -222,51 +222,105 @@ function panelAds(gun) {
 
 /* ---------------- Rakip analizi (lisanslı SERP: DataForSEO) ----------------
    Search Console'daki en çok gösterim alan sorgular için Google ilk 20 sonucu alınır.
-   Ücretli: sorgu başına yaklaşık 0,002 $ (canlı uç nokta). Haftada 2 × 20 sorgu ≈ 0,08 $.
-   Kimlik bilgisi yoksa hiçbir şey çağrılmaz. Google sonuç sayfası doğrudan kazınmaz. */
+   DataForSEO ücretli: sorgu başına yaklaşık 0,002 $ (canlı uç nokta). Haftada 2 × 20 sorgu ≈ 0,08 $.
+   Kimlik bilgisi yoksa Gemini Google Search grounding kullanılır (ücretsiz katman). Google sonuç sayfası doğrudan kazınmaz. */
 
 function rakipAnaliz() { return calistir_('rakipAnaliz', rakipAnaliz_); }
 
+const RAKIP_BASLIK = ['Site', 'Tarih', 'Sorgu', 'Bizim sıra', 'Rakip alan', 'Rakip sıra', 'Rakip URL', 'Rakip başlık', 'Kaynak'];
+
+/* İki kaynak:
+   1) DataForSEO (kimlik bilgisi girildiyse): gerçek Google ilk 20 sonucu, gerçek sıra. Ücretli.
+   2) Yoksa Gemini + Google Search grounding (ücretsiz katman): Gemini sorguyu Google'da arar ve
+      cevabında kullandığı kaynakları döndürür. Bu bir SERP değildir: "sıra" Gemini'nin kaynak sırasıdır,
+      Google sıralaması değildir. Panel ve tablo bunu "Kaynak" sütununda açıkça yazar.
+   Bizim sıramız her iki durumda Search Console ortalamasıdır (28 gün). */
 function rakipAnaliz_() {
   const login = ayar_('DATAFORSEO_LOGIN', ''), sifre = ayar_('DATAFORSEO_PASSWORD', '');
-  if (!login || !sifre) return 'DataForSEO kimlik bilgisi yok';
-  const auth = 'Basic ' + Utilities.base64Encode(login + ':' + sifre);
-  const sh = sayfa_('db_rakip', ['Site', 'Tarih', 'Sorgu', 'Bizim sıra (SERP)', 'Rakip alan', 'Rakip sıra', 'Rakip URL', 'Rakip başlık']);
+  const gKey = ayar_('GEMINI_KEY', '');
+  if (!(login && sifre) && !gKey) return 'Ne DataForSEO ne Gemini anahtarı var';
+  const sh = sayfa_('db_rakip', RAKIP_BASLIK);
   const bugun = tarih_(new Date());
+  const t0 = Date.now();
   const ozet = [];
   CLOUD.siteler.forEach(function (site) {
     const su = siteUrl_(site), son = sonGun_(su), ay = EK.serp[site.id];
-    const sorgular = q_(su, { startDate: gunEkle_(son, -27), endDate: son, type: 'web', dimensions: ['query'], rowLimit: 200 })
-      .sort(function (a, b) { return b.impressions - a.impressions; }).slice(0, EK.rakipSorgu).map(function (r) { return r.keys[0]; });
-    API_SAYAC += sorgular.length;
-    const yan = UrlFetchApp.fetchAll(sorgular.map(function (k) {
-      return { url: 'https://api.dataforseo.com/v3/serp/google/organic/live/regular', method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-        headers: { Authorization: auth }, payload: JSON.stringify([{ keyword: k, location_code: ay.loc, language_code: ay.dil, depth: 20 }]) };
-    }));
-    const satirlar = [];
-    let hata = '';
-    yan.forEach(function (y, i) {
-      const j = y.getResponseCode() < 300 ? JSON.parse(y.getContentText()) : null;
-      const t = j && j.tasks && j.tasks[0];
-      if (!t || t.status_code !== 20000) { hata = (t ? t.status_message : 'HTTP ' + y.getResponseCode()); return; }
-      const items = ((t.result || [])[0] || {}).items || [];
-      const org = items.filter(function (x) { return x.type === 'organic'; });
-      const biz = org.filter(function (x) { return String(x.domain || '').replace(/^www\./, '') === site.alan; })[0];
-      const bizSira = biz ? biz.rank_group : '';
-      org.filter(function (x) { return String(x.domain || '').replace(/^www\./, '') !== site.alan && (!biz || x.rank_group < biz.rank_group); }).slice(0, 10)
-        .forEach(function (x) { satirlar.push([site.id, bugun, sorgular[i], bizSira || '20+', String(x.domain).replace(/^www\./, ''), x.rank_group, x.url, x.title || '']); });
-    });
-    yerineYaz_(sh, site.id, function (t) { return t === bugun; }, satirlar);
-    ozet.push(site.id + ': ' + sorgular.length + ' sorgu, ' + satirlar.length + ' rakip satırı' + (hata ? ' (hata: ' + hata + ')' : ''));
+    const sorgular = q_(su, { startDate: gunEkle_(son, -27), endDate: son, type: 'web', dimensions: ['query'], rowLimit: 300 })
+      .filter(function (r) { return r.keys[0].indexOf(site.alan.split('.')[0]) < 0; }) // marka sorguları hariç
+      .sort(function (a, b) { return b.impressions - a.impressions; }).slice(0, EK.rakipSorgu);
+    const satirlar = login && sifre ? rakipDataForSeo_(site, sorgular, ay, login, sifre, bugun) : rakipGemini_(site, sorgular, ay, gKey, bugun, t0);
+    yerineYaz_(sh, site.id, function (t) { return t === bugun; }, satirlar.rows);
+    ozet.push(site.id + ': ' + satirlar.n + ' sorgu, ' + satirlar.rows.length + ' rakip satırı' + (satirlar.hata ? ' (' + satirlar.hata + ')' : ''));
   });
   return ozet.join(' | ');
 }
 
+function alan_(u) { return String(u || '').replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].toLowerCase(); }
+
+function rakipDataForSeo_(site, sorgular, ay, login, sifre, bugun) {
+  const auth = 'Basic ' + Utilities.base64Encode(login + ':' + sifre);
+  API_SAYAC += sorgular.length;
+  const yan = UrlFetchApp.fetchAll(sorgular.map(function (r) {
+    return { url: 'https://api.dataforseo.com/v3/serp/google/organic/live/regular', method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { Authorization: auth }, payload: JSON.stringify([{ keyword: r.keys[0], location_code: ay.loc, language_code: ay.dil, depth: 20 }]) };
+  }));
+  const rows = []; let hata = '';
+  yan.forEach(function (y, i) {
+    const j = y.getResponseCode() < 300 ? JSON.parse(y.getContentText()) : null;
+    const t = j && j.tasks && j.tasks[0];
+    if (!t || t.status_code !== 20000) { hata = (t ? t.status_message : 'HTTP ' + y.getResponseCode()); return; }
+    const org = ((((t.result || [])[0] || {}).items) || []).filter(function (x) { return x.type === 'organic'; });
+    const biz = org.filter(function (x) { return alan_(x.domain) === site.alan; })[0];
+    org.filter(function (x) { return alan_(x.domain) !== site.alan && (!biz || x.rank_group < biz.rank_group); }).slice(0, 10).forEach(function (x) {
+      rows.push([site.id, bugun, sorgular[i].keys[0], biz ? biz.rank_group : '20+', alan_(x.domain), x.rank_group, x.url, x.title || '', 'DataForSEO: Google ' + ay.dil.toUpperCase() + ' SERP']);
+    });
+  });
+  return { rows: rows, n: sorgular.length, hata: hata };
+}
+
+function rakipGemini_(site, sorgular, ay, anahtar, bugun, t0) {
+  const ulke = { de: 'Deutschland', en: 'United Kingdom' }[ay.dil] || '';
+  const istem = function (q) {
+    return ay.dil === 'de'
+      ? 'Suche bei Google (Deutschland, deutschsprachig) nach: "' + q + '". Nenne kurz die Anbieter und Websites, die dafür erscheinen.'
+      : 'Search Google (' + ulke + ', English) for: "' + q + '". Briefly name the providers and websites that appear for it.';
+  };
+  const rows = []; let n = 0, hata = '';
+  const PARCA = 4; // ücretsiz katman dakika sınırı için küçük gruplar
+  for (let i = 0; i < sorgular.length; i += PARCA) {
+    if (Date.now() - t0 > 4.5 * 60 * 1000) { hata = 'süre doldu, ' + (sorgular.length - i) + ' sorgu kaldı'; break; }
+    const grup = sorgular.slice(i, i + PARCA);
+    API_SAYAC += grup.length;
+    const yan = UrlFetchApp.fetchAll(grup.map(function (r) {
+      return { url: 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(ayar_('GEMINI_MODEL', 'gemini-flash-latest')) + ':generateContent',
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': anahtar },
+        payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: istem(r.keys[0]) }] }], tools: [{ google_search: {} }] }) };
+    }));
+    yan.forEach(function (y, k) {
+      const r = grup[k];
+      if (y.getResponseCode() >= 300) { hata = 'Gemini ' + y.getResponseCode(); return; }
+      const j = JSON.parse(y.getContentText());
+      tokenYaz_((j.usageMetadata || {}).totalTokenCount || 0);
+      const chunks = ((((j.candidates || [])[0] || {}).groundingMetadata || {}).groundingChunks) || [];
+      const gorulen = {};
+      let sira = 0;
+      chunks.forEach(function (c) {
+        const w = c.web || {}; const a = alan_(w.title || w.uri);
+        if (!a || a === site.alan || gorulen[a] || /vertexaisearch|google\./.test(a)) return;
+        gorulen[a] = 1; sira++;
+        rows.push([site.id, bugun, r.keys[0], Math.round(r.position * 10) / 10 + ' (GSC ort.)', a, sira, '', w.title || '', 'Gemini Google araması: kaynak sırası, Google sırası değil']);
+      });
+      n++;
+    });
+    if (i + PARCA < sorgular.length) Utilities.sleep(20000);
+  }
+  return { rows: rows, n: n, hata: hata };
+}
+
 function panelRakip(siteId) {
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('db_rakip');
-  if (!ayar_('DATAFORSEO_LOGIN', '')) return JSON.stringify({ yok: 'Lisanslı SERP sağlayıcısı bağlı değil (DataForSEO kullanıcı adı/şifre girilmedi).' });
   if (!sh || sh.getLastRow() < 2) return JSON.stringify({ yok: 'Henüz rakip verisi yok. Ayarlardan "Rakip analizi" çalıştırın.' });
-  const v = sh.getRange(2, 1, sh.getLastRow() - 1, 8).getDisplayValues().filter(function (r) { return r[0] === siteId; });
+  const v = sh.getRange(2, 1, sh.getLastRow() - 1, 9).getDisplayValues().filter(function (r) { return r[0] === siteId; });
   const son = v.reduce(function (m, r) { return r[1] > m ? r[1] : m; }, '');
   const s = v.filter(function (r) { return r[1] === son; });
   const alan = {};
@@ -274,7 +328,7 @@ function panelRakip(siteId) {
   const ozet = Object.keys(alan).map(function (k) { return [k, Object.keys(alan[k].sorgu).length, alan[k].top]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 25);
   const sorgu = {};
   s.forEach(function (r) { if (!sorgu[r[2]]) sorgu[r[2]] = [r[2], r[3], []]; if (sorgu[r[2]][2].length < 3) sorgu[r[2]][2].push(r[4] + ' (' + r[5] + ')'); });
-  return JSON.stringify({ tarih: son, alanlar: ozet, sorgular: Object.keys(sorgu).map(function (k) { return [sorgu[k][0], sorgu[k][1], sorgu[k][2].join(', ')]; }) });
+  return JSON.stringify({ tarih: son, kaynak: (s[0] || [])[8] || '', alanlar: ozet, sorgular: Object.keys(sorgu).map(function (k) { return [sorgu[k][0], sorgu[k][1], sorgu[k][2].join(', ')]; }) });
 }
 
 /* ---------------- e-posta raporu eki ---------------- */

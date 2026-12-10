@@ -608,7 +608,7 @@ function panelEntegrasyonlar() {
     github: kayit('GITHUB_TOKEN') || 'token girilmedi',
     netlify: kayit('NETLIFY_TOKEN') || 'token girilmedi',
     ads: kayit('ADS_DEV_TOKEN') && p.getProperty('ADS_CUSTOMER_ID') ? 'geliştirici token ' + kayit('ADS_DEV_TOKEN') + ' · müşteri ' + p.getProperty('ADS_CUSTOMER_ID') : 'geliştirici token / müşteri kimliği girilmedi',
-    serp: kayit('DATAFORSEO_PASSWORD') ? 'DataForSEO · ' + p.getProperty('DATAFORSEO_LOGIN') : 'sağlayıcı bağlı değil',
+    serp: kayit('DATAFORSEO_PASSWORD') ? 'DataForSEO · ' + p.getProperty('DATAFORSEO_LOGIN') : (p.getProperty('GEMINI_KEY') ? 'Gemini Google araması (ücretsiz; gerçek SERP için DataForSEO)' : 'kaynak yok'),
     eposta: ayar_('RAPOR_EPOSTA', Session.getEffectiveUser().getEmail()),
     adsCustomer: p.getProperty('ADS_CUSTOMER_ID') || '', adsLogin: p.getProperty('ADS_LOGIN_CUSTOMER_ID') || '', serpLogin: p.getProperty('DATAFORSEO_LOGIN') || '',
     tetikler: tetikler,

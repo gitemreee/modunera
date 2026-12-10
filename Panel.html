@@ -95,9 +95,9 @@ nav .logo{display:none}nav button{white-space:nowrap;width:auto;font-size:12px}m
   </section>
 
   <section class="sec" id="s-rakip">
-    <div class="card"><h3>Bizden önce çıkan alan adları</h3><div id="rk-ozet" class="note"></div><div class="tw" id="t-rk-alan"></div></div>
-    <div class="card" style="margin-top:14px"><h3>Sorgu bazında ilk rakipler</h3><div class="tw" id="t-rk-sorgu"></div>
-      <p class="note">Kaynak: lisanslı SERP sağlayıcısı (DataForSEO). Modunera için Google Almanya, DGT için Google İngiltere sonuçları. Google sonuç sayfası doğrudan kazınmaz.</p></div>
+    <div class="card"><h3>Rakip alan adları</h3><div id="rk-ozet" class="note"></div><div class="tw" id="t-rk-alan"></div></div>
+    <div class="card" style="margin-top:14px"><h3>Sorgu bazında rakipler</h3><div class="tw" id="t-rk-sorgu"></div>
+      <p class="note">Modunera için Almanya, DGT için İngiltere aramaları; markalı sorgular hariç, en çok gösterim alan sorgular. DataForSEO bağlıysa gerçek Google sırası, değilse Gemini'nin Google aramasında kullandığı kaynaklar (sıra Google sırası değildir). Google sonuç sayfası doğrudan kazınmaz.</p></div>
   </section>
 
   <section class="sec" id="s-ga4">
@@ -285,7 +285,7 @@ function apiYukle() {
       ['Google Search Console API', d(a.gsc)], ['URL Inspection API', d(a.gsc)], ['IndexNow (Bing, Yandex)', d(a.indexnow)],
       ['Gemini API', d(a.gemini) + ' · ' + esc(a.geminiModel) + ' · ' + fmt(a.geminiToken) + ' token / ay'],
       ['Google Analytics 4', d(a.ga4)], ['PageSpeed Insights API', d(a.psi)], ['GitHub API (görev → issue)', d(a.github)],
-      ['Netlify API', d(a.netlify)], ['Google Ads API', d(a.ads)], ['Rakip SERP (DataForSEO)', d(a.serp)],
+      ['Netlify API', d(a.netlify)], ['Google Ads API', d(a.ads)], ['Rakip analizi', d(a.serp)],
       ['E-posta (Gmail)', esc(a.eposta)], ['Zamanlanmış görevler', esc(a.tetikler.join(', '))]
     ].map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>';
     $('a-model').value = a.geminiModel; $('a-mail').value = a.eposta;
@@ -383,9 +383,9 @@ function rakipYukle() {
   run('panelRakip', $('site').value).then(function (s) {
     var r = JSON.parse(s);
     if (r.yok) { $('rk-ozet').textContent = t(r.yok); $('t-rk-alan').innerHTML = ''; $('t-rk-sorgu').innerHTML = ''; return; }
-    $('rk-ozet').textContent = t('Son ölçüm') + ': ' + r.tarih;
-    tablo('t-rk-alan', ['Alan adı', 'Bizden önce çıktığı sorgu', 'İlk 3\'te'], r.alanlar.map(function (x) { return [esc(x[0]), x[1], x[2]]; }), ['', 'n', 'n']);
-    tablo('t-rk-sorgu', ['Sorgu', 'Bizim sıra', 'Önümüzdeki ilk rakipler'], r.sorgular.map(function (x) { return [esc(x[0]), esc(x[1]), esc(x[2])]; }), ['', 'n', '']);
+    $('rk-ozet').textContent = t('Son ölçüm') + ': ' + r.tarih + ' · ' + r.kaynak;
+    tablo('t-rk-alan', ['Alan adı', 'Göründüğü sorgu', 'İlk 3\'te'], r.alanlar.map(function (x) { return [esc(x[0]), x[1], x[2]]; }), ['', 'n', 'n']);
+    tablo('t-rk-sorgu', ['Sorgu', 'Bizim sıra', 'İlk rakipler'], r.sorgular.map(function (x) { return [esc(x[0]), esc(x[1]), esc(x[2])]; }), ['', 'n', '']);
   });
 }
 function linkle(x) { return esc(x).replace(/(https:\/\/github\.com\/[^\s<]+)/g, '<a href="$1" target="_blank">$1</a>'); }
@@ -406,7 +406,7 @@ var EN = {
   'Açılış sayfaları': 'Landing pages', 'Cihazlar': 'Devices', 'Fırsat: 4–20. sıradaki sorgular': 'Opportunity: queries ranking 4–20',
   'Yeni görünürlük kazanan': 'Newly visible', 'Kaybedilen (önceki dönemde vardı)': 'Lost (present in previous period)', 'Tüm sorgular': 'All queries',
   'Gösterim haritası': 'Impressions map', 'Renk koyulaştıkça gösterim artar. Search Console ülke verisi.': 'Darker means more impressions. Search Console country data.',
-  'Bizden önce çıkan alan adları': 'Domains ranking above us', 'Sorgu bazında ilk rakipler': 'Top competitors per query',
+  'Rakip alan adları': 'Competitor domains', 'Sorgu bazında rakipler': 'Competitors per query',
   'Kanallar': 'Channels', 'Organik açılış sayfaları': 'Organic landing pages', 'Olaylar': 'Events', 'Kampanyalar': 'Campaigns',
   'PageSpeed (mobil)': 'PageSpeed (mobile)', 'Netlify yayınları': 'Netlify deploys', 'PageSpeed şimdi ölç': 'Run PageSpeed now', 'PageSpeed ölç': 'Run PageSpeed',
   'İndeks durumu (URL Inspection API, kademeli kontrol)': 'Index status (URL Inspection API, rolling checks)', 'AI görevleri': 'AI tasks',
@@ -422,12 +422,11 @@ var EN = {
   'Zaman': 'Time', 'İş': 'Job', 'Mesaj': 'Message', 'Süre (sn)': 'Duration (s)', 'Başlık': 'Title', 'Hata': 'Error', 'Saha': 'Field',
   'Kanal': 'Channel', 'Oturum': 'Sessions', 'Önceki': 'Previous', 'Etkileşimli': 'Engaged', 'Dönüşüm': 'Conversions', 'Önceki dön.': 'Prev. conv.', 'Olay': 'Event', 'Sayı': 'Count',
   'Organik oturum': 'Organic sessions', 'Organik dönüşüm': 'Organic conversions', 'Toplam oturum': 'Total sessions', 'Toplam dönüşüm': 'Total conversions',
-  'Kampanya': 'Campaign', 'Maliyet': 'Cost', 'Dönüşüm başı': 'Cost / conv.', 'Alan adı': 'Domain', 'Bizden önce çıktığı sorgu': 'Queries above us', "İlk 3'te": 'In top 3',
-  'Bizim sıra': 'Our rank', 'Önümüzdeki ilk rakipler': 'Top competitors above us', 'Son ölçüm': 'Last measured', 'Yükleniyor…': 'Loading…',
+  'Kampanya': 'Campaign', 'Maliyet': 'Cost', 'Dönüşüm başı': 'Cost / conv.', 'Alan adı': 'Domain', 'Göründüğü sorgu': 'Queries it appears for', "İlk 3'te": 'In top 3',
+  'Bizim sıra': 'Our rank', 'İlk rakipler': 'Top competitors', 'Son ölçüm': 'Last measured', 'Yükleniyor…': 'Loading…',
   'Henüz PageSpeed ölçümü yok.': 'No PageSpeed measurement yet.', 'NETLIFY_TOKEN girilmedi': 'NETLIFY_TOKEN not set',
   'Google Ads geliştirici token ve müşteri kimliği girilmedi': 'Google Ads developer token and customer ID not set',
-  'Lisanslı SERP sağlayıcısı bağlı değil (DataForSEO kullanıcı adı/şifre girilmedi).': 'No licensed SERP provider connected (DataForSEO login/password not set).',
-  'Henüz rakip verisi yok. Ayarlardan "Rakip analizi" çalıştırın.': 'No competitor data yet. Run "Competitor analysis" in settings.',
+    'Henüz rakip verisi yok. Ayarlardan "Rakip analizi" çalıştırın.': 'No competitor data yet. Run "Competitor analysis" in settings.',
   'Bu site için GA4 mülkü bulunamadı (Analytics hesabında yoksa veya yetki verilmediyse).': 'No GA4 property found for this site (missing in Analytics or not authorised).',
   'Henüz görev yok. AI Agent sekmesinden analizi çalıştırın.': 'No tasks yet. Run the analysis from the AI tab.', 'Bu filtrede görev yok.': 'No tasks for this filter.',
   'Onayla': 'Approve', 'Reddet': 'Reject', 'Entegrasyonlar ': 'Integrations'
