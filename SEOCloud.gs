@@ -607,7 +607,7 @@ function panelEntegrasyonlar() {
     psi: 'bağlı (anahtarsız kota)' + (kayit('PSI_KEY') ? ' · anahtar ' + kayit('PSI_KEY') : ''),
     github: kayit('GITHUB_TOKEN') || 'token girilmedi',
     netlify: kayit('NETLIFY_TOKEN') || 'token girilmedi',
-    ads: kayit('ADS_DEV_TOKEN') && p.getProperty('ADS_CUSTOMER_ID') ? 'geliştirici token ' + kayit('ADS_DEV_TOKEN') + ' · müşteri ' + p.getProperty('ADS_CUSTOMER_ID') : 'geliştirici token / müşteri kimliği girilmedi',
+    ads: p.getProperty('ADS_CUSTOMER_ID') ? 'müşteri ' + p.getProperty('ADS_CUSTOMER_ID') + (p.getProperty('ADS_LOGIN_CUSTOMER_ID') ? ' · yönetici ' + p.getProperty('ADS_LOGIN_CUSTOMER_ID') : '') + ' (erişim Cloud projesinde)' : 'müşteri kimliği girilmedi',
     serp: kayit('SERPER_KEY') ? 'Serper (Google sonuçları) · anahtar ' + kayit('SERPER_KEY') : kayit('DATAFORSEO_PASSWORD') ? 'DataForSEO · ' + p.getProperty('DATAFORSEO_LOGIN') : (p.getProperty('GEMINI_KEY') ? 'Gemini Google araması: ücretsiz katmanda kapalı (Gemini faturalandırması veya DataForSEO gerekir)' : 'kaynak yok'),
     eposta: ayar_('RAPOR_EPOSTA', Session.getEffectiveUser().getEmail()),
     adsCustomer: p.getProperty('ADS_CUSTOMER_ID') || '', adsLogin: p.getProperty('ADS_LOGIN_CUSTOMER_ID') || '', serpLogin: p.getProperty('DATAFORSEO_LOGIN') || '',

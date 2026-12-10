@@ -52,7 +52,7 @@ Gemini anahtarı yoksa tahmin bileşenleri 50 sayılır ve görevde "yalnızca �
 | `GITHUB_TOKEN` | Fine-grained token: yalnızca gitemreee/modunera ve gitemreee/dentistguideturkey, izin "Issues: Read and write". |
 | `NETLIFY_TOKEN` | Netlify → User settings → Applications → Personal access token. Yalnızca okunur (yayın listesi). |
 | `PSI_KEY` | İsteğe bağlı. Boşsa PageSpeed çağrısı OAuth ile kendi projemizin kotasından gider. |
-| `ADS_DEV_TOKEN`, `ADS_CUSTOMER_ID`, `ADS_LOGIN_CUSTOMER_ID` | Google Ads API geliştirici token (API Center'dan başvuru) ve hesap kimlikleri. |
+| `ADS_CUSTOMER_ID`, `ADS_LOGIN_CUSTOMER_ID` | Google Ads hesap kimlikleri: Modunera 964-024-5775, yönetici (MCC) 553-733-3103. `ADS_DEV_TOKEN` artık gerekmiyor: Google 10 Eylül 2026'da geliştirici token'ını kaldırdı, erişim düzeyi OAuth'un geldiği Cloud projesine bağlı (Cloud Console > Google Ads API > Overview). |
 | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` | Lisanslı SERP sağlayıcısı. Google sonuç sayfası doğrudan kazınmaz. |
 | `GA4_MOD`, `GA4_DGT` | GA4 mülk kimliği; ilk çalışmada otomatik bulunur. |
 
@@ -75,9 +75,9 @@ Gemini anahtarı yoksa tahmin bileşenleri 50 sayılır ve görevde "yalnızca �
 
 - **GitHub görev ajanı:** GITHUB_TOKEN girilince çalışır. Bilinçli olarak issue açar, PR açmaz: iki site de üreticiden çıkıyor (gen.cjs, tools/*.mjs) ve bir değişikliğin doğru yolu o depoların kurallarına bağlı. Kod değişikliği ayrı dalda, yönetici onayıyla yapılır.
 - **Netlify:** NETLIFY_TOKEN girilince Teknik SEO sayfasında son 6 yayın görünür.
-- **Google Ads:** geliştirici token başvurusu (Google Ads → Araçlar → API Center) onaylanınca.
-- **Rakip analizi:** iki yol kodda hazır. (1) DataForSEO hesabı: gerçek Google sırası. (2) Gemini Google Search grounding: 2026-12-10'da ölçüldü, ücretsiz katmanda kapalı (429); AI Studio'da faturalandırma açılınca kod değişmeden çalışır. İkisi de yoksa rakip puanı Gemini tahmini olarak kalır.
-- **Modunera GA4:** 2026-12-10 kuruldu (mülk 569072906, G-LTYWMNYHDP). Sitede etiketin çalışması modunera deposundaki PR'ın birleştirilmesine bağlı. Olaylar gelince lead_form_submit, rfq_submit_success ve whatsapp_click anahtar etkinlik olarak işaretlenecek. DGT'de whatsapp_click işaretlendi.
+- **Google Ads:** Apps Script'in bağlı olduğu Cloud projesinde Google Ads API etkin ve erişim (Explorer/Basic) onaylı olmalı. API Center formu artık yalnızca App Conversion Tracking API için; oradan başvurulmaz. API sürümü `ADS_SURUM` (v25).
+- **Rakip analizi:** DataForSEO hesabı açılırsa. Açılmazsa rakip sütunu Gemini tahmini olarak kalır.
+- **Modunera GA4:** bu Google hesabında modunera.com'a ait GA4 akışı yok. Mülk başka hesaptaysa o hesaba yns01022@gmail.com'a Görüntüleyici yetkisi verilmeli.
 
 ## Yapılmayan
 

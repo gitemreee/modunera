@@ -4,7 +4,7 @@
  *   ga4Topla()       Google Analytics 4: kanal bazında oturum, etkileşim, dönüşüm (key event)
  *   githubAktar()    Onaylanan AI görevlerini GitHub issue olarak açar (GITHUB_TOKEN gerekir)
  *   netlifyDurum()   Son yayınlar (NETLIFY_TOKEN gerekir)
- *   adsOzet()        Google Ads kampanya özeti (ADS_DEV_TOKEN + ADS_CUSTOMER_ID gerekir)
+ *   adsOzet()        Google Ads kampanya özeti (ADS_CUSTOMER_ID + Cloud projesinde Google Ads API erişimi)
  * Anahtarlar Script Properties içinde; panelden yazılır, geri okunmaz.
  * ===================================================================== */
 
@@ -203,15 +203,22 @@ function panelNetlify() {
 
 /* ---------------- Google Ads ---------------- */
 
+/* 2026-09-10'dan beri geliştirici token'ı kaldırıldı: erişim düzeyi OAuth jetonunun geldiği
+   Google Cloud projesine bağlı (Cloud Console > Google Ads API > Overview'dan başvurulur).
+   Token girilmişse yine gönderilir (sunucu yok sayar); girilmemişse hiç gönderilmez.
+   v22 emekliye ayrıldı; sürüm tek yerde. */
+const ADS_SURUM = 'v25';
+
 function panelAds(gun) {
   const dev = ayar_('ADS_DEV_TOKEN', ''), musteri = String(ayar_('ADS_CUSTOMER_ID', '')).replace(/-/g, '');
-  if (!dev || !musteri) return JSON.stringify({ yok: 'Google Ads geliştirici token ve müşteri kimliği girilmedi' });
+  if (!musteri) return JSON.stringify({ yok: 'Google Ads müşteri kimliği girilmedi' });
   const yonetici = String(ayar_('ADS_LOGIN_CUSTOMER_ID', '')).replace(/-/g, '');
   const aralik = Number(gun) === 7 ? 'LAST_7_DAYS' : Number(gun) === 90 ? 'LAST_90_DAYS' : 'LAST_30_DAYS';
   const gaql = 'SELECT campaign.name, campaign.status, metrics.impressions, metrics.clicks, metrics.cost_micros, metrics.conversions FROM campaign WHERE segments.date DURING ' + aralik + ' AND campaign.status != \'REMOVED\' ORDER BY metrics.cost_micros DESC';
-  const h = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'developer-token': dev };
+  const h = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() };
+  if (dev) h['developer-token'] = dev;
   if (yonetici) h['login-customer-id'] = yonetici;
-  const r = UrlFetchApp.fetch('https://googleads.googleapis.com/v22/customers/' + musteri + '/googleAds:search', {
+  const r = UrlFetchApp.fetch('https://googleads.googleapis.com/' + ADS_SURUM + '/customers/' + musteri + '/googleAds:search', {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: h, payload: JSON.stringify({ query: gaql }),
   });
   if (r.getResponseCode() >= 300) return JSON.stringify({ yok: 'Google Ads hatası ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 300) });
