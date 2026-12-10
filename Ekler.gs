@@ -223,7 +223,7 @@ function panelAds(gun) {
 /* ---------------- Rakip analizi (lisanslı SERP: DataForSEO) ----------------
    Search Console'daki en çok gösterim alan sorgular için Google ilk 20 sonucu alınır.
    DataForSEO ücretli: sorgu başına yaklaşık 0,002 $ (canlı uç nokta). Haftada 2 × 20 sorgu ≈ 0,08 $.
-   Kimlik bilgisi yoksa Gemini Google Search grounding kullanılır (ücretsiz katman). Google sonuç sayfası doğrudan kazınmaz. */
+   Kimlik bilgisi yoksa Gemini Google Search grounding denenir (faturalandırma açık olmalı). Google sonuç sayfası doğrudan kazınmaz. */
 
 function rakipAnaliz() { return calistir_('rakipAnaliz', rakipAnaliz_); }
 
@@ -231,9 +231,11 @@ const RAKIP_BASLIK = ['Site', 'Tarih', 'Sorgu', 'Bizim sıra', 'Rakip alan', 'Ra
 
 /* İki kaynak:
    1) DataForSEO (kimlik bilgisi girildiyse): gerçek Google ilk 20 sonucu, gerçek sıra. Ücretli.
-   2) Yoksa Gemini + Google Search grounding (ücretsiz katman): Gemini sorguyu Google'da arar ve
+   2) Yoksa Gemini + Google Search grounding: Gemini sorguyu Google'da arar ve
       cevabında kullandığı kaynakları döndürür. Bu bir SERP değildir: "sıra" Gemini'nin kaynak sırasıdır,
       Google sıralaması değildir. Panel ve tablo bunu "Kaynak" sütununda açıkça yazar.
+      2026-12-10 ölçüldü: grounding ücretsiz katmanda kapalı (429 "check your plan and billing").
+      AI Studio'da faturalandırma açılınca kod değişmeden çalışır.
    Bizim sıramız her iki durumda Search Console ortalamasıdır (28 gün). */
 function rakipAnaliz_() {
   const login = ayar_('DATAFORSEO_LOGIN', ''), sifre = ayar_('DATAFORSEO_PASSWORD', '');
@@ -293,7 +295,7 @@ function rakipGemini_(site, sorgular, ay, anahtar, bugun, t0) {
   };
   const mesaj = function (y) { try { return y.getResponseCode() + ' ' + JSON.parse(y.getContentText()).error.message.slice(0, 160); } catch (e) { return 'HTTP ' + y.getResponseCode(); } };
   // Google araması (grounding) her modelde ücretsiz kotada olmayabilir: ilk sorguyla çalışan modeli bul.
-  const adaylar = [ayar_('GEMINI_GROUNDING_MODEL', ''), 'gemini-2.5-flash', 'gemini-2.5-flash-lite', ayar_('GEMINI_MODEL', 'gemini-flash-latest')].filter(function (m, i, a) { return m && a.indexOf(m) === i; });
+  const adaylar = [ayar_('GEMINI_GROUNDING_MODEL', ''), ayar_('GEMINI_MODEL', 'gemini-flash-latest'), 'gemini-flash-lite-latest'].filter(function (m, i, a) { return m && a.indexOf(m) === i; });
   let model = '', ilk = null;
   for (let i = 0; i < adaylar.length && sorgular.length; i++) {
     API_SAYAC++;
