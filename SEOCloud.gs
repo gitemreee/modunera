@@ -625,7 +625,7 @@ function ayarKaydet(k, v) {
 }
 
 function manuelCalistir(is) {
-  const izin = { veriTopla: veriTopla, aiAnaliz: aiAnaliz, aiZenginlestir: aiZenginlestir, gunlukRapor: gunlukRapor, gunlukIndeks: gunlukIndeks, psiKontrol: psiKontrol, ga4Topla: ga4Topla, githubAktar: githubAktar, rakipAnaliz: rakipAnaliz, ekKurulum: ekKurulum };
+  const izin = { veriTopla: veriTopla, aiAnaliz: aiAnaliz, aiZenginlestir: aiZenginlestir, gunlukRapor: gunlukRapor, gunlukIndeks: gunlukIndeks, psiKontrol: psiKontrol, ga4Topla: ga4Topla, githubAktar: githubAktar, rakipAnaliz: rakipAnaliz, siteKontrol: siteKontrol, ekKurulum: ekKurulum };
   if (!izin[is]) throw new Error('bilinmeyen iş');
   CacheService.getScriptCache().removeAll(CLOUD.siteler.map(function (s) { return [7, 28, 90, 180, 365].map(function (g) { return 'pv_' + s.id + '_' + g + '_' + tarih_(new Date()); }); }).reduce(function (a, b) { return a.concat(b); }, []));
   return String(izin[is]() || 'tamam');

@@ -15,13 +15,15 @@ Site sahibinin seçimi (2026-12-09). Sunucu, veritabanı ve fatura gerektirmiyor
 | Saat | İş | Ne yapar |
 |---|---|---|
 | Pazartesi 05:00 | `psiKontrol` | PageSpeed (mobil): site başına ana sayfa + en çok gösterim alan 5 sayfa → db_psi. |
-| Çarşamba 05:00 | `rakipAnaliz` | En çok gösterim alan 20 sorgu için Google ilk 20 sonucu (DataForSEO, yalnızca kimlik bilgisi girildiyse) → db_rakip. |
+| Çarşamba 05:00 | `rakipAnaliz` | Pazar bazlı (`EK.pazarlar`): Modunera DE 5, AT/CH/NL/GB/FR/DK 2'şer, LU 1; DGT GB 4, US 4, SE 3 sorgu. Her sorgu o ülkenin Google'ında (Serper, ilk 10) aranır → db_rakip. Haftada 29 kredi. |
 | 06:00 | `veriTopla` | Search Console'dan son tamamlanmış günün toplamları, 250 sorgu, 250 sayfa, ülke ve cihaz verisi → db_* sekmeleri. Aynı gün tekrar çalışırsa üzerine yazar, mükerrer kayıt oluşmaz. İlk çalışmada geçmişi doldurur. |
 | 06:15 | `ga4Topla` | GA4: son 7 gün, kanal bazında oturum / etkileşimli oturum / dönüşüm → db_ga4. |
-| 06:30 | `gunlukIndeks` | Site başına 40 URL'yi URL Inspection API ile kontrol eder, 5+5 sayfayı IndexNow'a gönderir. |
+| 06:30 | `gunlukIndeks` | Site başına 40 URL'yi URL Inspection API ile kontrol eder, 20+20 sayfayı IndexNow'a gönderir. Google'ın "dizine eklenmesini iste" düğmesinin API'si yok; Google tarafı site haritası + lastmod ile yürür. |
 | 07:00 | `aiAnaliz` | Fırsat bulucu (4–20. sıra, düşük CTR, trafik kaybı, yamyamlık, ülke fırsatı, yeni görünürlük) + Gemini görevleri → ai_gorevler. |
 | 08:00 | `gunlukRapor` | İki marka için yönetici e-postası. |
-| Saatte bir | `githubAktar` | Panelde onaylanan görevi ilgili depoda `seo-gorev` etiketli issue olarak açar, görevi "işlemde" yapar (yalnızca GITHUB_TOKEN girildiyse). Kod değiştirmez. |
+| Saatte bir | `githubAktar` | 1) Kapanan issue'ları tabloya yazar (tamamlandı → yapıldı, planlanmadı → reddedildi). 2) Otomatik onay (`OTO`): Gemini önerisi olan, skoru ≥60, tipi Düşük CTR / Trafik kaybı / Sıralama 4-20 / Yamyamlık olan görevlerden site başına günde en çok 2'si. Ülke fırsatı ve Yeni görünürlük otomatik onaylanmaz (yeni sayfa ister). 3) Onaylıları `seo-gorev` (+ otomatik onaysa `otomatik`) etiketli issue olarak açar. Kod değiştirmez. |
+| Saatte bir | `siteKontrol` | İki sitenin DNS'ini (Google 8.8.8.8) ve ana sayfasını kontrol eder; durum değişince (düştü/düzeldi) e-posta atar. 2026-12-09 DGT alan adı kesintisinden sonra eklendi. |
+| Her gün (bulut) | Claude zamanlanmış görevi | `seo-gorev` etiketli açık issue'ları alır, depo kurallarına (CLAUDE.md) göre ayrı dalda uygular, build + doğrulama/testler geçerse PR'ı birleştirir, issue'yu kapatır. Fiyat, tıbbi iddia, yeni sayfa, URL değişikliği, sayfa silme yapmaz; böyle görevleri `insan-gerekli` etiketiyle bırakır. |
 | Pazartesi 09:00 | `raporuCalistir` | Haftalık AI görünürlük raporu. |
 | Ayın 1'i 08:00 | `aylikRapor` | 28/90/365 gün karşılaştırmalı rapor. |
 

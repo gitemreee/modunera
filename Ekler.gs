@@ -15,6 +15,12 @@ const EK = {
   // Rakip SERP: pazar başına konum/dil (DataForSEO kodları). MOD ana pazar Almanya, DGT İngiltere.
   serp: { MOD: { loc: 2276, dil: 'de' }, DGT: { loc: 2826, dil: 'en' } },
   rakipSorgu: 12,
+  // Hedef pazarlar (Search Console ISO-3 ülke kodu → o pazardan haftalık kaç sorgu Google'da aranır).
+  // Modunera: Almanya ana pazar; DGT: İngiltere, ABD, İsveç. Haftada 29 Serper kredisi (ücretsiz 2.500).
+  pazarlar: {
+    MOD: { deu: 5, aut: 2, che: 2, nld: 2, gbr: 2, fra: 2, dnk: 2, lux: 1 },
+    DGT: { gbr: 4, usa: 4, swe: 3 },
+  },
 };
 
 function siteById_(id) { return CLOUD.siteler.filter(function (s) { return s.id === id; })[0]; }
@@ -148,6 +154,58 @@ function panelGa4(siteId, gun) {
 // Token yoksa kayda yazmadan döner: saatlik tetik sistem_log'u doldurmasın.
 function githubAktar() { return ayar_('GITHUB_TOKEN', '') ? calistir_('githubAktar', githubAktar_) : 'GITHUB_TOKEN yok'; }
 
+/* OTOMATİK ONAY (site sahibi kararı 2026-12-10: "ben hiçbir şeye karışmayacağım").
+   Yalnızca Gemini önerisi gelmiş, skoru yüksek ve düşük riskli tipteki görevler kendiliğinden onaylanır.
+   Günde site başına sınırlı sayıda: bulut ajanı her birini tek PR olarak uygular ve testler geçerse birleştirir.
+   'Ülke fırsatı' ve 'Yeni görünürlük' otomatik onaylanmaz: genelde YENİ sayfa ister, bu da ölçekli içerik riskidir
+   (DGT 2026-08 spam güncellemesinde tam bundan düştü). Fiyat ve tıbbi içerik kuralı ajan talimatında. */
+const OTO = {
+  minSkor: 60,
+  gunluk: 2,
+  tipler: { MOD: ['Düşük CTR', 'Trafik kaybı', 'Sıralama 4-20', 'Yamyamlık'], DGT: ['Düşük CTR', 'Trafik kaybı', 'Sıralama 4-20', 'Yamyamlık'] },
+};
+
+function otoOnay_(sh, v) {
+  const bugun = tarih_(new Date());
+  const p = PropertiesService.getScriptProperties();
+  const sayac = {};
+  Object.keys(OTO.tipler).forEach(function (site) { sayac[site] = Number(p.getProperty('OTO_' + site + '_' + bugun) || 0); });
+  const adaylar = v.map(function (r, i) { return { r: r, i: i }; }).filter(function (x) {
+    const r = x.r;
+    return r[10] === 'yeni' && r[12] && r[7] >= OTO.minSkor && (OTO.tipler[r[1]] || []).indexOf(r[3]) >= 0;
+  }).sort(function (a, b) { return b.r[7] - a.r[7]; });
+  let n = 0;
+  adaylar.forEach(function (x) {
+    const site = x.r[1];
+    if ((sayac[site] || 0) >= OTO.gunluk) return;
+    sayac[site] = (sayac[site] || 0) + 1;
+    p.setProperty('OTO_' + site + '_' + bugun, String(sayac[site]));
+    x.r[10] = 'onaylandı'; x.r[11] = 'Otomatik onay ' + bugun;
+    sh.getRange(x.i + 2, 11, 1, 2).setValues([[x.r[10], x.r[11]]]);
+    n++;
+  });
+  return n;
+}
+
+/* GitHub'da kapanan issue'ları tabloya geri yazar: tamamlandı → 'yapıldı', planlanmadı → 'reddedildi'. */
+function githubSenkron_(sh, v, token) {
+  let n = 0;
+  v.forEach(function (r, i) {
+    const m = String(r[11]).match(/^GitHub: https:\/\/github\.com\/([^/]+\/[^/]+)\/issues\/(\d+)/);
+    if (r[10] !== 'işlemde' || !m) return;
+    API_SAYAC++;
+    const y = UrlFetchApp.fetch('https://api.github.com/repos/' + m[1] + '/issues/' + m[2], {
+      muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' } });
+    if (y.getResponseCode() >= 300) return;
+    const j = JSON.parse(y.getContentText());
+    if (j.state !== 'closed') return;
+    const durum = j.state_reason === 'not_planned' ? 'reddedildi' : 'yapıldı';
+    sh.getRange(i + 2, 11).setValue(durum);
+    n++;
+  });
+  return n;
+}
+
 /* Onaylanan görevleri ilgili depoda issue olarak açar. Kod değişikliği yapmaz:
    üretim sitesine doğrudan değişiklik yok, uygulama ayrı dalda + yönetici onayıyla. */
 function githubAktar_() {
@@ -156,6 +214,8 @@ function githubAktar_() {
   const sh = gorevSayfasi_();
   if (sh.getLastRow() < 2) return 'görev yok';
   const v = sh.getRange(2, 1, sh.getLastRow() - 1, 13).getValues();
+  const kapanan = githubSenkron_(sh, v, token);
+  const oto = otoOnay_(sh, v);
   let acilan = 0;
   v.forEach(function (r, i) {
     // Yalnızca başarı notu ("GitHub: https://github.com/...") atlatır; hata notunda da
@@ -173,7 +233,8 @@ function githubAktar_() {
     const y = UrlFetchApp.fetch('https://api.github.com/repos/' + repo + '/issues', {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
       headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
-      payload: JSON.stringify({ title: '[SEO] ' + r[3] + ': ' + String(r[4]).replace(/^https?:\/\/[^/]+/, '').slice(0, 80), body: govde, labels: ['seo-gorev'] }),
+      payload: JSON.stringify({ title: '[SEO] ' + r[3] + ': ' + String(r[4]).replace(/^https?:\/\/[^/]+/, '').slice(0, 80), body: govde,
+        labels: String(r[11]).indexOf('Otomatik onay') === 0 ? ['seo-gorev', 'otomatik'] : ['seo-gorev'] }),
     });
     if (y.getResponseCode() < 300) {
       const url = JSON.parse(y.getContentText()).html_url;
@@ -183,7 +244,47 @@ function githubAktar_() {
       sh.getRange(i + 2, 12).setValue('GitHub hatası ' + y.getResponseCode() + ': ' + y.getContentText().slice(0, 120));
     }
   });
-  return acilan + ' issue açıldı';
+  return acilan + ' issue açıldı, ' + oto + ' otomatik onay, ' + kapanan + ' kapanan görev işlendi';
+}
+
+/* ---------------- Site ayakta mı (her saat) ----------------
+   2026-12-09: DGT alan adı süresi doldu, yenilendi ama ad sunucuları park sunucusunda kaldı; site
+   dünyanın çoğunda açılmadı ve kimse fark etmedi. Bu kontrol Google'ın DNS'i ve gerçek HTTP isteğiyle
+   bakar; durum DEĞİŞTİĞİNDE (düştü / düzeldi) e-posta atar, her saat spam yapmaz. */
+const AYAKTA = [{ id: 'MOD', alan: 'modunera.com' }, { id: 'DGT', alan: 'dentistguideturkey.com' }];
+
+function siteKontrol() { return calistir_('siteKontrol', siteKontrol_); }
+
+function siteKontrol_() {
+  const p = PropertiesService.getScriptProperties();
+  const sonuc = [];
+  AYAKTA.forEach(function (s) {
+    let dns = '', http = '', ok = true;
+    try {
+      API_SAYAC++;
+      const d = JSON.parse(UrlFetchApp.fetch('https://dns.google/resolve?name=' + s.alan + '&type=A', { muteHttpExceptions: true }).getContentText());
+      const a = (d.Answer || []).filter(function (x) { return x.type === 1; });
+      dns = d.Status === 0 && a.length ? 'ok (' + a.map(function (x) { return x.data; }).join(',') + ')' : 'HATA (DNS durum ' + d.Status + ')';
+      if (!(d.Status === 0 && a.length)) ok = false;
+    } catch (e) { dns = 'HATA (' + String(e.message).slice(0, 60) + ')'; ok = false; }
+    try {
+      API_SAYAC++;
+      const y = UrlFetchApp.fetch('https://' + s.alan + '/', { muteHttpExceptions: true, followRedirects: true });
+      http = String(y.getResponseCode());
+      if (y.getResponseCode() >= 400) ok = false;
+    } catch (e) { http = 'HATA (' + String(e.message).slice(0, 60) + ')'; ok = false; }
+    const once = p.getProperty('AYAKTA_' + s.id) || 'ok';
+    const simdi = ok ? 'ok' : 'down';
+    if (once !== simdi) {
+      p.setProperty('AYAKTA_' + s.id, simdi);
+      const alici = ayar_('RAPOR_EPOSTA', Session.getEffectiveUser().getEmail());
+      if (alici) MailApp.sendEmail(alici, (ok ? 'DÜZELDİ: ' : 'ACİL: açılmıyor: ') + s.alan,
+        s.alan + '\nDNS (Google 8.8.8.8): ' + dns + '\nHTTP: ' + http + '\nZaman: ' + new Date() +
+        (ok ? '' : '\n\nİlk bakılacak yer: alan adının süresi ve ad sunucuları (İsimtescil). Netlify ad sunucuları: dns1-4.p09.nsone.net'));
+    }
+    sonuc.push(s.id + ' ' + (ok ? 'ayakta' : 'AÇILMIYOR') + ' · DNS ' + dns + ' · HTTP ' + http);
+  });
+  return sonuc.join(' | ');
 }
 
 /* ---------------- Netlify ---------------- */
@@ -258,20 +359,22 @@ function rakipAnaliz_() {
   CLOUD.siteler.forEach(function (site) {
     const su = siteUrl_(site), son = sonGun_(su), ay = EK.serp[site.id];
     // Sorgu + ülke: her sorgu en çok gösterim aldığı ülkenin Google'ında aranır (Danca sorgu Danimarka'da).
-    const toplam = {};
-    q_(su, { startDate: gunEkle_(son, -27), endDate: son, type: 'web', dimensions: ['query', 'country'], rowLimit: 2000 }).forEach(function (r) {
-      const k = r.keys[0];
-      if (k.indexOf(site.alan.split('.')[0]) >= 0) return; // marka sorguları hariç
-      const t = toplam[k] || (toplam[k] = { keys: [k], impressions: 0, enIyi: null });
-      t.impressions += r.impressions;
-      if (!t.enIyi || r.impressions > t.enIyi.impressions) t.enIyi = { ulke: r.keys[1], impressions: r.impressions, position: r.position };
+    // Pazar bazlı seçim: her hedef pazardan (EK.pazarlar) o ülkede en çok gösterim alan marka dışı sorgular,
+    // o ülkenin Google'ında aranır. Bir sorgu iki pazarda çıkarsa ilk (öncelikli) pazara yazılır.
+    const satirlar0 = q_(su, { startDate: gunEkle_(son, -27), endDate: son, type: 'web', dimensions: ['query', 'country'], rowLimit: 5000 })
+      .filter(function (r) { return r.keys[0].indexOf(site.alan.split('.')[0]) < 0; }); // marka sorguları hariç
+    const secilen = {}, sorgular = [], bos = [];
+    const kota = EK.pazarlar[site.id] || {};
+    Object.keys(kota).forEach(function (ulke) {
+      const aday = satirlar0.filter(function (r) { return r.keys[1] === ulke && !secilen[r.keys[0]]; })
+        .sort(function (a, b) { return b.impressions - a.impressions; }).slice(0, kota[ulke]);
+      if (!aday.length) bos.push(ulke.toUpperCase());
+      aday.forEach(function (r) { secilen[r.keys[0]] = 1; sorgular.push({ keys: [r.keys[0]], impressions: r.impressions, position: r.position, ulke: ulke }); });
     });
-    const sorgular = Object.keys(toplam).map(function (k) { const t = toplam[k]; t.position = t.enIyi.position; t.ulke = t.enIyi.ulke; return t; })
-      .sort(function (a, b) { return b.impressions - a.impressions; }).slice(0, EK.rakipSorgu);
     const satirlar = serper ? rakipSerper_(site, sorgular, ay, serper, bugun)
       : login && sifre ? rakipDataForSeo_(site, sorgular, ay, login, sifre, bugun) : rakipGemini_(site, sorgular, ay, gKey, bugun, t0);
     yerineYaz_(sh, site.id, function (t) { return t === bugun; }, satirlar.rows);
-    ozet.push(site.id + ': ' + satirlar.n + ' sorgu, ' + satirlar.rows.length + ' rakip satırı' + (satirlar.hata ? ' (' + satirlar.hata + ')' : ''));
+    ozet.push(site.id + ': ' + satirlar.n + ' sorgu, ' + satirlar.rows.length + ' rakip satırı' + (bos.length ? ', verisi olmayan pazar: ' + bos.join(',') : '') + (satirlar.hata ? ' (' + satirlar.hata + ')' : ''));
   });
   return ozet.join(' | ');
 }
@@ -280,7 +383,7 @@ function alan_(u) { return String(u || '').replace(/^https?:\/\//, '').replace(/
 
 
 /* Serper.dev: gerçek Google sonuçları (canlı, önbelleksiz). Kayıtta 2.500 ücretsiz sorgu, kart yok.
-   İlk 10 sonuç = 1 kredi (11–100 sonuç 2 kredi). Haftada 2 × 12 sorgu = 24 kredi → ücretsiz kota yaklaşık iki yıl. */
+   İlk 10 sonuç = 1 kredi (11–100 sonuç 2 kredi). Pazar listesiyle haftada 29 kredi → ücretsiz kota yaklaşık 19 ay. */
 // Search Console ülke kodu (ISO-3) → Google gl / hl
 const PAZAR = { deu: ['de', 'de'], aut: ['at', 'de'], che: ['ch', 'de'], lux: ['lu', 'de'], nld: ['nl', 'nl'], bel: ['be', 'nl'], dnk: ['dk', 'da'],
   swe: ['se', 'sv'], nor: ['no', 'no'], fin: ['fi', 'fi'], fra: ['fr', 'fr'], esp: ['es', 'es'], ita: ['it', 'it'], pol: ['pl', 'pl'],
@@ -429,11 +532,12 @@ function githubIssueSayisi_(siteId) {
 
 function ekKurulum() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (['psiKontrol', 'ga4Topla', 'githubAktar', 'rakipAnaliz'].indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t);
+    if (['psiKontrol', 'ga4Topla', 'githubAktar', 'rakipAnaliz', 'siteKontrol'].indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('rakipAnaliz').timeBased().onWeekDay(ScriptApp.WeekDay.WEDNESDAY).atHour(5).inTimezone('Europe/Istanbul').create();
   ScriptApp.newTrigger('ga4Topla').timeBased().everyDays(1).atHour(6).nearMinute(15).inTimezone('Europe/Istanbul').create();
   ScriptApp.newTrigger('psiKontrol').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(5).inTimezone('Europe/Istanbul').create();
   ScriptApp.newTrigger('githubAktar').timeBased().everyHours(1).create();
+  ScriptApp.newTrigger('siteKontrol').timeBased().everyHours(1).create();
   return 'ek zamanlama kuruldu';
 }

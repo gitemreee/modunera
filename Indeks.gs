@@ -2,14 +2,14 @@
  * Her gün Google sunucularında çalışır:
  * 1) Site haritasındaki sayfaların Google'daki durumunu URL Inspection API ile kontrol eder.
  * 2) Her siteden 5 sayfa seçer: önce Google'da olmayanlar, sonra en uzun süredir taranmayanlar.
- * 3) Bu 5+5 sayfayı IndexNow'a gönderir (Bing, Yandex; Bing üzerinden ChatGPT ve Copilot).
+ * 3) Bu 20+20 sayfayı IndexNow'a gönderir (Bing, Yandex; Bing üzerinden ChatGPT ve Copilot).
  * 4) Sonucu "İndeks Durum" ve "İndeks Günlük" sekmelerine yazar.
  * Google'ın "Dizine eklenmesini iste" düğmesinin API'si yoktur; Google tarafı site haritası
  * ve lastmod ile yürür, bu iş Google'daki durumu takip eder.
  */
 
 const INDEKS = {
-  gunluk: 5,
+  gunluk: 20,             // site başına günlük IndexNow gönderimi (Bing/Yandex; ChatGPT ve Copilot Bing'den beslenir)
   kontrolLimiti: 40,      // site başına günlük URL Inspection kontrolü (kota 2000/gün)
   tekrarKontrolGun: 10,   // bir URL en erken kaç gün sonra tekrar kontrol edilir
   tekrarGonderGun: 14,    // bir URL en erken kaç gün sonra tekrar gönderilir
