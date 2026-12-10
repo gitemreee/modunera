@@ -55,7 +55,39 @@ const faq = [
 const rows = models.map((m) =>
   `<tr><td><a href="../modelle/md-${m.n}/"><strong>MD ${m.n}</strong></a></td><td>${esc(m.lengths)}</td><td>${esc(m.layout_de)}</td><td>${esc(m.use_de)}</td><td><strong>${eur(m.base_eur)}</strong></td><td>${eur(m.base_eur + deDelivery)}</td></tr>`).join("");
 
-const main = `<main id="main"><header class="page-hero"><div class="container"><div class="breadcrumbs"><a href="../index.html">Startseite</a> · Tiny House kaufen</div><div class="eyebrow" style="color:var(--sand)">Direkt vom Hersteller · Stand ${esc(P.updated)}</div><h1>Tiny House kaufen: Preise 2026 direkt vom Hersteller</h1><p>Acht Modelle von ${eur(lo)} bis ${eur(hi)} ab Werk. Lieferung nach Deutschland ab ${eur(deDelivery)}. Gefertigt in ${esc(prod.district)}/${esc(prod.province)}, seit ${H.first_export.year} mehr als ${esc(H.units_shipped_since_2019.replace("+", ""))} Tiny Houses ausgeliefert.</p><div class="hero-actions"><a class="btn btn-primary" href="../konfigurator/">Preis konfigurieren</a><a class="btn btn-light" href="../kontakt/">Angebot anfragen</a></div></div></header>` +
+/* 2026-12-10: this page is the Google Ads landing page (/tiny-house/kaufen 301s
+   here) and it had no form at all. The ads conversion is lead_form_submit, so an
+   ad click could never become a conversion. Same projektanfrage field list as
+   build-location-enquiry.mjs, because Netlify keeps the fields of the
+   build-time-registered form only. */
+const enquiry = `<section class="section section-soft" id="anfrage"><div class="container">` +
+  `<form class="editorial-copy" data-lead-form name="projektanfrage" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="preisanfrage">` +
+  `<input type="hidden" name="form-name" value="projektanfrage">` +
+  `<input type="hidden" name="Lieferort" value="">` +
+  `<input type="hidden" name="Einheiten" value="">` +
+  `<input type="hidden" name="Budget" value="">` +
+  `<p style="display:none"><label>Bitte frei lassen<input name="bot-field"></label></p>` +
+  `<div class="eyebrow">Angebot anfragen</div>` +
+  `<h2>Schriftliches Angebot für Ihr Tiny House.</h2>` +
+  `<p>Nennen Sie Modell, Lieferort und Nutzung. Sie bekommen ein schriftliches Angebot mit Preis, Lieferung und Zeitplan, direkt vom Hersteller.</p>` +
+  `<div class="form-grid">` +
+  `<div class="field"><label>Name</label><input name="Name" required></div>` +
+  `<div class="field"><label>E-Mail</label><input name="E-Mail" type="email" required></div>` +
+  `<div class="field"><label>Telefon / WhatsApp</label><input name="Telefon"></div>` +
+  `<div class="field"><label>Nutzung</label><select name="Nutzung">${["Privates Wohnen", "Ferienhaus", "Airbnb / Glamping", "Homeoffice", "Camping- / Ferienpark", "Händler / Distributor"].map((u) => `<option>${u}</option>`).join("")}</select></div>` +
+  `<div class="field full"><label>Modell, Lieferort und Zeitplan</label><textarea name="Projekt" rows="4" placeholder="z. B. MD 3, 8,5 m, Lieferung nach 88045 Friedrichshafen, Frühjahr 2027"></textarea></div>` +
+  `</div>` +
+  `<div class="save-bar"><div class="field" style="grid-column:1/-1">` +
+  `<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400">` +
+  `<input type="checkbox" name="Einwilligung" value="ja" required style="margin-top:5px">` +
+  `<span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden. Details in der <a href="../legal/datenschutz/" style="text-decoration:underline">Datenschutzerklärung</a>.</span>` +
+  `</label></div>` +
+  `<button class="btn btn-primary">Angebot anfragen</button>` +
+  `</div>` +
+  `<p class="legal-note">Pflichtfelder sind nur Name und E-Mail. Nach dem Absenden öffnet sich zusätzlich WhatsApp mit einer vorbereiteten Nachricht, falls Sie dort weiterschreiben möchten.</p>` +
+  `</form></div></section>`;
+
+const main = `<main id="main"><header class="page-hero"><div class="container"><div class="breadcrumbs"><a href="../index.html">Startseite</a> · Tiny House kaufen</div><div class="eyebrow" style="color:var(--sand)">Direkt vom Hersteller · Stand ${esc(P.updated)}</div><h1>Tiny House kaufen: Preise 2026 direkt vom Hersteller</h1><p>Acht Modelle von ${eur(lo)} bis ${eur(hi)} ab Werk. Lieferung nach Deutschland ab ${eur(deDelivery)}. Gefertigt in ${esc(prod.district)}/${esc(prod.province)}, seit ${H.first_export.year} mehr als ${esc(H.units_shipped_since_2019.replace("+", ""))} Tiny Houses ausgeliefert.</p><div class="hero-actions"><a class="btn btn-primary" href="../konfigurator/">Preis konfigurieren</a><a class="btn btn-light" href="#anfrage">Angebot anfragen</a></div></div></header>` +
   `<section class="section"><div class="container" style="max-width:900px"><div class="notice"><strong>Kurz gesagt:</strong> Ein MODUNERA Tiny House kostet ab Werk ${eur(lo)} bis ${eur(hi)}. Mit Lieferung nach Deutschland beginnt es bei rund ${eur(lo + deDelivery)}. Dazu kommen je nach Grundstück Fundament, Anschlüsse, Genehmigung und die Einfuhrabwicklung.</div></div></section>` +
   `<section class="section"><div class="container"><div class="section-header"><div><div class="eyebrow">Preisliste</div><h2>Alle acht Modelle mit Preis.</h2></div><p>Preisindikationen ab Werk und mit dem Deutschland-Tarif des Konfigurators. Verbindlich ist das schriftliche Angebot.</p></div><div style="overflow-x:auto"><table><thead><tr><th>Modell</th><th>Länge</th><th>Grundriss</th><th>Geeignet für</th><th>Ab Werk</th><th>Mit Lieferung DE</th></tr></thead><tbody>${rows}</tbody></table></div><p style="margin-top:14px"><a href="../modellvergleich/">Alle Modelle im Detail vergleichen →</a></p></div></section>` +
   `<section class="section"><div class="container"><div class="section-header"><div><div class="eyebrow">Lieferung</div><h2>Lieferpreise nach Land.</h2></div><p>Tarife des Konfigurators. Die Route wird für jedes Projekt bestätigt.</p></div><div style="overflow-x:auto"><table><thead><tr><th>Land</th><th>Lieferung</th><th>Günstigstes Modell geliefert</th><th>Hinweis</th></tr></thead><tbody>${countryRows}</tbody></table></div></div></section>` +
@@ -73,7 +105,8 @@ const main = `<main id="main"><header class="page-hero"><div class="container"><
   `<li><strong>Fertigung.</strong> Das Haus wird in ${esc(prod.district)}/${esc(prod.province)} gebaut; den Stand sehen Sie im <a href="../customer-portal/">Produktionsstatus</a>.</li>` +
   `<li><strong>Lieferung und Übergabe.</strong> Transport per LKW, Entladung am Grundstück, Übergabe vor Ort.</li></ol></div></section>` +
   `<section class="section section-soft"><div class="container" style="max-width:900px"><div class="eyebrow">Hersteller</div><h2>Wer Ihr Tiny House baut.</h2><p>MODUNERA ist eine Marke der ${esc(C.legal_name)}, gegründet ${H.founded} in ${esc(H.founded_place)}. Die erste Ausfuhr ging ${H.first_export.year} nach ${esc(H.first_export.destination_de)}; seitdem wurden mehr als ${esc(H.units_shipped_since_2019.replace("+", ""))} Tiny Houses ausgeliefert. Vertretungsberechtigt: ${esc(C.representatives)}. Alle Angaben im <a href="../legal/impressum/">Impressum</a>.</p><p><a href="../factory/">Produktion ansehen →</a> · <a href="../projects/">Projekte →</a></p></div></section>` +
-  `<section class="section"><div class="container" style="max-width:900px"><div class="eyebrow">Häufige Fragen</div><h2>Tiny House kaufen: die fünf ersten Fragen.</h2>${faq.map(([q, a]) => `<div class="faq-item"><button class="faq-question">${esc(q)}<span>+</span></button><div class="faq-answer"><p>${a}</p></div></div>`).join("")}</div></section></main>`;
+  `<section class="section"><div class="container" style="max-width:900px"><div class="eyebrow">Häufige Fragen</div><h2>Tiny House kaufen: die fünf ersten Fragen.</h2>${faq.map(([q, a]) => `<div class="faq-item"><button class="faq-question">${esc(q)}<span>+</span></button><div class="faq-answer"><p>${a}</p></div></div>`).join("")}</div></section>` +
+  enquiry + `</main>`;
 
 const ld = {
   "@context": "https://schema.org",
@@ -95,7 +128,7 @@ let next = html.replace(/<main id="main">[\s\S]*?<\/main>/, main)
 next = next.includes("data-money>")
   ? next.replace(/<script type="application\/ld\+json" data-money>[\s\S]*?<\/script>/, ldTag)
   : next.replace("</head>", `${ldTag}</head>`);
-if (!next.includes("Alle acht Modelle mit Preis")) { console.error("build-money-pages: <main> not found"); process.exit(1); }
+if (!next.includes("Alle acht Modelle mit Preis") || !next.includes('id="preisanfrage"')) { console.error("build-money-pages: <main> not found"); process.exit(1); }
 const changed = next !== html;
 if (changed) await writeFile(FILE, next, "utf8");
 console.log(JSON.stringify({ page: "tiny-house-preise/", changed, models: models.length, from: lo, to: hi }));

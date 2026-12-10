@@ -28,6 +28,7 @@ node tools/build-impressum.mjs            # the Impressum, from data/company.jso
 node tools/build-money-pages.mjs          # /tiny-house-preise/ buying page, from pricing.json + company.json
 node tools/build-budget-bands.mjs         # enquiry budget bands, derived from pricing
 node tools/build-location-enquiry.mjs     # enquiry form on the pages that carry the traffic
+node tools/build-region-anchor.mjs        # regional buying block on town pages that rank for a regional query (data/region-anchor.json)
 node tools/build-about-topic.mjs          # `about` names a topic, not a Product (GSC product-snippet error)
 node tools/build-content-lastmod.mjs      # real content dates, from a content hash
 node tools/build-seo-governance-v7.mjs    # robots policy, location gate, sitemaps

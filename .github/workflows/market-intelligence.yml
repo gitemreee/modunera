@@ -75,6 +75,7 @@ jobs:
           node tools/build-impressum.mjs
           node tools/build-budget-bands.mjs
           node tools/build-location-enquiry.mjs
+          node tools/build-region-anchor.mjs
           node tools/build-about-topic.mjs
           node tools/build-content-lastmod.mjs
           node tools/build-seo-governance-v7.mjs
