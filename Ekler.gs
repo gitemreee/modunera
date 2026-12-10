@@ -286,33 +286,46 @@ function rakipGemini_(site, sorgular, ay, anahtar, bugun, t0) {
       : 'Search Google (' + ulke + ', English) for: "' + q + '". Briefly name the providers and websites that appear for it.';
   };
   const rows = []; let n = 0, hata = '';
+  const istek = function (model, q) {
+    return { url: 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent',
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': anahtar },
+      payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: istem(q) }] }], tools: [{ google_search: {} }] }) };
+  };
+  const mesaj = function (y) { try { return y.getResponseCode() + ' ' + JSON.parse(y.getContentText()).error.message.slice(0, 160); } catch (e) { return 'HTTP ' + y.getResponseCode(); } };
+  // Google araması (grounding) her modelde ücretsiz kotada olmayabilir: ilk sorguyla çalışan modeli bul.
+  const adaylar = [ayar_('GEMINI_GROUNDING_MODEL', ''), 'gemini-2.5-flash', 'gemini-2.5-flash-lite', ayar_('GEMINI_MODEL', 'gemini-flash-latest')].filter(function (m, i, a) { return m && a.indexOf(m) === i; });
+  let model = '', ilk = null;
+  for (let i = 0; i < adaylar.length && sorgular.length; i++) {
+    API_SAYAC++;
+    const y = UrlFetchApp.fetch(istek(adaylar[i], sorgular[0].keys[0]).url, istek(adaylar[i], sorgular[0].keys[0]));
+    if (y.getResponseCode() < 300) { model = adaylar[i]; ilk = y; break; }
+    hata = adaylar[i] + ': ' + mesaj(y);
+  }
+  if (!model) return { rows: rows, n: 0, hata: hata };
+  hata = '';
+  const isle = function (y, r) {
+    if (y.getResponseCode() >= 300) { hata = model + ': ' + mesaj(y); return; }
+    const j = JSON.parse(y.getContentText());
+    tokenYaz_((j.usageMetadata || {}).totalTokenCount || 0);
+    const chunks = ((((j.candidates || [])[0] || {}).groundingMetadata || {}).groundingChunks) || [];
+    const gorulen = {};
+    let sira = 0;
+    chunks.forEach(function (c) {
+      const w = c.web || {}; const a = alan_(w.title || w.uri);
+      if (!a || a === site.alan || gorulen[a] || /vertexaisearch|google\./.test(a)) return;
+      gorulen[a] = 1; sira++;
+      rows.push([site.id, bugun, r.keys[0], Math.round(r.position * 10) / 10 + ' (GSC ort.)', a, sira, '', w.title || '', 'Gemini Google araması (' + model + '): kaynak sırası, Google sırası değil']);
+    });
+    n++;
+  };
+  isle(ilk, sorgular[0]);
   const PARCA = 4; // ücretsiz katman dakika sınırı için küçük gruplar
-  for (let i = 0; i < sorgular.length; i += PARCA) {
+  for (let i = 1; i < sorgular.length; i += PARCA) {
     if (Date.now() - t0 > 4.5 * 60 * 1000) { hata = 'süre doldu, ' + (sorgular.length - i) + ' sorgu kaldı'; break; }
+    Utilities.sleep(15000);
     const grup = sorgular.slice(i, i + PARCA);
     API_SAYAC += grup.length;
-    const yan = UrlFetchApp.fetchAll(grup.map(function (r) {
-      return { url: 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(ayar_('GEMINI_MODEL', 'gemini-flash-latest')) + ':generateContent',
-        method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': anahtar },
-        payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: istem(r.keys[0]) }] }], tools: [{ google_search: {} }] }) };
-    }));
-    yan.forEach(function (y, k) {
-      const r = grup[k];
-      if (y.getResponseCode() >= 300) { hata = 'Gemini ' + y.getResponseCode(); return; }
-      const j = JSON.parse(y.getContentText());
-      tokenYaz_((j.usageMetadata || {}).totalTokenCount || 0);
-      const chunks = ((((j.candidates || [])[0] || {}).groundingMetadata || {}).groundingChunks) || [];
-      const gorulen = {};
-      let sira = 0;
-      chunks.forEach(function (c) {
-        const w = c.web || {}; const a = alan_(w.title || w.uri);
-        if (!a || a === site.alan || gorulen[a] || /vertexaisearch|google\./.test(a)) return;
-        gorulen[a] = 1; sira++;
-        rows.push([site.id, bugun, r.keys[0], Math.round(r.position * 10) / 10 + ' (GSC ort.)', a, sira, '', w.title || '', 'Gemini Google araması: kaynak sırası, Google sırası değil']);
-      });
-      n++;
-    });
-    if (i + PARCA < sorgular.length) Utilities.sleep(20000);
+    UrlFetchApp.fetchAll(grup.map(function (r) { return istek(model, r.keys[0]); })).forEach(function (y, k) { isle(y, grup[k]); });
   }
   return { rows: rows, n: n, hata: hata };
 }
