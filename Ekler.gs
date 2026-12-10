@@ -145,7 +145,8 @@ function panelGa4(siteId, gun) {
 
 /* ---------------- GitHub görev ajanı ---------------- */
 
-function githubAktar() { return calistir_('githubAktar', githubAktar_); }
+// Token yoksa kayda yazmadan döner: saatlik tetik sistem_log'u doldurmasın.
+function githubAktar() { return ayar_('GITHUB_TOKEN', '') ? calistir_('githubAktar', githubAktar_) : 'GITHUB_TOKEN yok'; }
 
 /* Onaylanan görevleri ilgili depoda issue olarak açar. Kod değişikliği yapmaz:
    üretim sitesine doğrudan değişiklik yok, uygulama ayrı dalda + yönetici onayıyla. */
