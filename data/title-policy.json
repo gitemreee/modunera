@@ -142,7 +142,9 @@
     "the pillar keeps the head terms, the procedure page takes Bauantrag and",
     "Vorbescheid, the series member says it is the country entry in a comparison.",
     "",
-    "The two series titles are here rather than in the generator because normaliseTitles() appends the product term to any title lacking it, which pushed a 52-character title to 68. An override is applied later than that pass and settles the question."
+    "The two series titles are here rather than in the generator because normaliseTitles() appends the product term to any title lacking it, which pushed a 52-character title to 68. An override is applied later than that pass and settles the question.",
+    "",
+    "2026-12-11, Nettetal (task #12). Search Console, 28 days against the 28 before: impressions 244 to 147, clicks 13 to 4, position 7.0 to 8.5. The title already matches the buying query, so only the description changes: it repeats \"kaufen\" and names the eight models, the configurator price, NRW delivery and the enquiry form the page carries. No figure is written here, so nothing can drift from pricing.json."
   ],
   "page_overrides": {
     "/blog/tiny-house-genehmigung-deutschland/": {
@@ -164,6 +166,9 @@
     "/news/menden-sauerlandstrasse-tiny-house-siedlung/": {
       "title": "Tiny-House-Siedlung Menden (Sauerland) | MODUNERA",
       "description": "Die Stadt Menden führt über das Beteiligungsportal NRW ein Verfahren zu einer Tiny-House-Siedlung an der Sauerlandstraße. Eine Zahl der Einheiten fehlt."
+    },
+    "/standorte/nordrhein-westfalen/nettetal/": {
+      "description": "Tiny House in Nettetal kaufen: acht Modelle MD 1–MD 8, Preis im Konfigurator, Lieferung nach Nettetal und in ganz NRW, Anfrage direkt auf der Seite."
     }
   }
 }
