@@ -541,6 +541,9 @@ p{margin:0 0 10px}
 .gallery-grid img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;display:block;
   transition:transform .4s ease-out}
 .gallery-grid button:hover img{transform:scale(1.03)}
+/* figure.gallery-item kept the browser's 40px figure margin, so photographs on
+   /projects/ and /tiny-house-preise/ sat as small islands in their grid cells. */
+.gallery-grid .gallery-item{margin:0;border-radius:var(--r);overflow:hidden;line-height:0}
 
 /* A hero sits on a photograph, where the muted greys that read well on paper
    disappear entirely. */
