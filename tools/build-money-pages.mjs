@@ -87,9 +87,27 @@ const enquiry = `<section class="section section-soft" id="anfrage"><div class="
   `<p class="legal-note">Pflichtfelder sind nur Name und E-Mail. Nach dem Absenden öffnet sich zusätzlich WhatsApp mit einer vorbereiteten Nachricht, falls Sie dort weiterschreiben möchten.</p>` +
   `</form></div></section>`;
 
+/* 2026-12-11: the page had two images while competing listings on Kleinanzeigen,
+   TinyScout and Modulheim show 10 to 28 photographs each. The gallery reuses the
+   real photographs registered in data/site-photos.json (alt text written there by
+   hand); nothing new is claimed. Renders are deliberately not used here. */
+const PHOTOS = JSON.parse(await readFile(join(ROOT, "data/site-photos.json"), "utf8")).photos;
+const GALLERY = ["aframe-deck-olive", "unit-porch-sand", "aframe-night", "interior-kitchen-desk",
+  "interior-living-tv", "interior-tall-loft", "production-hall-unit", "transport-road"];
+const galleryItems = GALLERY.map((name) => {
+  const p = PHOTOS.find((x) => x.name === name);
+  if (!p) throw new Error(`build-money-pages: photo ${name} missing from data/site-photos.json`);
+  const f = p.files.filter((x) => !x.file.includes("portrait"))
+    .sort((a, b) => parseInt(b.px, 10) - parseInt(a.px, 10))[0];
+  const [w, h] = f.px.split("x");
+  return `<figure class="gallery-item"><img loading="lazy" decoding="async" width="${w}" height="${h}" src="../${f.file}" alt="${esc(p.alt_de)}"></figure>`;
+}).join("");
+const gallery = `<section class="section section-soft" data-photo-gallery="buying"><div class="container"><div class="section-header"><div><div class="eyebrow">Echte Fotos</div><h2>Gebaute Häuser, innen und außen.</h2></div><p>Fertige Einheiten, Innenausbau, Fertigung und Transport, fotografiert an realen Häusern. Keine Visualisierung.</p></div><div class="gallery-grid">${galleryItems}</div><p style="margin-top:14px"><a href="../projects/">Mehr Projekte →</a> · <a href="../factory/">Produktion ansehen →</a></p></div></section>`;
+
 const main = `<main id="main"><header class="page-hero"><div class="container"><div class="breadcrumbs"><a href="../index.html">Startseite</a> · Tiny House kaufen</div><div class="eyebrow" style="color:var(--sand)">Direkt vom Hersteller · Stand ${esc(P.updated)}</div><h1>Tiny House kaufen: Preise 2026 direkt vom Hersteller</h1><p>Acht Modelle von ${eur(lo)} bis ${eur(hi)} ab Werk. Lieferung nach Deutschland ab ${eur(deDelivery)}. Gefertigt in ${esc(prod.district)}/${esc(prod.province)}, seit ${H.first_export.year} mehr als ${esc(H.units_shipped_since_2019.replace("+", ""))} Tiny Houses ausgeliefert.</p><div class="hero-actions"><a class="btn btn-primary" href="../konfigurator/">Preis konfigurieren</a><a class="btn btn-light" href="#anfrage">Angebot anfragen</a></div></div></header>` +
   `<section class="section"><div class="container" style="max-width:900px"><div class="notice"><strong>Kurz gesagt:</strong> Ein MODUNERA Tiny House kostet ab Werk ${eur(lo)} bis ${eur(hi)}. Mit Lieferung nach Deutschland beginnt es bei rund ${eur(lo + deDelivery)}. Dazu kommen je nach Grundstück Fundament, Anschlüsse, Genehmigung und die Einfuhrabwicklung.</div></div></section>` +
   `<section class="section"><div class="container"><div class="section-header"><div><div class="eyebrow">Preisliste</div><h2>Alle acht Modelle mit Preis.</h2></div><p>Preisindikationen ab Werk und mit dem Deutschland-Tarif des Konfigurators. Verbindlich ist das schriftliche Angebot.</p></div><div style="overflow-x:auto"><table><thead><tr><th>Modell</th><th>Länge</th><th>Grundriss</th><th>Geeignet für</th><th>Ab Werk</th><th>Mit Lieferung DE</th></tr></thead><tbody>${rows}</tbody></table></div><p style="margin-top:14px"><a href="../modellvergleich/">Alle Modelle im Detail vergleichen →</a></p></div></section>` +
+  gallery +
   `<section class="section"><div class="container"><div class="section-header"><div><div class="eyebrow">Lieferung</div><h2>Lieferpreise nach Land.</h2></div><p>Tarife des Konfigurators. Die Route wird für jedes Projekt bestätigt.</p></div><div style="overflow-x:auto"><table><thead><tr><th>Land</th><th>Lieferung</th><th>Günstigstes Modell geliefert</th><th>Hinweis</th></tr></thead><tbody>${countryRows}</tbody></table></div></div></section>` +
   `<section class="section section-soft"><div class="container"><div class="section-header"><div><div class="eyebrow">Gesamtkosten</div><h2>Was im Preis steckt und was nicht.</h2></div><p>Der Werkspreis ist das Haus. Die übrigen Posten hängen vom Grundstück ab und werden vor der Bestellung geklärt.</p></div><div class="benefit-grid">` +
   `<article class="benefit-card"><h3>Im Werkspreis</h3><p>Das Tiny House nach gewähltem Modell, Länge und Ausstattung, gefertigt und abholbereit im Werk.</p></article>` +
