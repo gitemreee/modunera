@@ -26,6 +26,23 @@ const WA = "905535435342";
 const UPDATED = "2026-08-13";
 const CLAIM = "Design Your Nature";
 
+/* The country description used to be legal.slice(0, 130), which ended all
+   fifteen nl/da/fr country snippets mid-word ("Daar begint de controle of ").
+   Whole sentences up to the budget; a single over-long sentence is cut at a
+   word with an ellipsis. */
+function firstSentences(text, max) {
+  const t = String(text).trim();
+  if (t.length <= max) return t;
+  let out = "";
+  for (const part of t.match(/[^.!?]+[.!?]+(?=\s|$)/g) ?? []) {
+    if ((out + part).trim().length > max) break;
+    out += part;
+  }
+  out = out.trim();
+  if (out.length >= 60) return out;
+  const cut = t.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:]$/, "") + "…";
+}
 const esc = (v) => String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const canonicalFor = (file) => BASE + file.replace(/index\.html$/, "");
 const rootFor = (file) => (dirname(file) === "." ? "" : "../".repeat(dirname(file).split("/").length));
@@ -213,7 +230,7 @@ function countryPage(cfg, code, locales, pricing) {
       : cfg.faq[2][1]],
   ];
   return (
-    head({ file, cfg, title: `Tiny House ${name} | MODUNERA`, description: `Tiny House ${name}: ${legal.slice(0, 130)}`, image: "mc6-exterior.webp", pageKey: "country", args: { country: code }, locales,
+    head({ file, cfg, title: `Tiny House ${name} | MODUNERA`, description: `Tiny House ${name}: ${firstSentences(legal, 130)}`, image: "mc6-exterior.webp", pageKey: "country", args: { country: code }, locales,
       schema: [faqSchema(faqs), { "@context": "https://schema.org", "@type": "WebPage", name: `Tiny House ${name}`, url: canonicalFor(file), inLanguage: cfg.htmlLang }] }) +
     chrome(root, cfg) +
     `<main id="main"><section class="page-hero"><div class="container"><div class="breadcrumbs">MODUNERA · ${esc(cfg.labels.countries)} · ${esc(name)}</div><div class="eyebrow">${esc(name)}</div><h1>Tiny House ${esc(name)}</h1><p>${esc(climate)}</p></div></section>` +
