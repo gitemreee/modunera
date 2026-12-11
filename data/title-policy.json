@@ -144,7 +144,9 @@
     "",
     "The two series titles are here rather than in the generator because normaliseTitles() appends the product term to any title lacking it, which pushed a 52-character title to 68. An override is applied later than that pass and settles the question.",
     "",
-    "2026-12-11, Nettetal (task #12). Search Console, 28 days against the 28 before: impressions 244 to 147, clicks 13 to 4, position 7.0 to 8.5. The title already matches the buying query, so only the description changes: it repeats \"kaufen\" and names the eight models, the configurator price, NRW delivery and the enquiry form the page carries. No figure is written here, so nothing can drift from pricing.json."
+    "2026-12-11, Nettetal (task #12). Search Console, 28 days against the 28 before: impressions 244 to 147, clicks 13 to 4, position 7.0 to 8.5. The title already matches the buying query, so only the description changes: it repeats \"kaufen\" and names the eight models, the configurator price, NRW delivery and the enquiry form the page carries. No figure is written here, so nothing can drift from pricing.json.",
+    "",
+    "2026-12-11, Denmark country page (task #14). Search Console, 28 days against the 28 before: impressions 188 to 141, clicks 9 to 6, position 7.7 to 8.6. The measured buying query \"tiny house in dänemark kaufen\" (task #16: 21 impressions, position 6.6) was not in the title, which the length rules had cut to \"Tiny House Dänemark\". Title and description now carry it; the description names only what the page itself says (eight models, road, low-loader or ferry, permit from the Kommune). No price is written here."
   ],
   "page_overrides": {
     "/blog/tiny-house-genehmigung-deutschland/": {
@@ -169,6 +171,10 @@
     },
     "/standorte/nordrhein-westfalen/nettetal/": {
       "description": "Tiny House in Nettetal kaufen: acht Modelle MD 1–MD 8, Preis im Konfigurator, Lieferung nach Nettetal und in ganz NRW, Anfrage direkt auf der Seite."
+    },
+    "/laender/daenemark/": {
+      "title": "Tiny House in Dänemark kaufen | MODUNERA",
+      "description": "Tiny House in Dänemark kaufen: acht Modelle MD 1–MD 8, Lieferung per Straße, Tieflader oder Fähre, Genehmigung vorab mit der Kommune klären."
     }
   }
 }
