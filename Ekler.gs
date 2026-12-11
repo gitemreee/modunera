@@ -165,11 +165,34 @@ const OTO = {
   tipler: { MOD: ['Düşük CTR', 'Trafik kaybı', 'Sıralama 4-20', 'Yamyamlık'], DGT: ['Düşük CTR', 'Trafik kaybı', 'Sıralama 4-20', 'Yamyamlık'] },
 };
 
+/* 2026-12-11: aynı sayfa için her gün yeni görev satırı oluşuyor; tekrar onaylanınca aynı başlıklı ikinci
+   issue açılıyordu (#14→#20, #15→#21, #13→#22). Aynı Site+Tip+Hedef işlemdeyse ya da son 30 günde
+   yapıldıysa yeni satır onaylanmaz, "reddedildi" + "Tekrar" notuyla kapanır. */
+const TEKRAR_GUN = 30;
+function gorevAnahtar_(r) { return [r[1], r[3], String(r[4]).replace(/^https?:\/\/[^/]+/, '')].join('|'); }
+function aktifGorevler_(v) {
+  const sinir = Date.now() - TEKRAR_GUN * 86400000;
+  const m = {};
+  v.forEach(function (r) {
+    const d = r[10];
+    const t = r[2] instanceof Date ? r[2].getTime() : Date.parse(r[2]);
+    if (d === 'onaylandı' || d === 'işlemde' || (d === 'yapıldı' && (!t || t >= sinir))) m[gorevAnahtar_(r)] = d;
+  });
+  return m;
+}
+
 function otoOnay_(sh, v) {
   const bugun = tarih_(new Date());
   const p = PropertiesService.getScriptProperties();
   const sayac = {};
   Object.keys(OTO.tipler).forEach(function (site) { sayac[site] = Number(p.getProperty('OTO_' + site + '_' + bugun) || 0); });
+  const aktif = aktifGorevler_(v);
+  v.forEach(function (r, i) {
+    const k = gorevAnahtar_(r);
+    if (r[10] !== 'yeni' || !aktif[k]) return;
+    r[10] = 'reddedildi'; r[11] = 'Tekrar: aynı hedef ' + aktif[k] + ' (' + bugun + ')';
+    sh.getRange(i + 2, 11, 1, 2).setValues([[r[10], r[11]]]);
+  });
   const adaylar = v.map(function (r, i) { return { r: r, i: i }; }).filter(function (x) {
     const r = x.r;
     return r[10] === 'yeni' && r[12] && r[7] >= OTO.minSkor && (OTO.tipler[r[1]] || []).indexOf(r[3]) >= 0;
@@ -177,6 +200,9 @@ function otoOnay_(sh, v) {
   let n = 0;
   adaylar.forEach(function (x) {
     const site = x.r[1];
+    const k = gorevAnahtar_(x.r);
+    if (aktif[k]) return;
+    aktif[k] = 'onaylandı';
     if ((sayac[site] || 0) >= OTO.gunluk) return;
     sayac[site] = (sayac[site] || 0) + 1;
     p.setProperty('OTO_' + site + '_' + bugun, String(sayac[site]));
@@ -216,13 +242,24 @@ function githubAktar_() {
   const v = sh.getRange(2, 1, sh.getLastRow() - 1, 13).getValues();
   const kapanan = githubSenkron_(sh, v, token);
   const oto = otoOnay_(sh, v);
-  let acilan = 0;
+  let acilan = 0, baglanan = 0;
+  const mevcut = {};
   v.forEach(function (r, i) {
     // Yalnızca başarı notu ("GitHub: https://github.com/...") atlatır; hata notunda da
     // docs.github.com geçtiği için eski kontrol başarısız görevleri bir daha hiç denemiyordu.
     if (r[10] !== 'onaylandı' || String(r[11]).indexOf('GitHub: https://github.com/') === 0) return;
     const repo = EK.github[r[1]];
     if (!repo) return;
+    // Aynı başlıklı açık (ya da son 30 günde tamamlanmış) issue varsa yenisini açma, satırı ona bağla.
+    if (!mevcut[repo]) mevcut[repo] = githubMevcut_(repo, token);
+    const baslik = '[SEO] ' + r[3] + ': ' + String(r[4]).replace(/^https?:\/\/[^/]+/, '').slice(0, 80);
+    const eski = mevcut[repo][baslik];
+    if (eski) {
+      const durum = eski.state === 'open' ? 'işlemde' : (eski.state_reason === 'not_planned' ? 'reddedildi' : 'yapıldı');
+      sh.getRange(i + 2, 11, 1, 2).setValues([[durum, 'GitHub: ' + eski.html_url]]);
+      baglanan++;
+      return;
+    }
     const govde = '**SEO Intelligence Cloud görevi** (skor ' + r[7] + ')\n\n' +
       '- Tip: ' + r[3] + '\n- Hedef: ' + r[4] + '\n- Görev: ' + r[5] + '\n\n' +
       (r[6] ? '**Öneri (Gemini, onaylanmadan yayınlanmaz):**\n' + r[6] + '\n\n' : '') +
@@ -233,18 +270,41 @@ function githubAktar_() {
     const y = UrlFetchApp.fetch('https://api.github.com/repos/' + repo + '/issues', {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
       headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
-      payload: JSON.stringify({ title: '[SEO] ' + r[3] + ': ' + String(r[4]).replace(/^https?:\/\/[^/]+/, '').slice(0, 80), body: govde,
+      payload: JSON.stringify({ title: baslik, body: govde,
         labels: String(r[11]).indexOf('Otomatik onay') === 0 ? ['seo-gorev', 'otomatik'] : ['seo-gorev'] }),
     });
     if (y.getResponseCode() < 300) {
-      const url = JSON.parse(y.getContentText()).html_url;
-      sh.getRange(i + 2, 11, 1, 2).setValues([['işlemde', 'GitHub: ' + url]]);
+      const j = JSON.parse(y.getContentText());
+      mevcut[repo][baslik] = j;
+      sh.getRange(i + 2, 11, 1, 2).setValues([['işlemde', 'GitHub: ' + j.html_url]]);
       acilan++;
     } else {
       sh.getRange(i + 2, 12).setValue('GitHub hatası ' + y.getResponseCode() + ': ' + y.getContentText().slice(0, 120));
     }
   });
-  return acilan + ' issue açıldı, ' + oto + ' otomatik onay, ' + kapanan + ' kapanan görev işlendi';
+  return acilan + ' issue açıldı, ' + baglanan + ' mevcut issue\'ya bağlandı, ' + oto + ' otomatik onay, ' + kapanan + ' kapanan görev işlendi';
+}
+
+/* seo-gorev etiketli issue'lar: başlık → issue. Açıklar her zaman; kapalılar yalnızca son TEKRAR_GUN günde
+   kapandıysa (daha eskiyse sorun geri gelmiş demektir, yeni issue açılabilir). */
+function githubMevcut_(repo, token) {
+  const m = {};
+  const sinir = Date.now() - TEKRAR_GUN * 86400000;
+  for (let sayfa = 1; sayfa <= 3; sayfa++) {
+    API_SAYAC++;
+    const y = UrlFetchApp.fetch('https://api.github.com/repos/' + repo + '/issues?labels=seo-gorev&state=all&per_page=100&page=' + sayfa, {
+      muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' } });
+    if (y.getResponseCode() >= 300) break;
+    const liste = JSON.parse(y.getContentText());
+    liste.forEach(function (j) {
+      if (j.pull_request) return;
+      if (j.state === 'closed' && Date.parse(j.closed_at) < sinir) return;
+      const once = m[j.title];
+      if (!once || once.state !== 'open') m[j.title] = j;
+    });
+    if (liste.length < 100) break;
+  }
+  return m;
 }
 
 /* ---------------- Site ayakta mı (her saat) ----------------
