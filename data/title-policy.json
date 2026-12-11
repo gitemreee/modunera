@@ -148,7 +148,9 @@
     "",
     "2026-12-11, Denmark country page (task #14). Search Console, 28 days against the 28 before: impressions 188 to 141, clicks 9 to 6, position 7.7 to 8.6. The measured buying query \"tiny house in dänemark kaufen\" (task #16: 21 impressions, position 6.6) was not in the title, which the length rules had cut to \"Tiny House Dänemark\". Title and description now carry it; the description names only what the page itself says (eight models, road, low-loader or ferry, permit from the Kommune). No price is written here.",
     "",
-    "2026-12-11, Rietberg (task #15). Search Console, 28 days against the 28 before: impressions 31 to 71, clicks 7 to 4, position 6.5 to 7.5. More impressions, fewer clicks: the snippet is the weak part. The title already matches the buying query, so only the description changes, the same treatment as Nettetal: it repeats \"kaufen\" and names the eight models, the configurator price, delivery to Rietberg, Gütersloh and NRW (both listed as neighbouring places on the page) and the on-page enquiry form. No figure is written here."
+    "2026-12-11, Rietberg (task #15). Search Console, 28 days against the 28 before: impressions 31 to 71, clicks 7 to 4, position 6.5 to 7.5. More impressions, fewer clicks: the snippet is the weak part. The title already matches the buying query, so only the description changes, the same treatment as Nettetal: it repeats \"kaufen\" and names the eight models, the configurator price, delivery to Rietberg, Gütersloh and NRW (both listed as neighbouring places on the page) and the on-page enquiry form. No figure is written here.",
+    "",
+    "2026-12-11, Netherlands (task #13). Search Console, 28 days: visitors in the Netherlands saw the site 899 times (499 the 28 days before) at an average position of 38, 14 clicks. No query list came with the task, so the change stays on the page that owns the Dutch head term, /nl/landen/nederland/. Its title was the bare \"Tiny House Nederland\" and its description ended mid-sentence (\"Daar begint de controle of \"), cut at 130 characters by the locale builder, which now cuts at a sentence end for all fifteen nl/da/fr country pages. Title and description add the buying word \"kopen\" and name only what the page says: eight models, delivery to the Netherlands, permit through the Omgevingsloket and the municipal omgevingsplan. No price and no B2B claim are written here."
   ],
   "page_overrides": {
     "/blog/tiny-house-genehmigung-deutschland/": {
@@ -176,6 +178,10 @@
     },
     "/standorte/nordrhein-westfalen/rietberg/": {
       "description": "Tiny House in Rietberg kaufen: acht Modelle MD 1–MD 8, Preis im Konfigurator, Lieferung nach Rietberg, Gütersloh und ganz NRW, Anfrage direkt auf der Seite."
+    },
+    "/nl/landen/nederland/": {
+      "title": "Tiny House Nederland: kopen en vergunning | MODUNERA",
+      "description": "Tiny house kopen in Nederland: acht modellen MD 1–MD 8, levering naar Nederland, vergunning via het Omgevingsloket en het omgevingsplan van de gemeente."
     },
     "/laender/daenemark/": {
       "title": "Tiny House in Dänemark kaufen | MODUNERA",
