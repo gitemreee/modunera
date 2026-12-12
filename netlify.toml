@@ -1,6 +1,65 @@
 [build]
   publish = "."
 
+# Internal notes are not part of the site. The repository root is published as is,
+# so docs/ and the root Markdown files (REQUIRED-BUSINESS-INPUTS.md, SEO_AUDIT.md, ...)
+# were reachable by URL. Owner decision 2026-12-13. Netlify paths cannot glob "*.md"
+# at the root, so each file is listed; a new root .md file needs its own entry.
+[[redirects]]
+  from = "/docs/*"
+  to = "/__nicht-gefunden"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/CONTENT_PRUNING_PLAN.md"
+  to = "/__nicht-gefunden"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/KEYWORD_MAP.md"
+  to = "/__nicht-gefunden"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README-build.md"
+  to = "/__nicht-gefunden"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/REQUIRED-BUSINESS-INPUTS.md"
+  to = "/__nicht-gefunden"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/SEO_AUDIT.md"
+  to = "/__nicht-gefunden"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/URL_INTENT_MAP.md"
+  to = "/__nicht-gefunden"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/readme-v4.md"
+  to = "/__nicht-gefunden"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/readme-v6.md"
+  to = "/__nicht-gefunden"
+  status = 404
+  force = true
+
+
 # Google Ads (Modunera - Tiny House DE - Arama) ad final URL. The page never
 # existed, so ad clicks landed on a 404; send them to the home page instead.
 # 2026-12-09: now the buying page with the full price list (/tiny-house-preise/),
