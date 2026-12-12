@@ -1,4 +1,4 @@
-# AEO-AGENT.md — Modunera & DentistGuideTurkey
+# AEO-AGENT.md — MODUNERA & DentistGuideTurkey
 
 > **Bu dosya kimin için?** modunera.com ve dentistguideturkey.com repolarında çalışan yapay zekâ kodlama ajanı (Claude Code, Cursor, SEO Intelligence Cloud'daki Gemini ajanı vb.) için kurallar dosyasıdır.
 > **Nerede?** `docs/AEO-AGENT.md`. Kök dizine konmadı: iki site de repo kökünü olduğu gibi yayınlıyor, kökteki bir .md dosyası herkese açık olurdu. Repo kural dosyaları bu dosyaya bağlantı veriyor.
@@ -8,7 +8,7 @@
 
 ## Öncelik ve bilinen çakışmalar (2026-12-13)
 
-Bu dosya repo kurallarıyla çakışırsa **repo kuralları geçerlidir**: DentistGuideTurkey'de `CLAUDE.md` ve `AGENTS.md`; Modunera'da `README-build.md`, `REQUIRED-BUSINESS-INPUTS.md` ve `docs/content-evidence-register.md`. Emre bir maddeyi yazılı onaylayınca o madde bu listeden silinir ve ilgili repo kuralı güncellenir.
+Bu dosya repo kurallarıyla çakışırsa **repo kuralları geçerlidir**: DentistGuideTurkey'de `CLAUDE.md` ve `AGENTS.md`; MODUNERA'da `README-build.md`, `REQUIRED-BUSINESS-INPUTS.md` ve `docs/content-evidence-register.md`. Emre bir maddeyi yazılı onaylayınca o madde bu listeden silinir ve ilgili repo kuralı güncellenir.
 
 - **"Kendi fabrikamız / eigene Fertigung" (§5 örneği, §6A):** `REQUIRED-BUSINESS-INPUTS.md` §2'ye göre fabrikayla hukuki ilişki belgelenene kadar bu ifade sitede ve reklamda kullanılmıyor. Organization açıklaması o zamana kadar "Hersteller von Tiny Houses, gefertigt in Erenler/Sakarya (Türkei), Lieferung nach Deutschland" diye yazılır.
 - **"Teslim süresi yaklaşık 45 gün" (§3 örneği, §6A):** repoda ve sitede kaynağı yok. Emre yazılı onaylayana kadar hiçbir sayfaya yazılmaz.
@@ -40,7 +40,7 @@ Temel gerçek: AEO, SEO'nun yerine geçmez, SEO'nun üstüne eklenen bir katmand
 - **Asla Emre'nin onayı olmadan değiştirme:** fiyatlar, telefon/WhatsApp, e-posta, şirket unvanı, adresler, yasal sayfalar (Impressum, Datenschutz, Privacy, Terms), hasta fotoğrafları.
 - **Bir PR = bir konu.** Örn. "robots.txt AI botları", "Organization schema", "Tiny House Kosten sayfası answer-first düzeni". PR açıklamasında: ne değişti, neden, nasıl test edildi.
 - **Her PR'dan önce:** build çalıştır, bozuk link kontrol et, JSON-LD'yi doğrula (bkz. §8), değiştirilen sayfanın metninin ham HTML'de göründüğünü `curl` ile kontrol et.
-- **Dil:** Modunera içeriği **Almanca** (ana pazar Almanya). DGT içeriği **İngilizce** (UK, ABD, İsveç). Türkçe metni siteye koyma.
+- **Dil:** MODUNERA içeriği **Almanca** (ana pazar Almanya). DGT içeriği **İngilizce** (UK, ABD, İsveç). Türkçe metni siteye koyma.
 
 ---
 
@@ -107,7 +107,7 @@ curl -sL -A "OAI-SearchBot" https://www.SITE.com/SAYFA | grep -i "aranan cümle"
 Bulunamazsa: o içeriği statik HTML'e (ya da build anında üretilen/prerender edilmiş HTML'e) taşı.
 
 - **DGT'nin 3D/Three.js bölümleri:** canvas içinde kalan metin okunmaz. 3D sahne süs olarak kalabilir, ama aynı bilgi normal HTML metni olarak da sayfada bulunsun.
-- Görseller: her görsele anlamlı `alt` ver (Modunera: "MD2 Tiny House Rohbau in der Fabrik in Sakarya"). Gerçek fotoğraflar bizim en güçlü "kopyalanamaz" içeriğimiz.
+- Görseller: her görsele anlamlı `alt` ver (MODUNERA: "MD2 Tiny House Rohbau in der Fabrik in Sakarya"). Gerçek fotoğraflar bizim en güçlü "kopyalanamaz" içeriğimiz.
 
 ### 2.3 İndeksleme kanalları
 
@@ -129,7 +129,7 @@ Her önemli sayfa şu düzende olsun:
 1. **H1:** sayfanın konusu net olsun.
 2. **İlk paragraf = cevap (40–60 kelime).** Sayfanın ana sorusunu ilk paragrafta doğrudan cevapla. Rakam varsa ilk paragrafta söyle.
    - ❌ "Tiny Houses erfreuen sich wachsender Beliebtheit..."
-   - ✅ "Ein Modunera Tiny House wird in unserer Fabrik in Sakarya (Türkei) gefertigt und in rund 45 Tagen nach Deutschland geliefert. Der Preis beginnt bei [TODO: Preis] inkl. [TODO: Leistungen]."
+   - ✅ "Ein MODUNERA Tiny House wird in unserer Fabrik in Sakarya (Türkei) gefertigt und in rund 45 Tagen nach Deutschland geliefert. Der Preis beginnt bei [TODO: Preis] inkl. [TODO: Leistungen]."
 3. **H2'ler gerçek kullanıcı sorusu gibi:** "Brauche ich eine Baugenehmigung für ein Tiny House?" / "How long do I need to stay in Turkey for veneers?"
 4. Her H2'nin altında yine **önce kısa cevap**, sonra detay.
 5. **Karşılaştırma ve fiyatlar tabloyla** verilir (HTML `<table>`, görsel değil).
@@ -162,7 +162,7 @@ Google'a göre AI araması için **özel bir schema yok** ve schema zorunlu değ
 |---|---|
 | Tüm sayfalar | `Organization` (+ `WebSite`), `BreadcrumbList` |
 | Blog yazısı | `Article` / `BlogPosting` (`datePublished`, `dateModified`, `author`) |
-| Modunera model sayfası | `Product` + `Offer` (fiyat **sadece onaylıysa**) |
+| MODUNERA model sayfası | `Product` + `Offer` (fiyat **sadece onaylıysa**) |
 | SSS bölümü | `FAQPage` (Google artık çoğu site için SSS rich result göstermiyor, ama işaretleme metni yapılandırır; zararı yok) |
 | DGT tedavi/paket sayfası | `Service` + `Offer` (provider = DGT `Organization`) |
 
@@ -170,12 +170,12 @@ Google'a göre AI araması için **özel bir schema yok** ve schema zorunlu değ
 - Kendi sitemizde kendimize ait `Review` / `AggregateRating` işaretlemesi yapma (Google kendi kendini öven yorum işaretlemesini kabul etmiyor). Uydurma yorum asla.
 - DGT için `MedicalClinic`, `Dentist`, `Physician` tipleri **kullanılmaz**. DGT bir klinik değil, aracı (referral) şirket.
 
-Örnek, Modunera Organization (TODO alanları Emre doldurur):
+Örnek, MODUNERA Organization (TODO alanları Emre doldurur):
 ```json
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "Modunera",
+  "name": "MODUNERA",
   "url": "https://www.modunera.com",
   "logo": "https://www.modunera.com/logo.png",
   "description": "Hersteller von Tiny Houses mit eigener Fertigung in Sakarya, Türkei – Lieferung nach Deutschland.",
@@ -202,13 +202,13 @@ Google'a göre AI araması için **özel bir schema yok** ve schema zorunlu değ
 **Emre'den doğrulanmadan yazılmayacaklar (TODO):** fiyatlar, ölçüler/m², yalıtım değerleri (U-Wert), sertifikalar (CE vb.), garanti, Almanya'ya nakliye ücreti, gümrük/vergi açıklamaları, Baugenehmigung hakkında hukuki iddialar.
 
 **Öncelikli soru sayfaları (Almanca, answer-first düzende):**
-1. Was kostet ein Tiny House von Modunera? (fiyat tablosu, neler dahil, neler hariç)
+1. Was kostet ein Tiny House von MODUNERA? (fiyat tablosu, neler dahil, neler hariç)
 2. Wie läuft Lieferung und Transport aus der Türkei nach Deutschland ab? (adım adım, 45 gün zaman çizelgesi)
 3. Brauche ich eine Baugenehmigung für ein Tiny House? (genel bilgi + "eyalete göre değişir, yerel Bauamt'a danışın" + kaynak linkleri, hukuki tavsiye gibi yazılmaz)
 4. Ist das Tiny House wintertauglich? (gerçek yalıtım verisi gelince)
 5. Tiny Houses für Campingplätze und Ferienparks (B2B: toplu sipariş, MD2 seri üretim, teklif süreci)
-6. Wie wird ein Modunera Tiny House gebaut? (fabrika fotoğraflarıyla üretim adımları: bizim en kopyalanamaz sayfamız)
-7. Modunera vs. Tiny House aus Deutschland: Unterschiede (dürüst karşılaştırma tablosu, rakipleri kötülemeden)
+6. Wie wird ein MODUNERA Tiny House gebaut? (fabrika fotoğraflarıyla üretim adımları: bizim en kopyalanamaz sayfamız)
+7. MODUNERA vs. Tiny House aus Deutschland: Unterschiede (dürüst karşılaştırma tablosu, rakipleri kötülemeden)
 
 **Almanya'ya özel güven sinyalleri:**
 - **Impressum** ve **Datenschutzerklärung** sayfaları eksiksiz ve her sayfadan erişilebilir olsun (yasal zorunluluk + güven sinyali; içerik değişikliği Emre onayıyla).
@@ -254,7 +254,7 @@ Google'a göre AI araması için **özel bir schema yok** ve schema zorunlu değ
 
 AI cevapları sadece bizim siteden değil, **bizden bahseden diğer sitelerden** de beslenir. Sahte bahsetme işe yaramaz ve zarar verir. Gerçek olanlar:
 
-**Modunera:**
+**MODUNERA:**
 - Alman tiny house dizinlerine/ilan sitelerine üretici kaydı + ilanlar (Emre'nin planı).
 - Alman sektör dergilerine gerçek hikâye (Türk fabrikasından Alman kamp alanlarına).
 - Google Business Profile (fabrika).
@@ -295,7 +295,7 @@ AI cevapları sadece bizim siteden değil, **bizden bahseden diğer sitelerden**
 3. **Analytics:** referral olarak `chatgpt.com`, `perplexity.ai`, `gemini.google.com`, `claude.ai`, `copilot.microsoft.com` kaynaklarını ayrı segmentte takip et.
 4. **Aylık prompt testi:** aşağıdaki soruları ChatGPT, Perplexity, Gemini ve Claude'a sor. "Bizden bahsedildi mi? Linkimiz var mı? Bilgi doğru mu?" sorularının cevabını bir tabloya kaydet. (SEO Intelligence Cloud içinde Gemini ile otomatikleştirilebilir.)
 
-**Modunera test soruları (Almanca):**
+**MODUNERA test soruları (Almanca):**
 - Wo kann ich ein Tiny House günstig kaufen und nach Deutschland liefern lassen?
 - Tiny House Hersteller Türkei Erfahrungen
 - Tiny Houses für Campingplatz kaufen
@@ -313,7 +313,7 @@ AI cevapları sadece bizim siteden değil, **bizden bahseden diğer sitelerden**
 
 ## 10. Öncelik sırası (ilk 4 hafta)
 
-| Hafta | Modunera | DGT |
+| Hafta | MODUNERA | DGT |
 |---|---|---|
 | 1 | robots.txt + bot engeli kontrolü + curl/HTML testi + IndexNow | aynısı + 3D bölümlerdeki metni HTML'e taşı |
 | 2 | Organization/WebSite/Breadcrumb schema + Über uns + Impressum kontrolü | Organization + "How we work" + aracı şirket açıklaması |
