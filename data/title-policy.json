@@ -150,7 +150,9 @@
     "",
     "2026-12-11, Rietberg (task #15). Search Console, 28 days against the 28 before: impressions 31 to 71, clicks 7 to 4, position 6.5 to 7.5. More impressions, fewer clicks: the snippet is the weak part. The title already matches the buying query, so only the description changes, the same treatment as Nettetal: it repeats \"kaufen\" and names the eight models, the configurator price, delivery to Rietberg, Gütersloh and NRW (both listed as neighbouring places on the page) and the on-page enquiry form. No figure is written here.",
     "",
-    "2026-12-11, Netherlands (task #13). Search Console, 28 days: visitors in the Netherlands saw the site 899 times (499 the 28 days before) at an average position of 38, 14 clicks. No query list came with the task, so the change stays on the page that owns the Dutch head term, /nl/landen/nederland/. Its title was the bare \"Tiny House Nederland\" and its description ended mid-sentence (\"Daar begint de controle of \"), cut at 130 characters by the locale builder, which now cuts at a sentence end for all fifteen nl/da/fr country pages. Title and description add the buying word \"kopen\" and name only what the page says: eight models, delivery to the Netherlands, permit through the Omgevingsloket and the municipal omgevingsplan. No price and no B2B claim are written here."
+    "2026-12-11, Netherlands (task #13). Search Console, 28 days: visitors in the Netherlands saw the site 899 times (499 the 28 days before) at an average position of 38, 14 clicks. No query list came with the task, so the change stays on the page that owns the Dutch head term, /nl/landen/nederland/. Its title was the bare \"Tiny House Nederland\" and its description ended mid-sentence (\"Daar begint de controle of \"), cut at 130 characters by the locale builder, which now cuts at a sentence end for all fifteen nl/da/fr country pages. Title and description add the buying word \"kopen\" and name only what the page says: eight models, delivery to the Netherlands, permit through the Omgevingsloket and the municipal omgevingsplan. No price and no B2B claim are written here.",
+    "",
+    "2026-12-12, Danish bespoke furniture page (task #17). Search Console, 28 days: 52 impressions, 0 clicks, position 10.4. No query list came with the task. The title was the bare \"Specialfremstillede møbler\" with the product word only in the brand suffix; it now names what the furniture is for (\"til tiny house\"). The description lists only what the page itself says: kitchens, built-in cupboards, storage under stairs and bed, bathroom and contract furniture, and the FAQ answer that furniture can be ordered without a house. The suggested \"direkte fra producenten\" and quality wording were left out: production claims are gated by data/blocked-claims.json."
   ],
   "page_overrides": {
     "/blog/tiny-house-genehmigung-deutschland/": {
@@ -182,6 +184,10 @@
     "/nl/landen/nederland/": {
       "title": "Tiny House Nederland: kopen en vergunning | MODUNERA",
       "description": "Tiny house kopen in Nederland: acht modellen MD 1–MD 8, levering naar Nederland, vergunning via het Omgevingsloket en het omgevingsplan van de gemeente."
+    },
+    "/da/ydelser/specialfremstillede-moebler/": {
+      "title": "Specialfremstillede møbler til tiny house | MODUNERA",
+      "description": "Specialfremstillede møbler til tiny houses: køkkener, indbyggede skabe, opbevaring under trappe og seng, badeværelses- og kontraktmøbler, også uden hus."
     },
     "/laender/daenemark/": {
       "title": "Tiny House in Dänemark kaufen | MODUNERA",
