@@ -154,7 +154,9 @@
     "",
     "2026-12-12, Danish bespoke furniture page (task #17). Search Console, 28 days: 52 impressions, 0 clicks, position 10.4. No query list came with the task. The title was the bare \"Specialfremstillede møbler\" with the product word only in the brand suffix; it now names what the furniture is for (\"til tiny house\"). The description lists only what the page itself says: kitchens, built-in cupboards, storage under stairs and bed, bathroom and contract furniture, and the FAQ answer that furniture can be ordered without a house. The suggested \"direkte fra producenten\" and quality wording were left out: production claims are gated by data/blocked-claims.json.",
     "",
-    "2026-12-12, home page (task #26). Search Console, 28 days against the 28 before: impressions 55 to 17, clicks 11 to 2, position 3.8 to 3.2. No query list came with the task; it asks for a snippet that speaks to operators as well as private buyers and is open about price. The title drops \"Premium\" and names both audiences the page addresses (the section \"Ein Produkt. Mehrere Geschäftsmodelle.\": hospitality, glamping, rental; the services for Gewerbe). The description gives the lowest model price as {lo}, filled from data/pricing.json at build time, and calls it what the page calls it, an indication ex works. The suggested \"Höchste Qualität direkt vom Hersteller\" was left out: a superlative, and production claims are gated by data/blocked-claims.json."
+    "2026-12-12, home page (task #26). Search Console, 28 days against the 28 before: impressions 55 to 17, clicks 11 to 2, position 3.8 to 3.2. No query list came with the task; it asks for a snippet that speaks to operators as well as private buyers and is open about price. The title drops \"Premium\" and names both audiences the page addresses (the section \"Ein Produkt. Mehrere Geschäftsmodelle.\": hospitality, glamping, rental; the services for Gewerbe). The description gives the lowest model price as {lo}, filled from data/pricing.json at build time, and calls it what the page calls it, an indication ex works. The suggested \"Höchste Qualität direkt vom Hersteller\" was left out: a superlative, and production claims are gated by data/blocked-claims.json.",
+    "",
+    "2026-12-12, Bremen state page (task #27). Search Console, 28 days: \"planung schlüsselfertiger tiny houses in bremerhaven\", 30 impressions split between /standorte/bremen/ (19, position 41) and /tiny-house-preise/ (10, position 95). The Bremerhaven town page is noindex, so the indexable owner of a Bremerhaven query is the Bremen state page, which lists Bremerhaven among its four places. Its title and description now name Bremerhaven and planning. \"Schlüsselfertig\" is not written: the price page lists foundation, connections and permit as outside the ex-works price, so a turnkey promise would be a claim the site does not make. No link was added from /tiny-house-preise/: a single-city link on the national price page with the suggested turnkey anchor would be both off-topic there and the same claim."
   ],
   "page_overrides": {
     "/blog/tiny-house-genehmigung-deutschland/": {
@@ -198,6 +200,10 @@
     "/": {
       "title": "MODUNERA | Tiny Houses für Privat und Gewerbe in Europa",
       "description": "Tiny Houses für Privatkunden und Betreiber: acht Modelle ab {lo} als Preisindikation ab Werk, live konfigurierbar, Lieferung nach Deutschland und Europa."
+    },
+    "/standorte/bremen/": {
+      "title": "Tiny House in Bremen und Bremerhaven planen | MODUNERA",
+      "description": "Tiny House in Bremen und Bremerhaven planen: Ortsseiten für Bremen, Bremerhaven, Burglesum und Vegesack, mit Modellen, Preisen und Lieferung."
     }
   }
 }
