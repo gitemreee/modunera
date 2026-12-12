@@ -1,5 +1,8 @@
 # MODUNERA build pipeline
 
+> For every SEO/AEO task, also read and follow `docs/AEO-AGENT.md`. Where it conflicts with this file,
+> `REQUIRED-BUSINESS-INPUTS.md` or `docs/content-evidence-register.md`, those win.
+
 Static HTML/CSS/JS, published by Netlify straight from the repository root
 (`netlify.toml` → `publish = "."`). There is no framework and no build step at
 deploy time — the generators below produce the committed HTML.
