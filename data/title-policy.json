@@ -152,7 +152,9 @@
     "",
     "2026-12-11, Netherlands (task #13). Search Console, 28 days: visitors in the Netherlands saw the site 899 times (499 the 28 days before) at an average position of 38, 14 clicks. No query list came with the task, so the change stays on the page that owns the Dutch head term, /nl/landen/nederland/. Its title was the bare \"Tiny House Nederland\" and its description ended mid-sentence (\"Daar begint de controle of \"), cut at 130 characters by the locale builder, which now cuts at a sentence end for all fifteen nl/da/fr country pages. Title and description add the buying word \"kopen\" and name only what the page says: eight models, delivery to the Netherlands, permit through the Omgevingsloket and the municipal omgevingsplan. No price and no B2B claim are written here.",
     "",
-    "2026-12-12, Danish bespoke furniture page (task #17). Search Console, 28 days: 52 impressions, 0 clicks, position 10.4. No query list came with the task. The title was the bare \"Specialfremstillede møbler\" with the product word only in the brand suffix; it now names what the furniture is for (\"til tiny house\"). The description lists only what the page itself says: kitchens, built-in cupboards, storage under stairs and bed, bathroom and contract furniture, and the FAQ answer that furniture can be ordered without a house. The suggested \"direkte fra producenten\" and quality wording were left out: production claims are gated by data/blocked-claims.json."
+    "2026-12-12, Danish bespoke furniture page (task #17). Search Console, 28 days: 52 impressions, 0 clicks, position 10.4. No query list came with the task. The title was the bare \"Specialfremstillede møbler\" with the product word only in the brand suffix; it now names what the furniture is for (\"til tiny house\"). The description lists only what the page itself says: kitchens, built-in cupboards, storage under stairs and bed, bathroom and contract furniture, and the FAQ answer that furniture can be ordered without a house. The suggested \"direkte fra producenten\" and quality wording were left out: production claims are gated by data/blocked-claims.json.",
+    "",
+    "2026-12-12, home page (task #26). Search Console, 28 days against the 28 before: impressions 55 to 17, clicks 11 to 2, position 3.8 to 3.2. No query list came with the task; it asks for a snippet that speaks to operators as well as private buyers and is open about price. The title drops \"Premium\" and names both audiences the page addresses (the section \"Ein Produkt. Mehrere Geschäftsmodelle.\": hospitality, glamping, rental; the services for Gewerbe). The description gives the lowest model price as {lo}, filled from data/pricing.json at build time, and calls it what the page calls it, an indication ex works. The suggested \"Höchste Qualität direkt vom Hersteller\" was left out: a superlative, and production claims are gated by data/blocked-claims.json."
   ],
   "page_overrides": {
     "/blog/tiny-house-genehmigung-deutschland/": {
@@ -192,6 +194,10 @@
     "/laender/daenemark/": {
       "title": "Tiny House in Dänemark kaufen | MODUNERA",
       "description": "Tiny House in Dänemark kaufen: acht Modelle MD 1–MD 8, Lieferung per Straße, Tieflader oder Fähre, Genehmigung vorab mit der Kommune klären."
+    },
+    "/": {
+      "title": "MODUNERA | Tiny Houses für Privat und Gewerbe in Europa",
+      "description": "Tiny Houses für Privatkunden und Betreiber: acht Modelle ab {lo} als Preisindikation ab Werk, live konfigurierbar, Lieferung nach Deutschland und Europa."
     }
   }
 }

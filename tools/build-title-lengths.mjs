@@ -82,7 +82,24 @@ const COUNTRY_RE = COUNTRY_TAIL.enabled ? new RegExp(COUNTRY_TAIL.pattern) : nul
    boilerplate middles, literal phrase trims, the location country tail, and
    last the colon tail, because the first three are surgical and the fourth is
    the broadest. */
-const OVERRIDES = POLICY.page_overrides ?? {};
+/* An override may name a price as a placeholder rather than a figure: {lo} is
+   the lowest ex-works base price in data/pricing.json, formatted the way the
+   page prints it. Written as a figure, the snippet would keep quoting an old
+   price the day the price list changes; as a placeholder it cannot drift from
+   /tiny-house-preise/ or the home-page model grid. */
+const PRICING = JSON.parse(await readFile(join(ROOT, "data/pricing.json"), "utf8"));
+const PRICE_VARS = {
+  lo: Math.min(...Object.values(PRICING.models).map((m) => m.base_eur)).toLocaleString("de-DE") + " €",
+};
+const fillPrice = (s) => s.replace(/\{(\w+)\}/g, (m, k) => {
+  if (!(k in PRICE_VARS)) throw new Error(`title-policy: unknown placeholder ${m}`);
+  return PRICE_VARS[k];
+});
+const OVERRIDES = Object.fromEntries(Object.entries(POLICY.page_overrides ?? {}).map(([route, ov]) => [route, {
+  ...ov,
+  ...(ov.title ? { title: fillPrice(ov.title) } : {}),
+  ...(ov.description ? { description: fillPrice(ov.description) } : {}),
+}]));
 
 function shorten(rawTitle, route) {
   /* An editorial override outranks every formula below it: the length rules
