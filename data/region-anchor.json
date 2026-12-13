@@ -60,6 +60,101 @@
           "label": "Tiny House in der Schweiz"
         }
       ]
+    },
+    {
+      "page": "standorte/bayern/vohenstrauss/index.html",
+      "region": "modulhaus-bayern",
+      "evidence": {
+        "source": "Search Console, 28 days to 2026-12-12",
+        "queries": [
+          {
+            "q": "modulhaus bayern",
+            "impressions_total": 46,
+            "pages": [
+              {
+                "page": "/standorte/bayern/vohenstrauss/",
+                "impressions": 11,
+                "position": 37.3
+              },
+              {
+                "page": "/standorte/bayern/reichenbach/",
+                "impressions": 14,
+                "position": 41.9
+              }
+            ]
+          }
+        ],
+        "note": "Cannibalised pair: two Bavarian town pages share the query and neither page mentioned Modulhaus. Vohenstrauß (better position) carries the block; Reichenbach hands the query to it with a link. /standorte/bayern/ and /leistungen/modulbau/ had no impressions for it. SEO Intelligence Cloud task, GitHub issue #34."
+      },
+      "description": "Tiny House und Modulhaus für Vohenstrauß und Bayern: Modelle, Modulbau, Transport, Kran und Baurecht. Direkt vom Hersteller, geplant je Projekt.",
+      "eyebrow": "Modulhaus in Bayern",
+      "h2": "Modulhaus in Bayern: Tiny House oder Modulbau, Transport und Baurecht",
+      "lead": "Wer in Bayern ein Modulhaus sucht, meint meist eines von zwei Dingen: ein Tiny House, das in einem Stück geliefert wird, oder ein größeres Gebäude aus mehreren Raummodulen. MODUNERA fertigt beides nach eigener Spezifikation; Tiny Houses bleiben das Hauptgeschäft.",
+      "cards": [
+        {
+          "h3": "Ein Modul oder mehrere",
+          "p": "Ein Tiny House ist ein fertiges Modul: acht Modelle, MD 1 bis MD 8, in einem Stück geliefert. Braucht ein Projekt mehr Fläche oder eine andere Tragstruktur, wird mit Raummodulen geplant. Die Fuge zwischen zwei Modulen, an der Schall, Brand und Feuchte zusammentreffen, wird dann vor dem Bau konstruiert."
+        },
+        {
+          "h3": "Transport und Kran",
+          "p": "Die Grenze eines Moduls setzt die Straße, nicht die Halle: Breite, Höhe und Gewicht bestimmen Route und Genehmigung des Transports. Am Grundstück entscheiden Zufahrt, Kranstellfläche und ein fertiges, maßhaltiges Fundament."
+        },
+        {
+          "h3": "Baurecht in Bayern",
+          "p": "Vorgefertigt heißt nicht genehmigungsfrei. Ob und wie ein Modulhaus stehen darf, entscheiden Bebauungsplan und Bauamt am Standort, nicht die Bauweise. Die amtliche Ausgangsquelle für Bayern ist weiter oben auf dieser Seite verlinkt."
+        }
+      ],
+      "links": [
+        {
+          "href": "/leistungen/modulbau/",
+          "label": "Modulbau und Modulhäuser: Leistungsumfang"
+        },
+        {
+          "href": "/blog/tiny-house-vs-modulhaus-leitfaden/",
+          "label": "Tiny House oder Modulhaus? Der Vergleich"
+        },
+        {
+          "href": "/standorte/bayern/",
+          "label": "Tiny House in Bayern: alle Orte"
+        },
+        {
+          "href": "/tiny-house-preise/",
+          "label": "Preise und Lieferung aller Modelle"
+        }
+      ]
+    },
+    {
+      "page": "standorte/bayern/reichenbach/index.html",
+      "region": "modulhaus-bayern-link",
+      "evidence": {
+        "source": "Search Console, 28 days to 2026-12-12",
+        "queries": [
+          {
+            "q": "modulhaus bayern",
+            "impressions_total": 46,
+            "pages": [
+              {
+                "page": "/standorte/bayern/vohenstrauss/",
+                "impressions": 11,
+                "position": 37.3
+              },
+              {
+                "page": "/standorte/bayern/reichenbach/",
+                "impressions": 14,
+                "position": 41.9
+              }
+            ]
+          }
+        ],
+        "note": "Cannibalised pair: two Bavarian town pages share the query and neither page mentioned Modulhaus. Vohenstrauß (better position) carries the block; Reichenbach hands the query to it with a link. /standorte/bayern/ and /leistungen/modulbau/ had no impressions for it. SEO Intelligence Cloud task, GitHub issue #34."
+      },
+      "lead": "Sie suchen in Bayern eher ein Modulhaus als ein Tiny House? Unterschied, Transport und Baurecht stehen gebündelt auf einer Seite:",
+      "links": [
+        {
+          "href": "/standorte/bayern/vohenstrauss/#region-modulhaus-bayern",
+          "label": "Modulhaus in Bayern"
+        }
+      ]
     }
   ]
 }
