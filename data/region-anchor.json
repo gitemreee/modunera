@@ -155,6 +155,104 @@
           "label": "Modulhaus in Bayern"
         }
       ]
+    },
+    {
+      "page": "en/locations/netherlands/drenthe/de-wijk/index.html",
+      "region": "drenthe",
+      "before": "FAQ · ",
+      "evidence": {
+        "source": "Search Console, 28 days to 2026-12-12",
+        "queries": [
+          {
+            "q": "tiny house bouwer drenthe",
+            "impressions_total": 53,
+            "pages": [
+              {
+                "page": "/en/locations/netherlands/drenthe/de-wijk/",
+                "impressions": 19,
+                "position": 61.2
+              },
+              {
+                "page": "/en/locations/netherlands/drenthe/emmerhout/",
+                "impressions": 20,
+                "position": 84.2
+              }
+            ]
+          }
+        ],
+        "note": "Cannibalised pair: two Drenthe town pages share a regional builder query, neither said builder, and /en/locations/netherlands/drenthe/ had no impressions for it. De Wijk (indexable, better position) carries the block and a title naming Drenthe; Emmerhout (noindex,follow) hands the query to it with a link. SEO Intelligence Cloud task, GitHub issue #35."
+      },
+      "title": "Tiny house builder for De Wijk, Drenthe | MODUNERA",
+      "description": "Tiny house builder for De Wijk and all of Drenthe: eight models, permit guidance under the Omgevingswet and delivery planned per project.",
+      "eyebrow": "Drenthe",
+      "h2": "Tiny house builder for Drenthe: De Wijk and the rest of the province",
+      "lead": "Anyone looking for a tiny house builder in Drenthe is usually choosing a model first and a plot second. MODUNERA builds eight models, MD 1 to MD 8, to its own specification and plans delivery to De Wijk and every other place in the province project by project.",
+      "cards": [
+        {
+          "h3": "Eight models",
+          "p": "Length, layout, facade and services are chosen for the intended use, whether a home, a guest house, a holiday let or an office. Kitchen, storage, stairs and built-ins are designed around circulation space and weight."
+        },
+        {
+          "h3": "Permission in Drenthe",
+          "p": "Mobile does not automatically mean permit-free. Since 1 January 2024 the Omgevingsloket is the starting point for checking whether a permit or notification is needed; the municipal environmental plan decides for the plot."
+        },
+        {
+          "h3": "Delivery",
+          "p": "Road-going trailer, low-loader or a combined route with a Ro-Ro leg: the method is chosen only after route, dimensions, weight and unloading access have been checked for the site."
+        }
+      ],
+      "links": [
+        {
+          "href": "/en/locations/netherlands/drenthe/",
+          "label": "All places in Drenthe"
+        },
+        {
+          "href": "/en/countries/netherlands/",
+          "label": "Tiny houses in the Netherlands"
+        },
+        {
+          "href": "/en/models/",
+          "label": "The eight models"
+        },
+        {
+          "href": "/en/price-comparison/",
+          "label": "Prices and delivery by country"
+        }
+      ]
+    },
+    {
+      "page": "en/locations/netherlands/drenthe/emmerhout/index.html",
+      "region": "drenthe-link",
+      "before": "FAQ · ",
+      "evidence": {
+        "source": "Search Console, 28 days to 2026-12-12",
+        "queries": [
+          {
+            "q": "tiny house bouwer drenthe",
+            "impressions_total": 53,
+            "pages": [
+              {
+                "page": "/en/locations/netherlands/drenthe/de-wijk/",
+                "impressions": 19,
+                "position": 61.2
+              },
+              {
+                "page": "/en/locations/netherlands/drenthe/emmerhout/",
+                "impressions": 20,
+                "position": 84.2
+              }
+            ]
+          }
+        ],
+        "note": "Cannibalised pair: two Drenthe town pages share a regional builder query, neither said builder, and /en/locations/netherlands/drenthe/ had no impressions for it. De Wijk (indexable, better position) carries the block and a title naming Drenthe; Emmerhout (noindex,follow) hands the query to it with a link. SEO Intelligence Cloud task, GitHub issue #35."
+      },
+      "lead": "Planning a tiny house elsewhere in Drenthe? Models, permission and delivery for the whole province are on one page:",
+      "links": [
+        {
+          "href": "/en/locations/netherlands/drenthe/de-wijk/#region-drenthe",
+          "label": "Tiny house builder for Drenthe"
+        }
+      ]
     }
   ]
 }
