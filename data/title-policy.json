@@ -156,7 +156,9 @@
     "",
     "2026-12-12, home page (task #26). Search Console, 28 days against the 28 before: impressions 55 to 17, clicks 11 to 2, position 3.8 to 3.2. No query list came with the task; it asks for a snippet that speaks to operators as well as private buyers and is open about price. The title drops \"Premium\" and names both audiences the page addresses (the section \"Ein Produkt. Mehrere Geschäftsmodelle.\": hospitality, glamping, rental; the services for Gewerbe). The description gives the lowest model price as {lo}, filled from data/pricing.json at build time, and calls it what the page calls it, an indication ex works. The suggested \"Höchste Qualität direkt vom Hersteller\" was left out: a superlative, and production claims are gated by data/blocked-claims.json.",
     "",
-    "2026-12-12, Bremen state page (task #27). Search Console, 28 days: \"planung schlüsselfertiger tiny houses in bremerhaven\", 30 impressions split between /standorte/bremen/ (19, position 41) and /tiny-house-preise/ (10, position 95). The Bremerhaven town page is noindex, so the indexable owner of a Bremerhaven query is the Bremen state page, which lists Bremerhaven among its four places. Its title and description now name Bremerhaven and planning. \"Schlüsselfertig\" is not written: the price page lists foundation, connections and permit as outside the ex-works price, so a turnkey promise would be a claim the site does not make. No link was added from /tiny-house-preise/: a single-city link on the national price page with the suggested turnkey anchor would be both off-topic there and the same claim."
+    "2026-12-12, Bremen state page (task #27). Search Console, 28 days: \"planung schlüsselfertiger tiny houses in bremerhaven\", 30 impressions split between /standorte/bremen/ (19, position 41) and /tiny-house-preise/ (10, position 95). The Bremerhaven town page is noindex, so the indexable owner of a Bremerhaven query is the Bremen state page, which lists Bremerhaven among its four places. Its title and description now name Bremerhaven and planning. \"Schlüsselfertig\" is not written: the price page lists foundation, connections and permit as outside the ex-works price, so a turnkey promise would be a claim the site does not make. No link was added from /tiny-house-preise/: a single-city link on the national price page with the suggested turnkey anchor would be both off-topic there and the same claim.",
+    "",
+    "2026-12-14, practice post on the power connection (task #40). Search Console, 28 days: 125 impressions, 1 click, CTR 0.8 %, position 6.8. The title was the story headline (\"Der Stromanschluss: was 16 Ampere im Alltag wirklich bedeuten\") without the product word or the slug's second subject, and the description was the post teaser cut mid-word with an ellipsis. Title and description now lead with \"Tiny House Stromanschluss\" and name only what the post's own sections cover: 16 ampere, single or three phase, load management, electric heating, grid-tied photovoltaics. The H1 stays the story headline. No figure beyond the 16 A the post is built on, and no claim about MODUNERA equipment."
   ],
   "page_overrides": {
     "/blog/tiny-house-genehmigung-deutschland/": {
@@ -204,6 +206,10 @@
     "/standorte/bremen/": {
       "title": "Tiny House in Bremen und Bremerhaven planen | MODUNERA",
       "description": "Tiny House in Bremen und Bremerhaven planen: Ortsseiten für Bremen, Bremerhaven, Burglesum und Vegesack, mit Modellen, Preisen und Lieferung."
+    },
+    "/blog/praxis/stromanschluss-und-lastmanagement/": {
+      "title": "Tiny House Stromanschluss und Lastmanagement | MODUNERA",
+      "description": "Tiny House Stromanschluss: was 16 Ampere im Alltag tragen, einphasig oder dreiphasig, Lastmanagement statt Ausbau, Heizen mit Strom und Photovoltaik am Netz."
     }
   }
 }
