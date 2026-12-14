@@ -158,7 +158,9 @@
     "",
     "2026-12-12, Bremen state page (task #27). Search Console, 28 days: \"planung schlüsselfertiger tiny houses in bremerhaven\", 30 impressions split between /standorte/bremen/ (19, position 41) and /tiny-house-preise/ (10, position 95). The Bremerhaven town page is noindex, so the indexable owner of a Bremerhaven query is the Bremen state page, which lists Bremerhaven among its four places. Its title and description now name Bremerhaven and planning. \"Schlüsselfertig\" is not written: the price page lists foundation, connections and permit as outside the ex-works price, so a turnkey promise would be a claim the site does not make. No link was added from /tiny-house-preise/: a single-city link on the national price page with the suggested turnkey anchor would be both off-topic there and the same claim.",
     "",
-    "2026-12-14, practice post on the power connection (task #40). Search Console, 28 days: 125 impressions, 1 click, CTR 0.8 %, position 6.8. The title was the story headline (\"Der Stromanschluss: was 16 Ampere im Alltag wirklich bedeuten\") without the product word or the slug's second subject, and the description was the post teaser cut mid-word with an ellipsis. Title and description now lead with \"Tiny House Stromanschluss\" and name only what the post's own sections cover: 16 ampere, single or three phase, load management, electric heating, grid-tied photovoltaics. The H1 stays the story headline. No figure beyond the 16 A the post is built on, and no claim about MODUNERA equipment."
+    "2026-12-14, practice post on the power connection (task #40). Search Console, 28 days: 125 impressions, 1 click, CTR 0.8 %, position 6.8. The title was the story headline (\"Der Stromanschluss: was 16 Ampere im Alltag wirklich bedeuten\") without the product word or the slug's second subject, and the description was the post teaser cut mid-word with an ellipsis. Title and description now lead with \"Tiny House Stromanschluss\" and name only what the post's own sections cover: 16 ampere, single or three phase, load management, electric heating, grid-tied photovoltaics. The H1 stays the story headline. No figure beyond the 16 A the post is built on, and no claim about MODUNERA equipment.",
+    "",
+    "2026-12-14, Dutch layout guide (task #39). Search Console, 28 days: the query \"tiny house indeling\" 26 impressions, 0 clicks, position 15.4, and the page that draws it is /nl/blog/indeling-en-interieur/ (28 impressions, position 15.1), not the model overview the task named. The title was the category label \"Indeling en interieur: Tiny House\" and the description was the intro cut mid-word with an ellipsis. Title and description now lead with \"Tiny house indeling\" and name only what the page's own sections cover: six to eight cubic metres of storage for two, a place of one's own per resident, a fixed workspace, light from two sides and the kitchen. No price, no model claim; the H1 stays the editorial sentence. No H2 was added to /nl/modellen/: that page does not rank for the query, and a layout heading there would bid against the guide that does."
   ],
   "page_overrides": {
     "/blog/tiny-house-genehmigung-deutschland/": {
@@ -210,6 +212,10 @@
     "/blog/praxis/stromanschluss-und-lastmanagement/": {
       "title": "Tiny House Stromanschluss und Lastmanagement | MODUNERA",
       "description": "Tiny House Stromanschluss: was 16 Ampere im Alltag tragen, einphasig oder dreiphasig, Lastmanagement statt Ausbau, Heizen mit Strom und Photovoltaik am Netz."
+    },
+    "/nl/blog/indeling-en-interieur/": {
+      "title": "Tiny house indeling: berging, werkplek en licht | MODUNERA",
+      "description": "Tiny house indeling: zes tot acht kubieke meter berging voor twee, een eigen plek per bewoner, een vaste werkplek, licht van twee kanten en de keuken."
     }
   }
 }
