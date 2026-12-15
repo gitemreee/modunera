@@ -1,0 +1,144 @@
+{
+  "_comment": [
+    "Fifth queue. Since 2026-12-10 the series runs at one post per week, written",
+    "and checked one at a time instead of in batches.",
+    "",
+    "2026-12-15: energy law for small buildings. No page on the site said what the",
+    "Gebaeudeenergiegesetz requires of a house under 50 m2, and the law changed in",
+    "July 2026 (renamed Gebaeudemodernisierungsgesetz, BGBl. 2026 I Nr. 226, first",
+    "provisions in force 29.07.2026; the 65 % rule in par. 71 is gone). Every legal",
+    "statement is taken from the consolidated text on gesetze-im-internet.de or the",
+    "federal GModG portal and listed under `sources`. The post gives no U-value for",
+    "a MODUNERA model: data/production-faq.json says those are only stated with the",
+    "calculation for a given configuration, and the post says the same."
+  ],
+  "posts": [
+    {
+      "slug": "energiegesetz-tiny-house-unter-50-quadratmetern",
+      "publish_on": "2026-12-15",
+      "category": "kauf",
+      "title": "Tiny House und Energiegesetz: was unter 50 Quadratmetern wirklich gilt",
+      "description": "Aus dem GEG ist im Juli 2026 das Gebäudemodernisierungsgesetz geworden. Was es von einem kleinen Haus verlangt, wann es gar nicht greift, warum kein Energieausweis nötig ist und welche Unterlagen Sie trotzdem brauchen.",
+      "image": "production-frame-and-finish",
+      "imageAlt": "Tiny-House-Rahmen in der Fertigung, bevor Dämmung und Verkleidung eingebaut werden",
+      "lead": "Für ein neues Haus mit höchstens 50 Quadratmetern Nutzfläche verlangt das deutsche Energierecht keine Primärenergieberechnung gegen ein Referenzgebäude. Es genügt, wenn Außenwand, Dach, Boden, Fenster und Türen die Höchstwerte für Wärmedurchgangskoeffizienten einhalten, die das Gesetz für den Austausch von Bauteilen im Bestand festlegt. Ein Energieausweis ist für ein solches kleines Gebäude nicht vorgeschrieben, auch nicht bei Verkauf oder Vermietung. Das Gesetz heißt seit Juli 2026 Gebäudemodernisierungsgesetz (GModG); die pauschale 65-Prozent-Regel für neue Heizungen ist entfallen. Wer ein Tiny House aufstellt, braucht also vor allem eines: eine Berechnung der U-Werte für genau den Aufbau, der geliefert wird, und die Auskunft der Bauaufsicht, welchen Nachweis das Land dafür verlangt.",
+      "sections": [
+        {
+          "h2": "Erst der Name: aus dem GEG ist das GModG geworden",
+          "p": [
+            "Wer im Herbst 2026 nach den Energieregeln für ein kleines Haus sucht, findet zwei Namen. Viele Ratgeber, Herstellerseiten und Foren sprechen noch vom Gebäudeenergiegesetz, kurz GEG, und vom sogenannten Heizungsgesetz mit der 65-Prozent-Pflicht. Der Bundestag hat am 10. Juli 2026 eine Änderung beschlossen, der Bundesrat hat zugestimmt, verkündet wurde sie im Bundesgesetzblatt 2026 I Nr. 226. Die ersten Regelungen gelten seit dem 29. Juli 2026. Mit dieser Änderung heißt das Gesetz Gebäudemodernisierungsgesetz, abgekürzt GModG.",
+            "Für Sie als Käufer ist wichtig: Es ist kein völlig neues Gesetz. Die amtliche Fassung führt weiterhin das Gesetz vom 8. August 2020 als Grundlage und zählt die Paragrafen so, wie sie unter dem alten Namen gezählt wurden. Was in einem Ratgeber unter „§ 104 GEG“ steht, finden Sie heute unter „§ 104 GModG“. Geändert hat sich vor allem der Teil über Heizungen. Der frühere § 71, aus dem die Pflicht stammte, neue Heizungen zu mindestens 65 Prozent mit erneuerbarer Energie zu betreiben, ist in der aktuellen Fassung als weggefallen markiert.",
+            "Daraus folgt eine einfache Regel für alles, was Sie lesen: Achten Sie auf das Datum. Eine Aussage über Heizungspflichten von 2024 oder Anfang 2026 kann heute falsch sein. Eine Aussage über kleine Gebäude und Bauteilwerte ist dagegen in der Sache gleich geblieben. Der aktuelle Wortlaut steht kostenlos auf gesetze-im-internet.de, die Chronologie der Änderung auf dem Infoportal des Bundes zum GModG. Beide Quellen sind unten verlinkt, und an ihnen sollten Sie jede Aussage prüfen, auch die in diesem Beitrag."
+          ]
+        },
+        {
+          "h2": "Gilt das Gesetz für ein Tiny House überhaupt?",
+          "p": [
+            "Das Gesetz gilt nach seinem § 2 Absatz 1 für Gebäude, soweit sie nach ihrer Zweckbestimmung unter Einsatz von Energie beheizt oder gekühlt werden, und für deren Heizungs-, Kühl-, Lüftungs-, Beleuchtungs- und Warmwassertechnik. Ein Tiny House, in dem jemand wohnt oder das an Gäste vermietet wird, wird beheizt. Die Frage ist also nicht, ob Energie eingesetzt wird, sondern ob das Haus ein Gebäude im Sinne des Rechts ist und ob eine der Ausnahmen greift.",
+            "Ob ein Tiny House rechtlich ein Gebäude ist, entscheidet sich nicht im Energierecht, sondern im Bauordnungsrecht des jeweiligen Bundeslands. Das Fahrgestell allein macht aus einem Haus, das dauerhaft auf einem Grundstück steht und bewohnt wird, kein Fahrzeug. Warum das so ist und wie die Bauaufsicht darauf schaut, haben wir im Leitfaden zur Genehmigung in Deutschland ausführlich beschrieben. Wenn die Bauaufsicht Ihr Haus als bauliche Anlage behandelt, sollten Sie davon ausgehen, dass auch das Energierecht greift.",
+            "§ 2 Absatz 2 nennt Gebäude, auf die das Gesetz nicht anzuwenden ist. Für Tiny Houses sind zwei Nummern interessant. Nummer 6 nimmt Gebäude aus, die dazu bestimmt sind, wiederholt aufgestellt und zerlegt zu werden, sowie provisorische Gebäude mit einer geplanten Nutzungsdauer von bis zu zwei Jahren. Nummer 8 nimmt Wohngebäude aus, die für eine Nutzung von weniger als vier Monaten im Jahr bestimmt sind, oder solche mit begrenzter jährlicher Nutzung, deren zu erwartender Energieverbrauch unter 25 Prozent eines ganzjährigen Verbrauchs liegt.",
+            "Beide Ausnahmen klingen nach einem Ausweg, sind es aber selten. Ein Tiny House, das einmal auf seinem Platz steht und dort jahrelang bleibt, ist nicht dazu bestimmt, wiederholt aufgestellt und zerlegt zu werden, nur weil man es theoretisch versetzen könnte. Und ein Haus, das im Winter vermietet oder bewohnt werden soll, ist nicht für weniger als vier Monate Nutzung bestimmt. Entscheidend ist in beiden Fällen die Zweckbestimmung, nicht die Bauweise. Wer sich auf eine Ausnahme berufen will, sollte das mit der Bauaufsicht klären und schriftlich festhalten, bevor das Haus bestellt wird, denn der Dämmaufbau lässt sich nach der Produktion nicht mehr ändern."
+          ]
+        },
+        {
+          "h2": "Die 50-Quadratmeter-Grenze und was dabei gemessen wird",
+          "p": [
+            "Das Gesetz definiert in § 3 Absatz 1 Nummer 17 ein kleines Gebäude als ein Gebäude mit nicht mehr als 50 Quadratmetern Nutzfläche. Für ein Wohngebäude ist mit Nutzfläche die Gebäudenutzfläche gemeint, und die wird nach der Norm DIN V 18599 als beheizte oder gekühlte Fläche bestimmt. Das ist nicht automatisch die Zahl, die im Grundriss oder in einem Prospekt steht.",
+            "Für die meisten Tiny Houses ist das keine knappe Sache. Die MODUNERA-Modelle MD 1 bis MD 8 sind nach unserer Preisliste acht bis 9,70 Meter lang. Trotzdem lohnt es sich, die Zahl nicht zu schätzen, sondern sie vom Ersteller des Wärmeschutznachweises nach der Norm ermitteln zu lassen. Das gilt besonders bei Häusern mit einem oder zwei Schlaflofts und bei einer beheizten Veranda oder einem angebauten Raum, denn dann wird die Fläche nicht mehr nur aus Länge und Breite gerechnet.",
+            "Wirklich wichtig wird die Grenze, wenn mehrere Module zusammengestellt werden. Zwei gekoppelte Module, die zusammen ein Haus bilden, sind für das Energierecht ein Gebäude, und ihre Flächen werden zusammengezählt. Dann kann aus zwei kleinen Einheiten ein Gebäude mit mehr als 50 Quadratmetern werden, für das der volle Neubau-Nachweis gilt. Wer ein größeres Haus aus Modulen plant, sollte diese Frage zu Beginn klären, nicht nach der Bestellung. Anders ist es bei mehreren getrennten Einheiten auf einem Ferienplatz: Zwölf freistehende Häuser sind zwölf kleine Gebäude, nicht ein großes."
+          ]
+        },
+        {
+          "h2": "Der vereinfachte Nachweis nach § 104",
+          "p": [
+            "Für ein normales neues Wohngebäude verlangt das Gesetz in § 10 Absatz 2 einen Niedrigstenergie-Standard. Nachgewiesen wird er über eine Rechnung: Der Jahres-Primärenergiebedarf darf nach § 15 höchstens das 0,55-Fache eines gleich großen Referenzgebäudes betragen, und der Wärmeverlust über die Hülle darf nach § 16 den Wert des Referenzgebäudes nicht überschreiten. Für ein kleines Haus ist diese Rechnung aufwendig und teuer im Verhältnis zum Bauvolumen.",
+            "Deshalb gibt es § 104. Er sagt sinngemäß: Wenn bei einem neuen kleinen Gebäude die Außenbauteile die Höchstwerte der Wärmedurchgangskoeffizienten einhalten, die nach § 36 beim erstmaligen Einbau gelten, gelten die Anforderungen von § 10 Absatz 2 als erfüllt. Statt einer Gesamtbilanz mit Heizung, Warmwasser und Lüftung werden also die einzelnen Bauteile geprüft. Das ist der Weg, der für fast jedes Tiny House zählt.",
+            "Derselbe Paragraf enthält eine zweite Regel für Gebäude aus Raumzellen: Für ein Gebäude, das für höchstens zehn Jahre Nutzung bestimmt ist und aus Raumzellen von jeweils bis zu 50 Quadratmetern besteht, gilt dasselbe. Damit sind vor allem befristete Modulgebäude gemeint, etwa für Unterkünfte. Für ein Haus, das Sie kaufen, um darin dauerhaft zu wohnen oder es über viele Jahre zu vermieten, ist diese zweite Regel in der Regel nicht der passende Weg. Die erste Regel, die Grenze von 50 Quadratmetern für das ganze Gebäude, ist es meistens schon.",
+            "Eine Einschränkung sollten Sie kennen: § 104 ersetzt den Nachweis nach § 10 Absatz 2. Ob für Ihr Haus daneben weitere Pflichten gelten, zum Beispiel zur Heizungsanlage, zur Lüftung oder zu Leitungen, prüft der Ersteller des Nachweises im konkreten Fall. Ein kleines Gebäude ist keine Ausnahme vom ganzen Gesetz, sondern ein Gebäude mit einem einfacheren Rechenweg."
+          ]
+        },
+        {
+          "h2": "Welche Werte die Bauteile einhalten müssen",
+          "p": [
+            "Die Höchstwerte stehen in Anlage 7 des Gesetzes. Für Wohngebäude und Räume, die auf mindestens 19 Grad beheizt werden, nennt sie unter anderem: Außenwand 0,24 W/(m²K), Dach und oberste Geschossdecke 0,24 W/(m²K), Fenster und Fenstertüren 1,3 W/(m²K), Dachflächenfenster 1,4 W/(m²K), Außentüren 1,8 W/(m²K). Für Decken, die nach unten an die Außenluft grenzen, nennt sie ebenfalls 0,24 W/(m²K). Für Bauteile gegen Erdreich oder unbeheizte Räume liegen die Werte höher, also weniger streng.",
+            "Diese Unterscheidung ist für ein Tiny House wichtiger als für ein Haus auf einer Bodenplatte. Ein Tiny House steht auf Stützen oder einem Fahrgestell, und unter dem Boden zieht die Außenluft durch. Der Boden ist damit kein Bauteil gegen Erdreich, sondern grenzt an die Außenluft, und bei vielen Aufbauten gilt für ihn der gleiche strenge Wert wie für Wand und Dach. Welche Zeile der Anlage auf Ihren Boden passt, entscheidet der Ersteller des Nachweises anhand des tatsächlichen Aufbaus. Rechnen Sie aber damit, dass der Boden nicht der Ort ist, an dem man sparen kann.",
+            "Ein U-Wert sagt, wie viel Wärme pro Quadratmeter und Grad Temperaturunterschied durch ein Bauteil geht. Er hängt von jeder Schicht ab: von Dämmstoff und Dämmstärke, vom Anteil der Holz- oder Stahlrahmen, die die Dämmung unterbrechen, und von Beplankung und Luftschichten. Deshalb hat ein Haus nicht einen U-Wert, sondern einen pro Bauteil, und deshalb ist ein U-Wert ohne den zugehörigen Aufbau keine Angabe, sondern eine Behauptung. Bei MODUNERA werden U-Werte je Bauteil für den konkreten Aufbau berechnet und mit der Berechnung ausgewiesen; solange diese Rechnung für Ihre Konfiguration nicht vorliegt, nennen wir keine Zahl. So steht es auch in unseren Antworten zu Produktion und Qualität.",
+            "Ein Hinweis zu den Grenzwerten: Sie sind die Untergrenze dessen, was gesetzlich zulässig ist, nicht die Empfehlung für ein Haus, in dem Sie im Januar wohnen wollen. Ein kleines Haus hat im Verhältnis zu seinem Volumen viel Außenfläche, und jede Wärmebrücke fällt stärker ins Gewicht. Wie Dämmung, Dichtheit und Lüftung zusammen geplant werden, steht in unserem Leitfaden zur Dämmung. Für die Frage in diesem Beitrag zählt: Jeder Wert muss mindestens eingehalten werden, und Sie brauchen ein Papier, das das belegt."
+          ]
+        },
+        {
+          "h2": "Kein Energieausweis, aber ein Nachweis",
+          "p": [
+            "Der Teil des Gesetzes über Energieausweise beginnt mit § 79, und dessen Absatz 4 sagt: Auf ein kleines Gebäude sind die Vorschriften dieses Abschnitts nicht anzuwenden. Für ein Haus mit höchstens 50 Quadratmetern Nutzfläche muss also weder nach der Fertigstellung ein Energieausweis ausgestellt werden, noch muss bei Verkauf oder Vermietung einer vorgelegt werden. Das betrifft auch Betreiber, die kleine Einheiten an Gäste vermieten. Für ein größeres Gebäude gilt dagegen § 80: Nach der Fertigstellung eines Neubaus ist ein Energiebedarfsausweis auszustellen und dem Eigentümer zu übergeben.",
+            "Kein Energieausweis heißt aber nicht, dass kein Nachweis nötig ist. § 92 verlangt für ein zu errichtendes Gebäude eine Erfüllungserklärung gegenüber der nach Landesrecht zuständigen Behörde, in der Regel nach der Fertigstellung. Wer sie ausstellen darf, bestimmt das Landesrecht. Eine ausdrückliche Ausnahme für kleine Gebäude enthält § 92 nicht. Ob und in welcher Form Ihr Land für ein kleines Gebäude eine Erfüllungserklärung oder einen Wärmeschutznachweis zu den Bauvorlagen verlangt, fragen Sie deshalb bei der unteren Bauaufsichtsbehörde Ihres Kreises oder Ihrer Stadt nach. Diese Stelle ist auch die, die über den Bauantrag entscheidet.",
+            "In der Praxis sieht das meist so aus: Ein Energieberater, Architekt oder Ingenieur mit der Berechtigung nach Landesrecht prüft die Bauteilwerte gegen Anlage 7 und bestätigt das in der Form, die das Land vorsieht. Dafür braucht er vom Hersteller die Aufbauten jedes Bauteils mit Schichten, Dicken und Materialien, die Berechnung der U-Werte sowie die Kennwerte von Fenstern und Türen aus deren Leistungserklärung. Je vollständiger diese Unterlagen sind, desto schneller und günstiger ist der Nachweis.",
+            "Für ein Haus, das in der Türkei gefertigt wird, gilt nichts anderes als für eines aus Bayern. Das Gesetz fragt nicht, wo ein Gebäude gebaut wurde, sondern ob es am Standort die Anforderungen erfüllt. Weil der Aufbau aber in einer Halle festgelegt wird, die der Energieberater nicht sieht, sind die Unterlagen und die Fotos vor dem Schließen der Wände umso wichtiger. Bei MODUNERA gehören diese Fotos zu den vereinbarten Freigabepunkten, und sie sind später auch bei Versicherung und Weiterverkauf der Beleg."
+          ]
+        },
+        {
+          "h2": "Was die Streichung der 65-Prozent-Regel für die Heizung bedeutet",
+          "p": [
+            "Bis Juli 2026 verlangte § 71, dass eine neu eingebaute Heizung in bestimmten Fällen zu mindestens 65 Prozent mit erneuerbarer Energie betrieben wird. Für viele Tiny Houses war das ohnehin kein Hindernis, weil in kleinen Häusern häufig eine Wärmepumpe oder eine elektrische Heizung eingebaut wird. In der aktuellen Fassung ist § 71 weggefallen. Das Infoportal des Bundes beschreibt die Änderung so, dass die pauschale 65-Prozent-Vorgabe für neue Heizungen entfällt und die Regeln für Heizungen neu gefasst wurden.",
+            "Für Ihre Entscheidung bedeutet das weniger, als die Schlagzeilen vermuten lassen. Welche Heizung in ein kleines Haus passt, entscheidet sich vor allem an der Heizlast, am Platz und an den Betriebskosten, nicht an einer Quote. Ein Haus mit 30 Quadratmetern braucht nur eine kleine Heizleistung, und das schränkt die Auswahl sinnvoller Geräte stärker ein als jede Quote. Wie sich die Möglichkeiten im Betrieb unterscheiden, steht in unserem Leitfaden zur Heizung.",
+            "Eine Warnung zur Recherche: Viele Seiten im Netz wurden seit Juli 2026 nicht aktualisiert. Wenn Ihnen jemand erklärt, Ihr Tiny House brauche wegen der 65-Prozent-Regel eine bestimmte Heizung, prüfen Sie das Datum der Aussage und den aktuellen Wortlaut. Umgekehrt gilt: Die Streichung von § 71 ändert nichts an den Bauteilwerten nach Anlage 7 und nichts an der Pflicht, sie nachzuweisen."
+          ]
+        },
+        {
+          "h2": "Besonderheiten für Betreiber von Campingplätzen und Glamping",
+          "p": [
+            "Für Betreiber gibt es zwei Fragen, die ein privater Käufer selten hat. Die erste ist die Saisonnutzung. Ein Platz, der nur von Mai bis September öffnet und dessen Einheiten im Winter leer stehen und nicht beheizt werden, kann unter die Ausnahme für Wohngebäude mit weniger als vier Monaten Nutzung oder mit begrenzter Nutzung und geringem Energieverbrauch fallen. Ob das bei fünf Monaten Saison und einer Ferienunterkunft zutrifft, ist eine Auslegungsfrage, die die Bauaufsicht beantwortet, nicht der Hersteller.",
+            "Bevor Sie darauf bauen, sollten Sie ehrlich überlegen, ob die Einheiten wirklich nie im Winter vermietet werden sollen. Viele Betreiber verlängern ihre Saison nach den ersten Jahren, weil die Nachfrage im Herbst und um Weihnachten gut ist. Eine Einheit, die nach der Ausnahme gebaut wurde, lässt sich dann nicht einfach umwidmen: Der Dämmaufbau ist fest, und ein Nachrüsten von Wand, Dach und Boden ist bei einem kleinen Haus kaum wirtschaftlich. Wer sich die Option offenhalten will, lässt die Einheiten von Anfang an nach Anlage 7 bauen und nachweisen.",
+            "Die zweite Frage ist die Zahl der Einheiten. Jede freistehende Einheit ist für sich ein kleines Gebäude. Der Nachweis lässt sich trotzdem bündeln, wenn alle Einheiten den gleichen Aufbau haben: Der Energieberater prüft einen Aufbau, und die Erfüllungserklärungen oder Nachweise für die einzelnen Einheiten beziehen sich darauf, soweit das Land das zulässt. Das ist ein weiterer Grund, ein Serienprojekt auf wenige Varianten zu beschränken. Ein Energieausweis ist bei der Vermietung kleiner Einheiten an Gäste nach § 79 Absatz 4 nicht vorgeschrieben."
+          ]
+        },
+        {
+          "h2": "So gehen Sie vor der Bestellung vor",
+          "p": [
+            "Die Reihenfolge ist entscheidend, weil alles, was die Energieregeln betreffen, in der Produktion festgelegt wird. Klären Sie zuerst mit der Bauaufsicht, ob Ihr Haus am geplanten Standort als Gebäude behandelt wird, ob eine Ausnahme nach § 2 Absatz 2 in Frage kommt und welchen Nachweis das Land für ein kleines Gebäude verlangt. Fragen Sie konkret, wer den Nachweis ausstellen darf und ob er zum Bauantrag gehört oder erst nach der Fertigstellung vorzulegen ist.",
+            "Beauftragen Sie dann einen Energieberater oder Planer, der die Werte prüft, und bringen Sie ihn früh mit dem Hersteller zusammen. Er sollte die Aufbauten sehen, bevor die Konfiguration festgelegt wird, nicht danach. Bitten Sie den Hersteller um die U-Wert-Berechnung für Wand, Dach und Boden mit dem tatsächlichen Schichtaufbau, um die Leistungserklärungen von Fenstern und Türen und um eine Angabe der beheizten Fläche. Wenn ein Wert die Anlage 7 nicht einhält, ist jetzt der Zeitpunkt, den Aufbau zu ändern.",
+            "Halten Sie das Ergebnis im Angebot fest. Ein Angebot, in dem steht, dass die Außenbauteile die Höchstwerte nach Anlage 7 GModG einhalten und die Berechnung übergeben wird, ist mehr wert als eines, in dem nur „gut gedämmt“ steht. Was ein MODUNERA-Haus je Modell kostet und was im Preis enthalten ist, steht auf der Seite zu den Tiny-House-Preisen; die energetische Auslegung wird dort nicht pauschal versprochen, sondern für die Konfiguration vereinbart.",
+            "Zum Schluss: Bewahren Sie die Unterlagen auf. Wer ein kleines Haus in einigen Jahren verkauft, muss zwar keinen Energieausweis vorlegen, aber ein Käufer und seine Bank werden fragen, ob das Haus genehmigt und nachgewiesen gebaut wurde. Die U-Wert-Berechnung, die Fotos aus der Fertigung und die Bestätigung des Energieberaters sind dann die Antwort."
+          ]
+        }
+      ],
+      "checklist": {
+        "h2": "Vor der Bestellung abhaken",
+        "items": [
+          "Bauaufsicht gefragt: Wird das Haus am Standort als Gebäude behandelt, und kommt eine Ausnahme nach § 2 Absatz 2 GModG in Frage?",
+          "Nutzfläche nach DIN V 18599 ermitteln lassen, bei gekoppelten Modulen für das ganze Gebäude",
+          "Geklärt, welchen Nachweis das Land für ein kleines Gebäude verlangt und wer ihn ausstellen darf",
+          "U-Wert-Berechnung des Herstellers für Wand, Dach und Boden mit tatsächlichem Schichtaufbau",
+          "Leistungserklärungen für Fenster, Dachfenster und Außentüren mit Uw- und U-Werten",
+          "Boden als Bauteil gegen Außenluft gerechnet, wenn das Haus auf Stützen oder Fahrgestell steht",
+          "Einhaltung der Höchstwerte nach Anlage 7 GModG im Angebot festgehalten",
+          "Bei Saisonbetrieb entschieden, ob die Einheiten später im Winter vermietet werden sollen",
+          "Fotos des Aufbaus vor dem Schließen der Wände vereinbart und archiviert"
+        ]
+      },
+      "faq": [
+        ["Braucht ein Tiny House einen Energieausweis?", "Nicht, wenn es ein kleines Gebäude mit höchstens 50 Quadratmetern Nutzfläche ist. § 79 Absatz 4 GModG sagt, dass der Abschnitt über Energieausweise auf kleine Gebäude nicht anzuwenden ist. Das gilt auch bei Verkauf und Vermietung. Ein Nachweis gegenüber der Behörde kann trotzdem verlangt werden."],
+        ["Gilt für ein Tiny House die 65-Prozent-Regel für Heizungen?", "Diese Regel stand in § 71 und ist mit der Änderung vom Juli 2026 entfallen. Heizungen sind seitdem in neu gefassten Paragrafen geregelt. Prüfen Sie bei jeder Aussage zur Heizung das Datum, viele Seiten sind nicht aktualisiert."],
+        ["Was ist der Unterschied zwischen GEG und GModG?", "Es ist dasselbe Gesetz. Mit der Änderung, die seit dem 29. Juli 2026 gilt, wurde das Gebäudeenergiegesetz in Gebäudemodernisierungsgesetz umbenannt und vor allem bei den Heizungsregeln geändert. Die Paragrafen zu kleinen Gebäuden haben ihre Nummern behalten."],
+        ["Reicht es, wenn der Hersteller sagt, das Haus sei winterfest?", "Nein. Für den Nachweis zählen die U-Werte jedes Außenbauteils mit der Berechnung dahinter. „Winterfest“ oder „gut gedämmt“ ist keine prüfbare Angabe. Lassen Sie sich die Berechnung für Ihre Konfiguration geben."],
+        ["Gilt die 50-Quadratmeter-Grenze pro Modul oder pro Haus?", "Pro Gebäude. Werden zwei Module zu einem Haus gekoppelt, zählt die gemeinsame Nutzfläche. Freistehende Einheiten auf einem Platz sind dagegen jeweils eigene Gebäude."],
+        ["Muss ein Tiny House aus der Türkei andere Werte erfüllen?", "Nein. Das Gesetz fragt, ob das Gebäude am Standort die Anforderungen erfüllt, nicht, wo es gefertigt wurde. Wichtig ist, dass die Unterlagen zum Aufbau vollständig sind, weil der Energieberater die Fertigung nicht selbst sieht."]
+      ],
+      "related": [
+        ["blog/tiny-house-genehmigung-deutschland/", "Tiny House Genehmigung in Deutschland"],
+        ["blog/tiny-house-daemmung-leitfaden/", "Dämmung im Tiny House: Hülle, Dichtheit, Lüftung"],
+        ["produktion-faq/", "Fragen zu Produktion, Qualität und Lieferung"],
+        ["tiny-house-preise/", "Tiny-House-Preise je Modell"]
+      ],
+      "sources": [
+        ["Gebäudemodernisierungsgesetz (GModG), konsolidierte Fassung, gesetze-im-internet.de", "https://www.gesetze-im-internet.de/geg/BJNR172810020.html"],
+        ["§ 104 GModG: Kleine Gebäude und Gebäude aus Raumzellen", "https://www.gesetze-im-internet.de/geg/__104.html"],
+        ["§ 2 GModG: Anwendungsbereich", "https://www.gesetze-im-internet.de/geg/__2.html"],
+        ["§ 79 GModG: Grundsätze des Energieausweises", "https://www.gesetze-im-internet.de/geg/__79.html"],
+        ["§ 92 GModG: Erfüllungserklärung", "https://www.gesetze-im-internet.de/geg/__92.html"],
+        ["Anlage 7 GModG: Höchstwerte der Wärmedurchgangskoeffizienten", "https://www.gesetze-im-internet.de/geg/anlage_7.html"],
+        ["GModG-Infoportal des Bundes: Chronologie der Änderung", "https://www.gmodg.bund.de/GEGPortal/DE/Home/startseite/GModG_News/GModG_Chronologie.html"],
+        ["Deutscher Bundestag, hib 560/2026: Ausschuss stimmt für Gebäudemodernisierungsgesetz", "https://www.bundestag.de/presse/hib/kurzmeldungen-1194248"]
+      ]
+    }
+  ]
+}
