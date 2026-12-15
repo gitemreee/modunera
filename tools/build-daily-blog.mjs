@@ -150,6 +150,18 @@ function postPage(post, index, all) {
     ? `<section id="fragen"><h2>Fragen dazu</h2><div class="faq-list">${post.faq.map(([q, a]) => `<div class="faq-item"><button class="faq-question">${esc(q)}<span>+</span></button><div class="faq-answer"><p>${esc(a)}</p></div></div>`).join("")}</div></section>`
     : "";
 
+  /* Optional, added 2026-12-15 for the weekly posts: `related` is a list of
+     [site path, label] pairs for existing pages the post points to, and
+     `sources` a list of [label, url] for the official texts it relies on. Both
+     render as plain lists after the FAQ. Neither is part of bodyText(), so the
+     duplication guard measures exactly what it measured before. */
+  const related = post.related?.length
+    ? `<section id="weiterlesen"><h2>Weiterlesen auf modunera.com</h2><ul class="check-list">${post.related.map(([path, label]) => `<li><a href="${root}${esc(path)}">${esc(label)}</a></li>`).join("")}</ul></section>`
+    : "";
+  const sources = post.sources?.length
+    ? `<section id="quellen"><h2>Quellen</h2><ul>${post.sources.map(([label, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></li>`).join("")}</ul></section>`
+    : "";
+
   /* Neighbours in the series, by date. Every post is reachable from the two
      around it, so a post published on day 60 is not an orphan with one link
      from the hub. */
@@ -193,7 +205,7 @@ function postPage(post, index, all) {
     `<div class="eyebrow">Praxis &middot; ${esc(post.publish_on)}</div><h1>${esc(post.title)}</h1><p>${esc(post.description)}</p></div></header>` +
     `<section class="section section-tight"><div class="container"><div class="answer-box"><strong>Kurz gesagt</strong><p>${esc(post.lead)}</p></div></div></section>` +
     `<section class="section"><div class="container article-shell"><article class="article">` +
-    `<div class="toc"><strong>Inhalt</strong>${toc}</div>${body}${checklist}${faq}` +
+    `<div class="toc"><strong>Inhalt</strong>${toc}</div>${body}${checklist}${faq}${related}${sources}` +
     `<p class="legal-note">${esc(DISCLAIMER)}</p>` +
     `</article></div></section>` +
     `<section class="section section-soft"><div class="container"><div class="section-header"><div><div class="eyebrow">Praxis</div><h2>Weiter in dieser Reihe</h2></div></div><div class="post-list">${around}</div>` +
