@@ -253,6 +253,59 @@
           "label": "Tiny house builder for Drenthe"
         }
       ]
+    },
+    {
+      "page": "standorte/mecklenburg-vorpommern/stralsund/index.html",
+      "region": "ostsee-stralsund",
+      "evidence": {
+        "source": "Search Console, 28 days to 2026-12-14, compared with the previous 28 days",
+        "page_metrics": {
+          "impressions": 94,
+          "impressions_previous": 100,
+          "clicks": 6,
+          "clicks_previous": 9,
+          "position": 29.8,
+          "position_previous": 32.7
+        },
+        "note": "Traffic loss on an indexable town page: position improved, clicks fell, so the snippet and the on-page answer to a buying query were the weak points. The page did not link to /regionen/ostsee/ or /tiny-house-preise/. SEO Intelligence Cloud task, GitHub issue #43."
+      },
+      "title": "Tiny House in Stralsund kaufen: Preis, Lieferung | MODUNERA",
+      "description": "Tiny House in Stralsund kaufen: acht Modelle ab Werk ab {lo}, nach Deutschland geliefert ab rund {loDe}. Küstenausführung, Lieferung und Stellplatz.",
+      "eyebrow": "Ostseeküste",
+      "h2": "Tiny House in Stralsund an der Ostseeküste: Preis, Lieferung, Ausführung",
+      "lead": "Stralsund liegt am Strelasund gegenüber Rügen. Wer hier ein Tiny House plant, plant meist für die Küste: als Ferienhaus, als Vermietungseinheit oder als Zuhause. Die Küste ändert vor allem die Ausführung, nicht das Modell.",
+      "cards": [
+        {
+          "h3": "Preis",
+          "p": "Die acht Modelle kosten ab Werk {lo} bis {hi}. Mit der Lieferung nach Deutschland ({de}) beginnt ein geliefertes Haus in Stralsund bei rund {loDe}. Fundament, Anschlüsse, Genehmigung und die Einfuhrabwicklung kommen je nach Grundstück hinzu."
+        },
+        {
+          "h3": "Küstenausführung",
+          "p": "Wind, Schlagregen, hohe Luftfeuchte und salzhaltige Luft bestimmen die Details: standortbezogene Verankerung, korrosionsgeschützte Metallteile, zuverlässige Lüftung und Oberflächenschutz werden für das Grundstück festgelegt."
+        },
+        {
+          "h3": "Ferienhaus und Stellplatz",
+          "p": "Für Ferien- und Vermietungsprojekte ist MD 4 ein häufiger Ausgangspunkt. MODUNERA liefert das Haus, kein Grundstück: Ob eine Fläche ein Tiny House trägt, entscheidet der Bebauungsplan der Gemeinde. Das wird vor der Modellwahl geklärt."
+        }
+      ],
+      "links": [
+        {
+          "href": "/tiny-house-preise/",
+          "label": "Preise und Lieferung aller Modelle"
+        },
+        {
+          "href": "/regionen/ostsee/",
+          "label": "Region Ostsee: Küste, Salzluft, Saison"
+        },
+        {
+          "href": "/modelle/md-4/",
+          "label": "MD 4 ansehen"
+        },
+        {
+          "href": "/gewerblich/marina-kueste/",
+          "label": "Projekte an Marina und Küste"
+        }
+      ]
     }
   ]
 }
