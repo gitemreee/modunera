@@ -255,6 +255,153 @@
       ]
     },
     {
+      "page": "en/locations/netherlands/groningen/reitdiep/index.html",
+      "region": "groningen",
+      "before": "FAQ · ",
+      "evidence": {
+        "source": "Search Console, 28 days to 2026-12-14",
+        "queries": [
+          {
+            "q": "tiny house bouwer groningen",
+            "impressions_total": 39,
+            "pages": [
+              {
+                "page": "/en/locations/netherlands/groningen/reitdiep/",
+                "impressions": 17,
+                "position": 73.1
+              },
+              {
+                "page": "/en/locations/netherlands/groningen/aduard/",
+                "impressions": 9,
+                "position": 83.2
+              },
+              {
+                "page": "/standorte/niederlande/groningen/stadskanaal/",
+                "impressions": 9,
+                "position": 95.1
+              }
+            ]
+          }
+        ],
+        "note": "Cannibalised set: three Groningen town pages share a regional builder query, none said builder, and /en/locations/netherlands/groningen/ had no impressions for it. Reitdiep (most impressions, best position) carries the block and a title naming Groningen; Aduard and Stadskanaal hand the query to it with a link. SEO Intelligence Cloud task, GitHub issue #44."
+      },
+      "title": "Tiny house builder for Reitdiep, Groningen | MODUNERA",
+      "description": "Tiny house builder for Reitdiep and the whole province of Groningen: eight models, coastal-weather detailing, permit guidance and delivery per project.",
+      "eyebrow": "Groningen",
+      "h2": "Tiny house builder for Groningen: Reitdiep and the rest of the province",
+      "lead": "A tiny house for the province of Groningen is chosen in two steps: the model for the intended use, then the plot and the route to it. MODUNERA builds eight models, MD 1 to MD 8, to its own specification and plans delivery to Reitdiep, the city of Groningen and the surrounding villages project by project.",
+      "cards": [
+        {
+          "h3": "Eight models",
+          "p": "Length, layout, facade and services are chosen for the intended use: a home, a guest house, a holiday let or an office. Kitchen, storage, stairs and built-ins are made to measure within the model's weight and services limits."
+        },
+        {
+          "h3": "Built for the northern weather",
+          "p": "Wind, humidity and driving rain call for robust junction details, controlled ventilation and corrosion-protected exterior components. Insulation, glazing and heating are specified for the plot and for year-round or seasonal use."
+        },
+        {
+          "h3": "Permission and delivery",
+          "p": "Mobile does not automatically mean permit-free: since 1 January 2024 the Omgevingsloket is the starting point, and the municipal environmental plan decides for the plot. The transport method is chosen only after route, dimensions, weight and unloading access have been checked."
+        }
+      ],
+      "links": [
+        {
+          "href": "/en/locations/netherlands/groningen/",
+          "label": "All places in Groningen"
+        },
+        {
+          "href": "/en/countries/netherlands/",
+          "label": "Tiny houses in the Netherlands"
+        },
+        {
+          "href": "/en/models/",
+          "label": "The eight models"
+        },
+        {
+          "href": "/en/price-comparison/",
+          "label": "Prices and delivery by country"
+        }
+      ]
+    },
+    {
+      "page": "en/locations/netherlands/groningen/aduard/index.html",
+      "region": "groningen-link",
+      "before": "FAQ · ",
+      "evidence": {
+        "source": "Search Console, 28 days to 2026-12-14",
+        "queries": [
+          {
+            "q": "tiny house bouwer groningen",
+            "impressions_total": 39,
+            "pages": [
+              {
+                "page": "/en/locations/netherlands/groningen/reitdiep/",
+                "impressions": 17,
+                "position": 73.1
+              },
+              {
+                "page": "/en/locations/netherlands/groningen/aduard/",
+                "impressions": 9,
+                "position": 83.2
+              },
+              {
+                "page": "/standorte/niederlande/groningen/stadskanaal/",
+                "impressions": 9,
+                "position": 95.1
+              }
+            ]
+          }
+        ],
+        "note": "Cannibalised set: three Groningen town pages share a regional builder query, none said builder, and /en/locations/netherlands/groningen/ had no impressions for it. Reitdiep (most impressions, best position) carries the block and a title naming Groningen; Aduard and Stadskanaal hand the query to it with a link. SEO Intelligence Cloud task, GitHub issue #44."
+      },
+      "lead": "Planning a tiny house elsewhere in the province of Groningen? Models, permission and delivery for the whole province are on one page:",
+      "links": [
+        {
+          "href": "/en/locations/netherlands/groningen/reitdiep/#region-groningen",
+          "label": "Tiny house builder for Groningen"
+        }
+      ]
+    },
+    {
+      "page": "standorte/niederlande/groningen/stadskanaal/index.html",
+      "region": "groningen-link",
+      "before": "FAQ · ",
+      "evidence": {
+        "source": "Search Console, 28 days to 2026-12-14",
+        "queries": [
+          {
+            "q": "tiny house bouwer groningen",
+            "impressions_total": 39,
+            "pages": [
+              {
+                "page": "/en/locations/netherlands/groningen/reitdiep/",
+                "impressions": 17,
+                "position": 73.1
+              },
+              {
+                "page": "/en/locations/netherlands/groningen/aduard/",
+                "impressions": 9,
+                "position": 83.2
+              },
+              {
+                "page": "/standorte/niederlande/groningen/stadskanaal/",
+                "impressions": 9,
+                "position": 95.1
+              }
+            ]
+          }
+        ],
+        "note": "Cannibalised set: three Groningen town pages share a regional builder query, none said builder, and /en/locations/netherlands/groningen/ had no impressions for it. Reitdiep (most impressions, best position) carries the block and a title naming Groningen; Aduard and Stadskanaal hand the query to it with a link. SEO Intelligence Cloud task, GitHub issue #44."
+      },
+      "lead": "Ein Tiny House anderswo in der Provinz Groningen geplant? Modelle, Genehmigung und Lieferung für die ganze Provinz stehen auf einer Seite (auf Englisch):",
+      "links": [
+        {
+          "href": "/en/locations/netherlands/groningen/reitdiep/#region-groningen",
+          "label": "Tiny house builder for Groningen"
+        }
+      ]
+    },
+    {
       "page": "standorte/mecklenburg-vorpommern/stralsund/index.html",
       "region": "ostsee-stralsund",
       "evidence": {
