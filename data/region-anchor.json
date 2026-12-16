@@ -26,8 +26,27 @@
             "position": 7.3
           }
         ],
-        "note": "/regionen/bodensee/ had no impressions for these queries in the same period. Approved in the SEO Intelligence Cloud task list (task 0g1khWzMOfFF)."
+        "note": "/regionen/bodensee/ had no impressions for these queries in the same period. Approved in the SEO Intelligence Cloud task list (task 0g1khWzMOfFF).",
+        "followup": {
+          "source": "Search Console, 28 days to 2026-12-15",
+          "query": "tiny house mit grundstück kaufen bodensee",
+          "impressions_total": 37,
+          "pages": [
+            {
+              "page": "/standorte/baden-wuerttemberg/kressbronn-am-bodensee/",
+              "impressions": 26,
+              "position": 29.9
+            },
+            {
+              "page": "/standorte/baden-wuerttemberg/winterbach/",
+              "impressions": 9,
+              "position": 65.3
+            }
+          ],
+          "note": "Cannibalised pair: Winterbach (Remstal, not on the lake) shared the query. Kressbronn's title now leads with the buying query, the land card names it, and Winterbach hands the query over with a link. MODUNERA sells the house, not land, so the title does not promise a plot. GitHub issue #49."
+        }
       },
+      "title": "Tiny House am Bodensee kaufen: Kressbronn | MODUNERA",
       "description": "Tiny House am Bodensee kaufen: ab Werk ab {lo}, nach Deutschland geliefert ab rund {loDe}. Modelle, Lieferung in die Schweiz, Stellplatz und Ufer.",
       "eyebrow": "Bodenseeregion",
       "h2": "Tiny House am Bodensee kaufen: Preis, Lieferung, Stellplatz",
@@ -42,7 +61,7 @@
           "p": "Für die Schweiz rechnet der Konfigurator mit {ch} Lieferung; Einfuhr und Bewilligung behandelt die Länderseite Schweiz. Für Vorarlberg gibt es im Konfigurator keinen festen Tarif: Die Lieferung dorthin wird für den Ort angefragt und im Angebot ausgewiesen."
         },
         {
-          "h3": "Mit Grundstück?",
+          "h3": "Tiny House mit Grundstück am Bodensee?",
           "p": "MODUNERA liefert das Haus, kein Grundstück. Ob ein Grundstück ein Tiny House trägt, entscheidet der Bebauungsplan der Gemeinde; am Ufer kommen Ufer- und Landschaftsschutz hinzu. Häufig kommen Flächen in der zweiten Reihe infrage, etwa auf Campingplätzen oder in Ferienparks. Diese Frage wird vor der Modellwahl geklärt."
         }
       ],
@@ -58,6 +77,39 @@
         {
           "href": "/laender/schweiz/",
           "label": "Tiny House in der Schweiz"
+        }
+      ]
+    },
+    {
+      "page": "standorte/baden-wuerttemberg/winterbach/index.html",
+      "region": "bodensee-link",
+      "evidence": {
+        "source": "Search Console, 28 days to 2026-12-15",
+        "queries": [
+          {
+            "q": "tiny house mit grundstück kaufen bodensee",
+            "impressions_total": 37,
+            "pages": [
+              {
+                "page": "/standorte/baden-wuerttemberg/kressbronn-am-bodensee/",
+                "impressions": 26,
+                "position": 29.9
+              },
+              {
+                "page": "/standorte/baden-wuerttemberg/winterbach/",
+                "impressions": 9,
+                "position": 65.3
+              }
+            ]
+          }
+        ],
+        "note": "Winterbach lies in the Remstal (48.80 N, 9.48 E in data/locations.json) and only mentions the Bodensee in the state paragraph. It hands the query to Kressbronn, which carries the Bodensee block. SEO Intelligence Cloud task, GitHub issue #49."
+      },
+      "lead": "Winterbach liegt im Remstal, nicht am Bodensee. Preis, Lieferung und die Frage nach einem Grundstück am See stehen gebündelt auf einer Seite:",
+      "links": [
+        {
+          "href": "/standorte/baden-wuerttemberg/kressbronn-am-bodensee/#region-bodensee",
+          "label": "Tiny House am Bodensee"
         }
       ]
     },
