@@ -453,6 +453,56 @@
           "label": "Projekte an Marina und Küste"
         }
       ]
+    },
+    {
+      "page": "standorte/schweiz/zuerich/adliswil-oberleimbach/index.html",
+      "region": "zuerich-schweiz",
+      "before": "FAQ · Adliswil / Oberleimbach",
+      "evidence": {
+        "source": "Search Console, 28 days to 2026-12-15, compared with the 28 days before",
+        "page_totals": {
+          "impressions": 17,
+          "impressions_before": 27,
+          "clicks": 1,
+          "clicks_before": 6,
+          "position": 13.6,
+          "position_before": 16.0
+        },
+        "note": "Traffic loss on the indexable Adliswil page (/standorte/schweiz/zuerich/adliswil/ is noindex). The page carried no price and no Swiss delivery tariff, and its title did not name Zürich. Price and tariff come from data/pricing.json; no permit rule is added beyond the page's own sourced section. SEO Intelligence Cloud task, GitHub issue #48."
+      },
+      "title": "Tiny House Adliswil / Oberleimbach (Zürich) | MODUNERA",
+      "description": "Tiny House für Adliswil / Oberleimbach bei Zürich: ab Werk ab {lo}, Lieferung in die Schweiz {ch}. Modelle, Bewilligung und Zufahrt vorab geprüft.",
+      "eyebrow": "Preis & Lieferung · Schweiz",
+      "h2": "Tiny House in Adliswil kaufen: Preis und Lieferung in die Schweiz",
+      "lead": "Adliswil und Oberleimbach liegen im Sihltal, südlich der Stadt Zürich. Für ein Tiny House hier unterscheiden sich drei Dinge von einem Projekt in Deutschland: die Lieferung, die Einfuhr und die Bewilligung. Das Haus selbst ist dasselbe.",
+      "cards": [
+        {
+          "h3": "Preis ab Werk",
+          "p": "Die acht Modelle kosten ab Werk {lo} bis {hi}. Fundament, Anschlüsse, Bewilligung und die Einfuhrabwicklung kommen je nach Grundstück hinzu."
+        },
+        {
+          "h3": "Lieferung in die Schweiz",
+          "p": "Für die Schweiz rechnet der Konfigurator mit {ch} Lieferung. Route, letzte Zufahrt und Entladepunkt in Adliswil werden vor dem Angebot geprüft."
+        },
+        {
+          "h3": "Einfuhr und Bewilligung",
+          "p": "Ob ein Grundstück ein Tiny House trägt, entscheiden Gemeinde und Kanton, siehe den Abschnitt zur Bewilligung oben. Einfuhr und Bewilligung in der Schweiz behandelt die Länderseite Schweiz."
+        }
+      ],
+      "links": [
+        {
+          "href": "/tiny-house-preise/",
+          "label": "Preise und Lieferung aller Modelle"
+        },
+        {
+          "href": "/laender/schweiz/",
+          "label": "Tiny House in der Schweiz"
+        },
+        {
+          "href": "/preisvergleich/",
+          "label": "Preise je Zielland"
+        }
+      ]
     }
   ]
 }
