@@ -354,6 +354,15 @@ const SERVICE_SECTIONS = {
   },
 };
 
+/* Search-facing title, where the bare capability name is too thin for the query
+   it already ranks for. Search Console (Dec 2026): "containerbouw" 110–123
+   impressions, position ~19–21, 0 clicks, all on /nl/diensten/containerbouw/,
+   whose title was only "Containerbouw | MODUNERA Tiny House". The body names
+   what the page covers, so the title now does too. The H1 keeps the bare term. */
+const SERVICE_TITLE = {
+  nl: { container: "Containerbouw: woon- en kantoorcontainers" },
+};
+
 function servicePage(cfg, key, locales) {
   const file = `${cfg.code}/${cfg.paths.services}/${cfg.serviceSlugs[key]}/index.html`;
   const root = rootFor(file);
@@ -363,7 +372,7 @@ function servicePage(cfg, key, locales) {
   const detail = SERVICE_DETAIL[SERVICE_DATA_KEY[key]];
   const faq = detail.faq[cfg.code];
   return (
-    head({ file, cfg, title: `${name} | MODUNERA`, description: `${copy} ${SERVICE_NOTE[cfg.code]}`, image: "mc5-exterior.webp", pageKey: "service", args: { service: key }, locales,
+    head({ file, cfg, title: `${SERVICE_TITLE[cfg.code]?.[key] ?? name} | MODUNERA`, description: `${copy} ${SERVICE_NOTE[cfg.code]}`, image: "mc5-exterior.webp", pageKey: "service", args: { service: key }, locales,
       schema: [{ "@context": "https://schema.org", "@type": "Service", name, description: copy, provider: { "@type": "Organization", name: "MODUNERA" }, areaServed: CODES }, faqSchema(faq)] }) +
     chrome(root, cfg) +
     `<main id="main"><section class="page-hero"><div class="container"><div class="breadcrumbs">MODUNERA · ${esc(cfg.labels.services)}</div><div class="eyebrow">${esc(cfg.labels.services)}</div><h1>${esc(name)}</h1><p>${esc(copy)}</p><div class="hero-actions"><a class="btn btn-primary" href="${waLink(cfg.wa)}" target="_blank" rel="noopener">WhatsApp</a></div></div></section>` +
