@@ -251,6 +251,7 @@
           "beispielhaft"
         ]
       ],
+      "concept_link": ["modular-residential-community", "Die Konfiguration mit 80 Wohneinheiten ist als Planungsstudie ausgearbeitet:"],
       "site_readiness": [
         "Ein Bebauungsplan oder eine Baugenehmigung, die Typologie und Dichte zulässt",
         "Ein örtlich zugelassener Architekt oder Ingenieur für Bauantragsunterlagen und Standsicherheitsnachweis",
@@ -539,7 +540,7 @@
       "id": "modular-residential-community",
       "slug": "konzepte/modulare-wohnsiedlung",
       "project_status": "concept_unbuilt",
-      "name": "Modulare Siedlung mit 80 Wohneinheiten",
+      "name": "Modulare Wohnsiedlung mit 80 Wohneinheiten",
       "scale": "80 Wohneinheiten, zwei Typologien",
       "photo": "unit-standing-seam",
       "title": "Konzept: modulare Wohnsiedlung mit 80 Wohneinheiten | MODUNERA",

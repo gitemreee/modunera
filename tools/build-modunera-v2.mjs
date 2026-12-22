@@ -990,6 +990,11 @@ function solutionPage(lang, s) {
   const configs = s.configurations.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join("");
   const others = D.solutions.filter((o) => o.id !== s.id).map((o) => `<a class="state-card" href="${root}${o.slug}/"><span>${esc(o.menu[1])}</span><h3>${esc(o.menu[0])}</h3></a>`).join("");
   const ctas = `${proposalCta(root, lang, s.cta)}<a class="btn btn-light" href="${root}${B2B_HUB[lang].work}">${t.work}</a>`;
+  /* Optional: a configuration row that exists as a worked planning study links
+     to it, the study's name as anchor (task #57). */
+  const linked = s.concept_link ? D.concepts.find((c) => c.id === s.concept_link[0]) : null;
+  if (s.concept_link && !linked) throw new Error(`concept_link: unknown concept ${s.concept_link[0]}`);
+  const conceptLink = linked ? `<p class="legal-note">${esc(s.concept_link[1])} <a href="${root}${linked.slug}/">${esc(linked.name)}</a>.</p>` : "";
   return b2bHead(lang, file, s.title, s.description, trail, s.faq) + chrome(root, lang) +
     `<main id="main">${photoHero(root, trail, lang, `MODUNERA · ${s.menu[0]}`, s.h1, s.lead, s.photo, ctas)}` +
     `<section class="section section-tight"><div class="container"><div class="data-strip"><div><span>${t.baseWidth}</span><strong>2,55 m</strong></div><div><span>${t.unitLength}</span><strong>${t.upTo}</strong></div><div><span>${t.structure}</span><strong>${t.steel}</strong></div><div><span>${t.delivery}</span><strong>${t.deliveryVal}</strong></div></div>` +
@@ -999,7 +1004,7 @@ function solutionPage(lang, s) {
     `<section class="section section-soft"><div class="container"><div class="section-header"><div><div class="eyebrow">${t.planSupply}</div><h2>${t.planSupplyH2}</h2></div></div><ul class="check-list">${li(s.help)}</ul></div></section>` +
     (lang === "en" && CAT.families.some((f) => f.parent === s.id) ? `<section class="section"><div class="container">${sectionHead("Building types", "Building types in this family", "Each has its own page with a technical outline, site readiness, scope and an RFQ path.")}<div class="state-grid">${familyCards(root, CAT.families.filter((f) => f.parent === s.id).map((f) => f.id))}</div></div></section>` : "") +
     `<section class="section"><div class="container"><div class="section-header"><div><div class="eyebrow">${t.configs}</div><h2>${t.configsH2}</h2></div><p>${t.configsP}</p></div>` +
-    `<div class="compare"><table><thead><tr><th>${t.scale}</th><th>${t.composition}</th><th>${t.status}</th></tr></thead><tbody>${configs}</tbody></table></div></div></section>` +
+    `<div class="compare"><table><thead><tr><th>${t.scale}</th><th>${t.composition}</th><th>${t.status}</th></tr></thead><tbody>${configs}</tbody></table></div>${conceptLink}</div></section>` +
     `<section class="section section-soft"><div class="container"><div class="section-header"><div><div class="eyebrow">${t.readiness}</div><h2>${t.readinessH2}</h2></div></div><ul class="check-list">${li(s.site_readiness)}</ul>` +
     `<h3>${t.climate}</h3><ul class="check-list">${li(s.climate)}</ul></div></section>` +
     `<section class="section"><div class="container"><div class="section-header"><div><div class="eyebrow">${t.exclusions}</div><h2>${t.exclusionsH2}</h2></div><p>${t.exclusionsP}</p></div>${exclusionsTable(lang)}</div></section>` +
