@@ -1,0 +1,154 @@
+{
+  "_comment": [
+    "Sixth queue, one post per week.",
+    "",
+    "2026-12-22: the foundation. Almost every guide on the site says 'Fundament' in a",
+    "list of extra costs, and data/production-faq.json answers it in two sentences,",
+    "but no page explained the choice between screw pile, pad, strip and slab, who",
+    "plans it, and what a buyer has to ask for. Legal and technical statements are",
+    "taken from Art. 10 BayBO, the Bavarian building ministry, the Brandenburg LBV",
+    "snow-load leaflet and two DIBt approvals for ground screws, all listed under",
+    "`sources`. No frost depth, load value or price is given as a number: those are",
+    "set for the site by a structural engineer, and the post says so. MODUNERA facts",
+    "(foundation not in the delivery, Aufstellplan with load and connection points,",
+    "no suitability statement without a calculation) come from production-faq.json",
+    "and blog-topics.json."
+  ],
+  "posts": [
+    {
+      "slug": "fundament-tiny-house-welche-gruendung",
+      "publish_on": "2026-12-22",
+      "category": "technik",
+      "title": "Das Fundament für ein Tiny House: Schraubpfahl, Punkt, Streifen oder Platte",
+      "description": "Welche Gründung zu Ihrem Grundstück passt, wer sie plant, was Baugrund, Frost, Schnee und Wind damit zu tun haben, und welche Unterlagen Sie vor dem Liefertag in der Hand haben sollten.",
+      "image": "unit-trailer-gable",
+      "imageAlt": "Tiny House mit Satteldach und Holzfassade auf einem zweiachsigen Fahrgestell, transportbereit auf dem Hof",
+      "lead": "Ein Tiny House braucht ein Fundament, auch wenn es auf einem Fahrgestell steht: Das Fahrgestell trägt das Haus auf der Straße, die Gründung trägt es auf dem Grundstück. Welche Gründung passt, entscheidet der Baugrund, nicht der Geschmack. Schraubpfähle sind auf tragfähigem Sand schnell gesetzt und lassen sich zurückbauen, in weichem Boden werden sie lang und teuer. Punkt- und Streifenfundamente aus Beton sind fast überall möglich, eine durchgehende Bodenplatte ist für ein kleines Haus selten nötig. Geplant wird die Gründung von einem Tragwerksplaner oder einem örtlichen Fachbetrieb, und zwar auf Grundlage der Auflagerpunkte, die der Hersteller liefert. Sie muss fertig und eingemessen sein, bevor der Transport losfährt. Verantwortlich dafür, dass das Haus dauerhaft sicher steht, sind Sie als Eigentümer.",
+      "sections": [
+        {
+          "h2": "Warum ein Haus auf Rädern trotzdem eine Gründung braucht",
+          "p": [
+            "Viele Käufer gehen davon aus, dass ein Tiny House auf Fahrgestell einfach auf den Rasen gestellt wird. Für ein paar Tage auf einem Ausstellungsgelände geht das. Für ein Haus, in dem jemand wohnt oder das an Gäste vermietet wird, geht es nicht. Reifen verlieren Luft, Gummi altert, der Boden unter den Stützen gibt nach einem nassen Winter nach. Das Haus sackt an einer Ecke ab, und Sie merken es zuerst nicht am Boden, sondern an einer Tür, die plötzlich schleift, oder an einem Fenster, das sich nicht mehr verriegeln lässt.",
+            "Dazu kommt das Baurecht. Steht ein Tiny House dauerhaft auf einem Grundstück, behandelt die Bauaufsicht es in aller Regel als bauliche Anlage, nicht als Fahrzeug. Für bauliche Anlagen gilt in jedem Bundesland eine Grundregel zur Standsicherheit. Die Landesbauordnungen folgen hier der Musterbauordnung; in Bayern steht der Satz in Art. 10 der Bayerischen Bauordnung: Jede bauliche Anlage muss im Ganzen, in ihren einzelnen Teilen und für sich allein standsicher sein. Das gilt nach demselben Artikel auch während der Errichtung, bei einer Änderung und beim Abbau.",
+            "Ein kleines Haus ist leicht im Vergleich zu einem gemauerten Haus. Das klingt nach einem Vorteil für die Gründung, und für die Druckkräfte ist es das auch. Es hat aber eine Kehrseite: Ein leichtes Haus mit großer Seitenfläche bietet dem Wind viel Angriffsfläche und hat wenig Eigengewicht, das dagegenhält. Die Gründung muss das Haus deshalb nicht nur tragen, sondern auch festhalten. Bei einem schweren Massivhaus spielt das kaum eine Rolle, bei einem freistehenden Holzhaus auf einer Wiese ist es eine der Fragen, die der Tragwerksplaner tatsächlich rechnet."
+          ]
+        },
+        {
+          "h2": "Wer was liefert: Hersteller, Planer, Betrieb vor Ort",
+          "p": [
+            "Bei einem Haus, das in der Türkei gefertigt und nach Deutschland geliefert wird, ist die Aufteilung klar, und es lohnt sich, sie von Anfang an zu kennen. MODUNERA fertigt die Einheit und liefert sie bis zum vereinbarten Übergabepunkt. Das Fundament gehört nicht zum Lieferumfang, ebenso wenig Kran, Anschlüsse und behördliche Gebühren. Diese Ausschlüsse stehen ausdrücklich im Angebot, damit sie nicht erst am Liefertag auffallen.",
+            "Was wir liefern, ist die Grundlage für die Gründung: einen Aufstellplan, in dem eingezeichnet ist, wo die Konstruktion ihre Lasten abgibt, und wo Wasser, Abwasser und Strom in das Haus eintreten. Die Auflagerpunkte bestimmen Zahl und Lage der Fundamentpunkte, nicht umgekehrt. Die Anschlusspunkte werden vor der Produktion mit Ihnen abgestimmt, weil die Leitungswege danach in Boden und Wand liegen. Wer die Bodenplatte oder die Schraubpfähle vorbereitet, braucht genau diesen Plan, sonst wird am Liefertag gegraben.",
+            "Die eigentliche Planung der Gründung übernimmt ein Tragwerksplaner oder ein Fachbetrieb vor Ort, der den Boden kennt und für seine Arbeit einsteht. Das hat einen einfachen Grund: Die Last eines Hauses lässt sich im Werk berechnen, die Tragfähigkeit Ihres Bodens nicht. Ein Fundament, das nach Augenmaß gesetzt wurde, ist nach unserer Erfahrung der häufigste Grund für Verzug bei der Aufstellung. Das kann ein Punkt sein, der neben dem Auflager liegt, oder eine Höhe, die nicht stimmt, weil der Plan vor dem Betonieren nicht abgeglichen wurde.",
+            "Für Sie heißt das: Sie beauftragen zwei Dinge getrennt, das Haus und die Gründung. Damit beides zusammenpasst, sollte der Fundamentbetrieb den Aufstellplan bekommen, bevor er ein Angebot macht, und die fertige Gründung sollte eingemessen sein, bevor der Lkw das Werk verlässt. Ein Haus, das ankommt und nicht abgesetzt werden kann, verursacht Standkosten für Fahrzeug und Kran."
+          ]
+        },
+        {
+          "h2": "Zuerst der Boden: was eine Sondierung entscheidet",
+          "p": [
+            "Die Wahl der Gründung beginnt nicht mit der Frage, was am günstigsten ist, sondern mit der Frage, was unter der Grasnarbe liegt. Ein Grundstück kann von oben makellos aussehen und darunter aufgefüllt sein: Bauschutt aus einem abgerissenen Schuppen, eine alte Kiesgrube, die irgendwann mit Mutterboden abgedeckt wurde, eine Senke, in der nach Regen Wasser steht. Jede dieser Situationen ändert das Fundament, und mit dem Fundament das Budget.",
+            "Für ein kleines Haus muss es nicht gleich ein umfangreiches Gutachten sein. Oft genügt eine Sondierung an den Stellen, an denen später die Lasten abgetragen werden. Dabei wird geprüft, wie fest der Boden in welcher Tiefe ist, ob Grundwasser oder Schichtwasser ansteht und ob es Auffüllungen gibt. Was genau nötig ist, legt der Planer fest. Im Verhältnis zum Kaufpreis eines Hauses ist eine solche Untersuchung günstig, und sie ist die einzige Möglichkeit, das Fundament vorher richtig anzubieten statt hinterher nachzubessern.",
+            "Ein paar Dinge können Sie selbst beobachten, bevor ein Fachmann kommt. Steht nach starkem Regen über längere Zeit Wasser auf der Fläche? Liegt das Grundstück am Hang, und wenn ja, wohin fließt das Oberflächenwasser? Gibt es alte Bäume in der Nähe, deren Wurzeln später unter dem Haus liegen würden? Wissen Nachbarn, ob dort früher gebaut oder aufgeschüttet wurde? Diese Antworten ersetzen keine Untersuchung, aber sie machen das erste Gespräch mit dem Fundamentbetrieb deutlich kürzer.",
+            "Ein Punkt wird oft vergessen: Die Bauordnung schützt auch den Nachbarn. Art. 10 der Bayerischen Bauordnung sagt ausdrücklich, dass die Standsicherheit anderer baulicher Anlagen und die Tragfähigkeit des Baugrunds des Nachbargrundstücks nicht gefährdet werden dürfen. Bei einem Tiny House ist das selten ein Problem, kann aber eines werden, wenn nahe an der Grenze tief ausgehoben wird oder ein Hang angeschnitten wird."
+          ]
+        },
+        {
+          "h2": "Die vier üblichen Gründungen im Vergleich",
+          "p": [
+            "Schraubpfähle sind Stahlrohre mit einem Gewinde an der Spitze, die mit einer Maschine in den Boden gedreht werden. Es gibt keinen Aushub, keinen Beton und keine Wartezeit, bis etwas ausgehärtet ist. Auf tragfähigem, sandigem Boden ist eine Gründung für ein kleines Haus oft an einem Tag gesetzt. Sie lassen sich wieder herausdrehen, was bei einem Haus auf Pachtland oder mit begrenzter Standzeit viel wert ist. Die Grenze liegt im Boden: In weichem, bindigem oder aufgefülltem Untergrund müssen die Pfähle sehr tief reichen, um tragfähige Schichten zu erreichen, und dann sind sie schnell teurer als ein Streifenfundament.",
+            "Punktfundamente sind einzelne Betonblöcke unter jedem Auflagerpunkt, in einer Tiefe, in der der Boden im Winter nicht mehr gefriert. Sie sind die klassische Lösung für leichte Bauten, funktionieren in fast jedem Boden und sind mit gewöhnlichem Werkzeug herzustellen. Der Nachteil ist der Aushub, der Beton, der aushärten muss, und der Rückbau: Ein Betonblock im Boden bleibt dort, wenn das Haus geht, es sei denn, er wird ausgegraben.",
+            "Streifenfundamente sind durchlaufende Betonstreifen unter den Längsseiten oder unter allen Außenkanten des Hauses. Sie verteilen die Last auf eine größere Fläche und sind die naheliegende Wahl, wenn der Boden weniger tragfähig ist oder wenn der Raum unter dem Haus später durch eine Sockelverkleidung geschlossen werden soll. Sie bedeuten mehr Aushub und mehr Beton als Punktfundamente.",
+            "Eine durchgehende Bodenplatte trägt das Haus auf seiner ganzen Fläche. Für ein Tiny House, das seine Lasten ohnehin an wenigen Punkten abgibt, ist sie selten die sinnvollste Lösung: Sie versiegelt die gesamte Grundfläche, braucht unter Umständen eine eigene Frostschürze und ist praktisch nicht rückbaubar. Sie kann trotzdem richtig sein, etwa wenn das Haus ohne Fahrgestell geliefert wird, wenn eine Terrasse oder ein Carport mit auf derselben Fläche entstehen soll oder wenn der Planer sie wegen des Bodens empfiehlt.",
+            "Die Unterschiede in der Versiegelung sind der Vorteil, der bei Tiny Houses am seltensten genannt wird. Ein Punkt- oder Schraubfundament versiegelt einen Bruchteil dessen, was eine Bodenplatte versiegelt, und lässt sich weitgehend rückstandsfrei zurückbauen. Ob das für Sie zählt, hängt vom Grundstück ab: Manche Gemeinden berechnen die Gebühr für Niederschlagswasser nach versiegelter Fläche, und bei Pachtverträgen ist der Rückbau oft vertraglich geregelt. Beides lohnt einen Blick in Satzung und Vertrag."
+          ]
+        },
+        {
+          "h2": "Schraubpfähle genauer: wonach Sie fragen sollten",
+          "p": [
+            "Weil Schraubpfähle bei Tiny Houses so beliebt sind, lohnt sich ein genauer Blick. Ein Schraubpfahl ist kein Zaunpfahlanker aus dem Baumarkt, sondern ein Gründungselement für eine bauliche Anlage. Für solche Produkte stellt das Deutsche Institut für Bautechnik in Berlin allgemeine bauaufsichtliche Zulassungen beziehungsweise Bauartgenehmigungen aus. Sie sind öffentlich und können als PDF auf der Website des DIBt nachgelesen werden. Zwei Beispiele sind unten verlinkt, eines für einen Schraubpfahl, eines für einen Spiralanker. Wir nennen sie, weil sie zeigen, worauf es ankommt, nicht als Empfehlung für ein bestimmtes Produkt.",
+            "Aus diesen Dokumenten lassen sich drei Fragen ableiten, die Sie jedem Anbieter stellen können. Erstens: Wie wird die Tragfähigkeit am konkreten Ort nachgewiesen? In beiden Beispielen verlangt die Genehmigung, dass der Widerstand gegen Herausziehen beziehungsweise Eindrücken durch Probebelastungen vor Ort ermittelt wird. Eine Tabelle im Prospekt ersetzt das nicht. Zweitens: Wie wird beim Eindrehen kontrolliert? Die Genehmigung für den Schraubpfahl legt ein höchstes zulässiges Eindrehmoment je Baugröße fest, das nicht überschritten werden darf. Ein seriöser Betrieb protokolliert das Moment für jeden Pfahl.",
+            "Drittens: Wie lange hält der Korrosionsschutz in Ihrem Boden? Stahl im Erdreich rostet, wie schnell, hängt vom Boden ab. Die Schraubpfahl-Genehmigung macht den Korrosionsschutz von der geplanten Nutzungsdauer und der Bodenklasse abhängig, die Spiralanker-Genehmigung beschränkt den Einsatz auf Bauwerke mit einer geplanten Nutzungsdauer von bis zu 25 Jahren und auf bestimmte Bodenarten. Das ist keine Schwäche des Produkts, sondern eine ehrliche Grenze. Wer ein Haus für dreißig Jahre an einen Ort stellen will, sollte die Nutzungsdauer deshalb im Auftrag nennen und sich bestätigen lassen, dass Pfahl und Beschichtung dafür ausgelegt sind.",
+            "Fragen Sie schließlich nach der Zulassungs- oder Genehmigungsnummer des Systems, das gesetzt werden soll, und schauen Sie selbst nach, ob das Dokument gültig ist und den vorgesehenen Einsatz abdeckt. Das dauert zehn Minuten und schützt Sie vor einem Angebot, das billig ist, weil der Nachweis fehlt."
+          ]
+        },
+        {
+          "h2": "Frost: warum die Tiefe regional ist und die Leitungen mitzählen",
+          "p": [
+            "Wasser im Boden dehnt sich beim Gefrieren aus und kann ein Fundament anheben, das zu flach liegt. Im Frühjahr taut der Boden ungleichmäßig, und das Fundament setzt sich nicht dort zurück, wo es vorher war. Deshalb werden Fundamente in einer frostfreien Tiefe gegründet. Wie tief das ist, hängt von Klima, Höhenlage und Boden ab und wird nicht überall gleich angesetzt. Ein Grundstück an der Nordseeküste und eines im Bayerischen Wald brauchen nicht dieselbe Tiefe. Lassen Sie sich die angesetzte Gründungstiefe vom Planer oder Fachbetrieb nennen und schriftlich geben, statt einen Wert aus einem Forum zu übernehmen.",
+            "Bei Schraubpfählen ergibt sich die Tiefe aus der Pfahllänge und dem Boden, bei Punkt- und Streifenfundamenten aus dem Aushub. Bei einer Bodenplatte gibt es zwei Wege: eine Frostschürze, also einen umlaufenden Streifen, der in die frostfreie Tiefe reicht, oder eine Dämmung, die den Frost vom Boden unter der Platte fernhält. Welcher Weg gewählt wird, ist eine Planungsentscheidung, keine Geschmacksfrage.",
+            "Bei einem Tiny House zählt aber noch etwas anderes, und das ist in der Praxis oft das größere Problem: die Leitungen. Die Wasserleitung kommt aus dem Boden und tritt von unten in das Haus ein. Zwischen dem Punkt, an dem sie das Erdreich verlässt, und dem Punkt, an dem sie in der warmen Hülle verschwindet, liegt eine Strecke, die im Winter der Außenluft ausgesetzt ist. Die Hauszuleitung muss bis zum Eintritt frostfrei verlegt oder geschützt sein, und diese Stelle muss mit dem Aufstellplan übereinstimmen. Wenn der Fundamentbetrieb die Leerrohre an die falsche Stelle legt, wird am Ende eine Leitung im Freien verzogen, und genau diese Stelle friert im ersten kalten Januar ein."
+          ]
+        },
+        {
+          "h2": "Lasten von oben: Schnee und Wind gehören zur Gründung",
+          "p": [
+            "Wer an das Fundament denkt, denkt an das Gewicht des Hauses. Für die Bemessung zählt aber auch, was im Winter auf dem Dach liegt und was der Wind am Haus zieht. Schneelasten werden in Deutschland nach DIN EN 1991-1-3 mit dem nationalen Anhang ermittelt; die Norm ist bauaufsichtlich eingeführt. Das Land ist in Schneelastzonen eingeteilt, und die Last ergibt sich aus der Zone und der Geländehöhe des Grundstücks. Welche Zone für einen Landkreis gilt, ist in einer Zuordnung nach Verwaltungsgrenzen veröffentlicht, auf die auch die Merkblätter der Länder verweisen.",
+            "Ein Beispiel zeigt, dass das nicht abstrakt ist: Nach dem Merkblatt des Brandenburger Landesamts für Bauen und Verkehr gehört das gesamte Land Brandenburg zur Schneelastzone 2, und für einige Landkreise im norddeutschen Tiefland kommt ein zusätzlicher Lastfall für außergewöhnliche Schneefälle hinzu. In höheren Lagen im Süden sind die Werte deutlich größer. Für Wind gilt sinngemäß dasselbe nach DIN EN 1991-1-4 mit eigenen Windzonen, und auch hier spielen Lage und Umgebung eine Rolle: Ein Haus auf einer freien Kuppe wird anders belastet als eines zwischen Bäumen.",
+            "Für das Fundament heißt das zweierlei. Die Druckkräfte steigen, wenn Schnee auf dem Dach liegt, und die Gründung muss sie aufnehmen. Und der Wind erzeugt an einem leichten Haus Kräfte, die es abheben oder kippen wollen. Deshalb gehört zu jeder Gründung eines Tiny House eine Verankerung: Das Haus muss mit der Gründung so verbunden sein, dass es nicht verschoben oder angehoben werden kann. Wie, hängt vom System ab; wichtig ist, dass es geplant und nicht improvisiert wird.",
+            "Für die Auslegung der Einheit selbst gilt bei uns eine einfache Regel. Tragwerk, Dämmung, Verglasung und Verankerung werden gegen die Lastannahmen des Zielorts ausgelegt, und zwar für den einzelnen Standort mit Berechnung. Ohne diese Berechnung machen wir keine Aussage zur Eignung für alpine oder besonders schneereiche Lagen. Deshalb fragen wir nach dem Standort, bevor die Ausstattung festgelegt wird, und nicht danach."
+          ]
+        },
+        {
+          "h2": "Höhe, Luft und Zugang: was am Rand der Gründung passiert",
+          "p": [
+            "Die Gründung legt fest, wie hoch das Haus über dem Gelände steht, und diese Höhe hat Folgen, an die bei der Planung selten jemand denkt. Ist der Abstand zwischen Gelände und Unterkante zu gering, fehlt die Luft, die unter dem Haus zirkulieren muss, damit Feuchtigkeit abtrocknen kann. Spritzwasser vom Boden erreicht bei jedem Regen die unteren Bretter der Fassade. Wir haben in einem eigenen Beitrag beschrieben, warum Fassaden immer unten zuerst leiden; die Gründung entscheidet, wie stark.",
+            "Ist der Abstand groß, ändert sich anderes. Der Eingang braucht dann mehrere Stufen oder eine Rampe, der Raum unter dem Haus wird zum Unterschlupf für Tiere und zum Lager für Laub, und die Leitungen unter dem Haus sind länger der Kälte ausgesetzt. Eine Sockelverkleidung kann das schließen, muss aber hinterlüftet bleiben, damit sich unter dem Haus keine feuchte Kammer bildet. Wer das Haus später einmal umsetzen will, sollte die Verkleidung so planen, dass sie ohne Zerstörung abgenommen werden kann.",
+            "Schließlich die Ebenheit. Ein Tiny House ist ein langes, schmales Gebäude. Wenn die Fundamentpunkte nicht auf einer Höhe liegen, verwindet sich der Rahmen, und das zeigt sich an Türen und Fenstern, nicht am Boden. Kleine Höhenunterschiede lassen sich bei der Aufstellung ausgleichen, große nicht. Deshalb gehört zur Abnahme der Gründung ein Höhenprotokoll aller Auflagerpunkte, bevor das Haus kommt, nicht erst, wenn es steht."
+          ]
+        },
+        {
+          "h2": "Genehmigung und Verantwortung: was Sie nach dem Liefertag behalten",
+          "p": [
+            "In einem Bauantrag für ein Tiny House werden üblicherweise Angaben zur Konstruktion und zum geplanten Fundament verlangt, dazu die Nachweise, die die Bauordnung des jeweiligen Landes fordert. Ob für Ihr Vorhaben ein Standsicherheitsnachweis vorgelegt oder geprüft werden muss, regelt das Land, und es hängt von Größe, Nutzung und Verfahren ab. Fragen Sie das bei der Bauaufsicht schriftlich, zusammen mit den übrigen Fragen zur Zulässigkeit. Wie Sie diese Anfrage aufbauen, steht in unserem Leitfaden zur Genehmigung in Deutschland.",
+            "Mit dem Liefertag endet die Verantwortung nicht. Das bayerische Bauministerium formuliert es deutlich: Standsicherheit muss während der gesamten Lebensdauer einer baulichen Anlage gewährleistet sein, und die Verantwortung dafür liegt beim Eigentümer beziehungsweise beim Verfügungsberechtigten. Das betrifft auch Dinge, die Sie selbst beobachten können. Das Merkblatt des Ministeriums zum Schnee auf Dächern rät Eigentümern, ein Dach spätestens dann zu räumen, wenn die zulässige Schneelast erreicht ist, und nach einem schneereichen Winter den Zustand des Tragwerks von einem Fachmann prüfen zu lassen.",
+            "Für ein Tiny House übersetzt sich das in eine kurze Routine. Einmal im Jahr, am besten im Frühjahr, schauen Sie um das Haus herum: Steht es noch gerade, sind Verankerungen fest, hat sich ein Punkt gesetzt, liegt Erde oder Laub an der Fassade, steht Wasser unter dem Haus? Wenn Türen plötzlich klemmen, ist das ein Hinweis, der sich lohnt, ernst zu nehmen. Was Sie an Türen und Fenstern selbst nachstellen können und wann die Ursache tiefer liegt, beschreibt ein weiterer Beitrag dieser Reihe.",
+            "Bewahren Sie die Unterlagen der Gründung zusammen mit denen des Hauses auf: Aufstellplan, Bericht der Sondierung, Bemessung oder Nachweis, Protokolle der Pfähle mit Eindrehmoment, Höhenprotokoll, Zulassungsnummer des Systems. Wenn Sie das Haus später verkaufen, umsetzen oder versichern, sind das die Dokumente, nach denen gefragt wird."
+          ]
+        },
+        {
+          "h2": "Die Reihenfolge, die am Liefertag Ärger spart",
+          "p": [
+            "Am Ende ist die Gründung vor allem eine Frage der Reihenfolge. Zuerst steht der Standort fest und wird der Bauaufsicht schriftlich beschrieben. Dann wird das Modell gewählt und der Aufstellplan mit Auflager- und Anschlusspunkten abgestimmt. Mit diesem Plan und dem Ergebnis der Sondierung holt der Fundamentbetrieb sein Angebot ein und plant die Gründung. Die Gründung wird hergestellt, eingemessen und protokolliert, und die Leerrohre für die Anschlüsse liegen an den Stellen, die der Plan zeigt.",
+            "Erst dann wird der Transport freigegeben. Am Entladetag braucht es eine ansprechbare Person auf dem Grundstück, die fertige Gründung, freie Zufahrt und Kranstellfläche und eine Entscheidung, wo das Haus genau steht, auf zehn Zentimeter. Wie das Absetzen selbst abläuft und wann ein Kran nötig ist, steht im Beitrag über Kran und Rangieren. Wer diese Reihenfolge einhält, erlebt einen langen, aber ruhigen Tag. Wer sie umdreht, bezahlt Wartezeit für Fahrzeug und Kran und baut die Gründung im schlimmsten Fall ein zweites Mal."
+          ]
+        }
+      ],
+      "checklist": {
+        "h2": "Checkliste für die Gründung",
+        "items": [
+          "Baugrund untersuchen lassen, an den späteren Lastpunkten, bevor das Fundament angeboten wird.",
+          "Aufstellplan mit Auflager- und Anschlusspunkten vom Hersteller anfordern und an den Fundamentbetrieb weitergeben.",
+          "Gründungsart mit dem Planer nach Boden, Standzeit und Rückbauwunsch wählen, nicht nach dem niedrigsten Preis.",
+          "Bei Schraubpfählen: Zulassungs- oder Genehmigungsnummer, Probebelastung vor Ort und Protokoll des Eindrehmoments verlangen.",
+          "Geplante Nutzungsdauer im Auftrag nennen und Korrosionsschutz dafür bestätigen lassen.",
+          "Frostfreie Gründungstiefe und frostsicheren Leitungseintritt schriftlich festhalten.",
+          "Schneelastzone, Geländehöhe und Windlage des Grundstücks klären und an Hersteller und Planer geben.",
+          "Verankerung gegen Abheben und Verschieben planen lassen.",
+          "Höhenprotokoll aller Auflagerpunkte vor der Freigabe des Transports.",
+          "Alle Unterlagen der Gründung mit denen des Hauses aufbewahren."
+        ]
+      },
+      "faq": [
+        ["Kann ein Tiny House auf Fahrgestell einfach auf Rasen oder Kies stehen?", "Für kurze Zeit ja, für dauerhaftes Wohnen oder Vermieten nicht. Reifen und Stützen geben nach, das Haus setzt sich ungleich, und Türen und Fenster beginnen zu klemmen. Dazu verlangt das Baurecht, dass eine bauliche Anlage standsicher ist, auch gegen Wind."],
+        ["Was ist günstiger, Schraubpfähle oder Punktfundamente?", "Das hängt vom Boden ab. Auf tragfähigem Sand sind Schraubpfähle schnell gesetzt und oft günstiger. In weichem oder aufgefülltem Boden müssen sie sehr tief reichen und werden dann teurer als ein Fundament aus Beton. Eine Sondierung vor dem Angebot klärt das."],
+        ["Ist das Fundament im Preis von MODUNERA enthalten?", "Nein. Der Preis ab Werk und die Lieferung bis zum vereinbarten Übergabepunkt enthalten kein Fundament, keinen Kran und keine Anschlüsse. Wir liefern den Aufstellplan mit Auflager- und Anschlusspunkten, auf dessen Grundlage ein Betrieb vor Ort die Gründung plant und herstellt."],
+        ["Wie tief muss ein Fundament für ein Tiny House sein?", "So tief, dass es frostfrei gegründet ist und auf tragfähigem Boden steht. Beides ist regional verschieden und hängt vom Grundstück ab. Die Tiefe legt der Planer oder Fachbetrieb fest; lassen Sie sie sich schriftlich nennen."],
+        ["Brauche ich eine Bodenplatte?", "Für ein Tiny House auf Fahrgestell meist nicht, weil es seine Lasten an wenigen Punkten abgibt. Eine Platte versiegelt mehr Fläche und ist kaum rückbaubar. Sie kann richtig sein, wenn der Boden es verlangt oder weitere Bauteile auf derselben Fläche entstehen."],
+        ["Kann ich das Fundament später für ein anderes Haus wiederverwenden?", "Nur wenn die Auflagerpunkte des neuen Hauses zu den vorhandenen passen und die Lasten vergleichbar sind. Das ist selten der Fall. Schraubpfähle lassen sich dagegen herausdrehen und an anderer Stelle neu setzen, wenn ihr Zustand und der Boden es zulassen."]
+      ],
+      "related": [
+        ["blog/tiny-house-genehmigung-deutschland/", "Tiny House Genehmigung in Deutschland"],
+        ["blog/tiny-house-stellplatz-leitfaden/", "Der Stellplatz für ein Tiny House"],
+        ["blog/praxis/kran-oder-rangieren/", "Kran oder Rangieren: wie eine Einheit auf den Stellplatz kommt"],
+        ["produktion-faq/", "Fragen zu Produktion, Qualität und Lieferung"]
+      ],
+      "sources": [
+        ["Art. 10 Bayerische Bauordnung (BayBO): Standsicherheit, gesetze-bayern.de", "https://www.gesetze-bayern.de/Content/Pdf/BayBO-10?all=False"],
+        ["Bayerisches Staatsministerium für Wohnen, Bau und Verkehr: Standsicherheit", "https://stmb.bayern.de/buw/baurechtundtechnik/bautechnik/standsicherheit/index.php"],
+        ["Merkblatt „Der nächste Winter kommt bestimmt: Schnee auf Dächern“, Bayerisches Bauministerium", "https://mobilitaet.bayern.de/assets/stmi/buw/baurechtundtechnik/iib8_merkblatt_der_naechste_winter_kommt_bestimmt_201211.pdf"],
+        ["Landesamt für Bauen und Verkehr Brandenburg: Standsicherheit von Gebäuden bei Schneelasten (Fassung 08.09.2021)", "https://lbv.brandenburg.de/sixcms/media.php/9/bautechnik_Merkblatt_Schneelast.pdf"],
+        ["DIBt, Allgemeine Bauartgenehmigung Z-34.15-253: Schraubpfahl als Gründungselement für bauliche Anlagen", "https://www.dibt.de/pdf_storage/2023/Z-34.15-253(1.34.15-9!21).pdf"],
+        ["DIBt, Zulassung Z-34.15-254: Spiralanker als Gründungselement für bauliche Anlagen", "https://www.dibt.de/pdf_storage/2025/Z-34.15-254(1.34.15-15!19).pdf"]
+      ]
+    }
+  ]
+}
