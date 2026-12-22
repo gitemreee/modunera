@@ -36,7 +36,9 @@
     "change available.",
     "",
     "Only the listed middles are dropped, and only when the title has exactly three",
-    "parts. A middle segment that says something specific is left alone."
+    "parts. A middle segment that says something specific is left alone.",
+    "",
+    "2026-12-22, Dutch permit query split between two pages (task #56). Search Console, 28 days: \"tiny house vergunning\" 113 impressions, drawn by /nl/blog/vergunning-en-recht/ (62, position 51.8) and /nl/landen/nederland/ (50, position 83.5). The guide owns the query: its title was the category label \"Vergunning en recht: Tiny House\" and its description the intro cut mid-word with an ellipsis. Title and description now lead with \"Tiny house vergunning\" and name only what the guide's own sections say: the plot decides, not the house; bestemmingsplan, wheels give no exemption, temporary living, connections. The country page title drops \"vergunning\" for \"levering\", which its description and FAQ already cover, and its description is unchanged. The country page now links to the guide with the query as anchor (data/region-anchor.json). No price, no legal claim beyond the guide's text; the H1 stays the editorial sentence."
   ],
   "reviewed_at": "2026-08-19",
   "keyword_required": "tiny\\s*-?\\s*house",
@@ -190,7 +192,7 @@
       "description": "Tiny House in Rietberg kaufen: acht Modelle MD 1–MD 8, Preis im Konfigurator, Lieferung nach Rietberg, Gütersloh und ganz NRW, Anfrage direkt auf der Seite."
     },
     "/nl/landen/nederland/": {
-      "title": "Tiny House Nederland: kopen en vergunning | MODUNERA",
+      "title": "Tiny House Nederland: kopen en levering | MODUNERA",
       "description": "Tiny house kopen in Nederland: acht modellen MD 1–MD 8, levering naar Nederland, vergunning via het Omgevingsloket en het omgevingsplan van de gemeente."
     },
     "/da/ydelser/specialfremstillede-moebler/": {
@@ -216,6 +218,10 @@
     "/nl/blog/indeling-en-interieur/": {
       "title": "Tiny house indeling: berging, werkplek en licht | MODUNERA",
       "description": "Tiny house indeling: zes tot acht kubieke meter berging voor twee, een eigen plek per bewoner, een vaste werkplek, licht van twee kanten en de keuken."
+    },
+    "/nl/blog/vergunning-en-recht/": {
+      "title": "Tiny house vergunning in Nederland | MODUNERA",
+      "description": "Tiny house vergunning in Nederland: niet het huis maar het perceel beslist. Bestemmingsplan, wielen zonder vrijstelling, tijdelijk wonen en aansluitingen."
     }
   }
 }

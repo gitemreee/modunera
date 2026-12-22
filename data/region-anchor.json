@@ -555,6 +555,40 @@
           "label": "Preise je Zielland"
         }
       ]
+    },
+    {
+      "page": "nl/landen/nederland/index.html",
+      "region": "nl-vergunning-link",
+      "before": "Vragen per land",
+      "evidence": {
+        "source": "Search Console, 28 days to 2026-12-21",
+        "queries": [
+          {
+            "q": "tiny house vergunning",
+            "impressions_total": 113,
+            "pages": [
+              {
+                "page": "/nl/blog/vergunning-en-recht/",
+                "impressions": 62,
+                "position": 51.8
+              },
+              {
+                "page": "/nl/landen/nederland/",
+                "impressions": 50,
+                "position": 83.5
+              }
+            ]
+          }
+        ],
+        "note": "The country page only reached the permit guide through the navigation menu. It hands the query to the guide with a plain link block. SEO Intelligence Cloud task, GitHub issue #56."
+      },
+      "lead": "Of een tiny house in Nederland mag staan, beslist niet het huis maar het perceel. Bestemmingsplan, wielen, tijdelijk wonen en aansluitingen staan uitgewerkt in de gids:",
+      "links": [
+        {
+          "href": "/nl/blog/vergunning-en-recht/",
+          "label": "Tiny house vergunning in Nederland"
+        }
+      ]
     }
   ]
 }
