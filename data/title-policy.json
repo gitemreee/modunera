@@ -162,7 +162,9 @@
     "",
     "2026-12-14, practice post on the power connection (task #40). Search Console, 28 days: 125 impressions, 1 click, CTR 0.8 %, position 6.8. The title was the story headline (\"Der Stromanschluss: was 16 Ampere im Alltag wirklich bedeuten\") without the product word or the slug's second subject, and the description was the post teaser cut mid-word with an ellipsis. Title and description now lead with \"Tiny House Stromanschluss\" and name only what the post's own sections cover: 16 ampere, single or three phase, load management, electric heating, grid-tied photovoltaics. The H1 stays the story headline. No figure beyond the 16 A the post is built on, and no claim about MODUNERA equipment.",
     "",
-    "2026-12-14, Dutch layout guide (task #39). Search Console, 28 days: the query \"tiny house indeling\" 26 impressions, 0 clicks, position 15.4, and the page that draws it is /nl/blog/indeling-en-interieur/ (28 impressions, position 15.1), not the model overview the task named. The title was the category label \"Indeling en interieur: Tiny House\" and the description was the intro cut mid-word with an ellipsis. Title and description now lead with \"Tiny house indeling\" and name only what the page's own sections cover: six to eight cubic metres of storage for two, a place of one's own per resident, a fixed workspace, light from two sides and the kitchen. No price, no model claim; the H1 stays the editorial sentence. No H2 was added to /nl/modellen/: that page does not rank for the query, and a layout heading there would bid against the guide that does."
+    "2026-12-14, Dutch layout guide (task #39). Search Console, 28 days: the query \"tiny house indeling\" 26 impressions, 0 clicks, position 15.4, and the page that draws it is /nl/blog/indeling-en-interieur/ (28 impressions, position 15.1), not the model overview the task named. The title was the category label \"Indeling en interieur: Tiny House\" and the description was the intro cut mid-word with an ellipsis. Title and description now lead with \"Tiny house indeling\" and name only what the page's own sections cover: six to eight cubic metres of storage for two, a place of one's own per resident, a fixed workspace, light from two sides and the kitchen. No price, no model claim; the H1 stays the editorial sentence. No H2 was added to /nl/modellen/: that page does not rank for the query, and a layout heading there would bid against the guide that does.",
+    "",
+    "2026-12-22, low CTR on the caravan comparison (task #59). Search Console, 28 days: /blog/tiny-house-vs-wohnwagen-leitfaden/ 53 impressions, 0 clicks, position 10.2. The title said \"der Leitfaden\", which tells a searcher comparing two things nothing; the description repeated the planning formula of every guide. Title now names the comparison as the slug does (\"vs.\") and counts the page's own five difference sections; the description lists those five in the page's words: build and service life (winter vs season), mobility, building law once it stands, depreciation, 12 V vs 230 V. No price, no new claim; H1 and body unchanged."
   ],
   "page_overrides": {
     "/blog/tiny-house-genehmigung-deutschland/": {
@@ -222,6 +224,10 @@
     "/nl/blog/vergunning-en-recht/": {
       "title": "Tiny house vergunning in Nederland | MODUNERA",
       "description": "Tiny house vergunning in Nederland: niet het huis maar het perceel beslist. Bestemmingsplan, wielen zonder vrijstelling, tijdelijk wonen en aansluitingen."
+    },
+    "/blog/tiny-house-vs-wohnwagen-leitfaden/": {
+      "title": "Tiny House vs. Wohnwagen: 5 Unterschiede | MODUNERA",
+      "description": "Tiny House oder Wohnwagen? Fünf Unterschiede: Dämmung für Winter oder Saison, Mobilität, Baurecht beim dauerhaften Stehen, Wertverlust und 12 V gegen 230 V."
     }
   }
 }
