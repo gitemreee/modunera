@@ -166,7 +166,9 @@
     "",
     "2026-12-22, \"modulare wohnsiedlungen\" at position 11 (task #57). Search Console, 28 days: 23 impressions, 0 clicks, position 11.1. The matching page is the planning study /konzepte/modulare-wohnsiedlung/: its title began \"Konzept:\" and its description was the brief cut mid-sentence with an ellipsis. Title now leads with the query, description names the study's own figures and keeps \"nicht gebaut\". In data/b2b-de.json the H1 says \"Wohnsiedlung\" instead of \"Siedlung\", and /loesungen/modulares-wohnen/ links its 80-unit configuration row to the study (concept_link). No price, no new B2B claim, no new page.",
     "",
-    "2026-12-22, low CTR on the caravan comparison (task #59). Search Console, 28 days: /blog/tiny-house-vs-wohnwagen-leitfaden/ 53 impressions, 0 clicks, position 10.2. The title said \"der Leitfaden\", which tells a searcher comparing two things nothing; the description repeated the planning formula of every guide. Title now names the comparison as the slug does (\"vs.\") and counts the page's own five difference sections; the description lists those five in the page's words: build and service life (winter vs season), mobility, building law once it stands, depreciation, 12 V vs 230 V. No price, no new claim; H1 and body unchanged."
+    "2026-12-22, low CTR on the caravan comparison (task #59). Search Console, 28 days: /blog/tiny-house-vs-wohnwagen-leitfaden/ 53 impressions, 0 clicks, position 10.2. The title said \"der Leitfaden\", which tells a searcher comparing two things nothing; the description repeated the planning formula of every guide. Title now names the comparison as the slug does (\"vs.\") and counts the page's own five difference sections; the description lists those five in the page's words: build and service life (winter vs season), mobility, building law once it stands, depreciation, 12 V vs 230 V. No price, no new claim; H1 and body unchanged.",
+    "",
+    "2026-12-23, low CTR on the English Denmark country page (task #64). Search Console, 28 days: /en/countries/denmark/ 51 impressions, 0 clicks, position 13.6. No query list came with the task. The title was the bare \"Tiny houses in Denmark\" and the description was a list of site sections (\"regional pages, permit guidance\"). Title now says what a buyer gets (models and delivery); the description names only what the page itself says: production in Türkiye, eight models MD 1–MD 8, low-loader or a combined ferry/Ro-Ro route, permit checked with the kommune first. The suggested \"TÜV-certified\" and \"built in Europe\" were left out: no certificate is on file and the houses are built in Türkiye. No price is written here, the same decision as the German Denmark page (task #14)."
   ],
   "page_overrides": {
     "/blog/tiny-house-genehmigung-deutschland/": {
@@ -234,6 +236,10 @@
     "/blog/tiny-house-vs-wohnwagen-leitfaden/": {
       "title": "Tiny House vs. Wohnwagen: 5 Unterschiede | MODUNERA",
       "description": "Tiny House oder Wohnwagen? Fünf Unterschiede: Dämmung für Winter oder Saison, Mobilität, Baurecht beim dauerhaften Stehen, Wertverlust und 12 V gegen 230 V."
+    },
+    "/en/countries/denmark/": {
+      "title": "Tiny houses in Denmark: models and delivery | MODUNERA",
+      "description": "Tiny houses for Denmark, built in Türkiye: eight models MD 1–MD 8, delivery by low-loader or a ferry route, and the permit checked first with the kommune."
     }
   }
 }
