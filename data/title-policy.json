@@ -168,7 +168,9 @@
     "",
     "2026-12-22, low CTR on the caravan comparison (task #59). Search Console, 28 days: /blog/tiny-house-vs-wohnwagen-leitfaden/ 53 impressions, 0 clicks, position 10.2. The title said \"der Leitfaden\", which tells a searcher comparing two things nothing; the description repeated the planning formula of every guide. Title now names the comparison as the slug does (\"vs.\") and counts the page's own five difference sections; the description lists those five in the page's words: build and service life (winter vs season), mobility, building law once it stands, depreciation, 12 V vs 230 V. No price, no new claim; H1 and body unchanged.",
     "",
-    "2026-12-23, low CTR on the English Denmark country page (task #64). Search Console, 28 days: /en/countries/denmark/ 51 impressions, 0 clicks, position 13.6. No query list came with the task. The title was the bare \"Tiny houses in Denmark\" and the description was a list of site sections (\"regional pages, permit guidance\"). Title now says what a buyer gets (models and delivery); the description names only what the page itself says: production in Türkiye, eight models MD 1–MD 8, low-loader or a combined ferry/Ro-Ro route, permit checked with the kommune first. The suggested \"TÜV-certified\" and \"built in Europe\" were left out: no certificate is on file and the houses are built in Türkiye. No price is written here, the same decision as the German Denmark page (task #14)."
+    "2026-12-23, low CTR on the English Denmark country page (task #64). Search Console, 28 days: /en/countries/denmark/ 51 impressions, 0 clicks, position 13.6. No query list came with the task. The title was the bare \"Tiny houses in Denmark\" and the description was a list of site sections (\"regional pages, permit guidance\"). Title now says what a buyer gets (models and delivery); the description names only what the page itself says: production in Türkiye, eight models MD 1–MD 8, low-loader or a combined ferry/Ro-Ro route, permit checked with the kommune first. The suggested \"TÜV-certified\" and \"built in Europe\" were left out: no certificate is on file and the houses are built in Türkiye. No price is written here, the same decision as the German Denmark page (task #14).",
+    "",
+    "2026-12-24, low CTR on the German wastewater guide (task #66). Search Console, 28 days: /blog/tiny-house-abwasser-leitfaden/ 123 impressions, 1 click, CTR 0.8 %, position 9.4; the measured queries are \"abwasser tiny house\" and \"tiny house abwasser\". The title began \"Abwasser beim Tiny House: der Leitfaden\", which puts the query in reverse order and promises nothing specific. Title now leads with the query and asks the page's first decision (sewer or small treatment plant); the description names only the page's own sections: sewer connection or small treatment plant, holding tank, compost toilet and grey water, operator duties, five mistakes. The suggested price link (\"ab 42.900 €\", \"winterfeste Modulhäuser\") and the Swiss angle were left out: a price is not written into an override, and the page is a German-market guide. H1 and body unchanged."
   ],
   "page_overrides": {
     "/blog/tiny-house-genehmigung-deutschland/": {
@@ -240,6 +242,10 @@
     "/en/countries/denmark/": {
       "title": "Tiny houses in Denmark: models and delivery | MODUNERA",
       "description": "Tiny houses for Denmark, built in Türkiye: eight models MD 1–MD 8, delivery by low-loader or a ferry route, and the permit checked first with the kommune."
+    },
+    "/blog/tiny-house-abwasser-leitfaden/": {
+      "title": "Tiny House Abwasser: Kanal oder Kläranlage? | MODUNERA",
+      "description": "Tiny House Abwasser: Kanalanschluss oder Kleinkläranlage, Sammelbehälter, Komposttoilette und Grauwasser, Betreiberpflichten und fünf häufige Fehler vorab."
     }
   }
 }
