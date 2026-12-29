@@ -1,0 +1,158 @@
+{
+  "_comment": [
+    "Sixth queue, one post per week since 2026-12-10.",
+    "",
+    "2026-12-29: who plans a tiny house for the German building application.",
+    "Measured demand: 'tiny house planen lassen' is the German query with the most",
+    "impressions in data/gsc/Sorgular.csv (59, position 57.9) and no page owns it;",
+    "the Bauantrag guide mentions the bauvorlageberechtigte Person in one sentence.",
+    "Legal statements come from the Musterbauordnung (Fassung 2002, zuletzt",
+    "geaendert 25.09.2020, bauministerkonferenz.de), Art. 61 BayBO (Stand 23.4.2026)",
+    "and par. 67 BauO NRW 2018, plus the BMWE page and the Bundesingenieurkammer FAQ",
+    "on HOAI 2021. What MODUNERA supplies for the application is taken word for word",
+    "in substance from data/production-faq.json (g2, g3, g5). No fee figure, no",
+    "drawing set and no structural statement for any model is given."
+  ],
+  "posts": [
+    {
+      "slug": "tiny-house-planen-lassen-wer-macht-was",
+      "publish_on": "2026-12-29",
+      "category": "kauf",
+      "title": "Tiny House planen lassen: wer zeichnet, wer rechnet, wer unterschreibt",
+      "description": "Ein Tiny House aus der Fabrik braucht in Deutschland trotzdem einen Entwurfsverfasser. Wer bauvorlageberechtigt ist, wann Meister reichen, wer die Statik erstellt, was der Hersteller liefert und wie das Honorar seit der HOAI 2021 vereinbart wird.",
+      "image": "production-cladding",
+      "imageAlt": "Tiny House in der Fertigung mit montierter Holzfassade und eingesetzten Fenstern auf dem Fahrgestell",
+      "lead": "Wer ein fertig produziertes Tiny House kauft, kauft keinen Bauantrag mit. Für ein Haus, das genehmigt werden muss, verlangen die Landesbauordnungen nach dem Vorbild von § 65 der Musterbauordnung, dass die Bauvorlagen von einem bauvorlageberechtigten Entwurfsverfasser erstellt werden. Das sind in der Regel Architektinnen, Architekten und eingetragene Bauingenieure; einige Länder lassen für kleine Wohngebäude auch Meister des Maurer-, Betonbauer- oder Zimmererhandwerks zu, Bayern zusätzlich staatlich geprüfte Techniker. Daneben braucht das Haus einen Standsicherheitsnachweis von einem Tragwerksplaner, der für einen freistehenden Wohnbau der Gebäudeklassen 1 und 2 nach dem Muster nicht zusätzlich geprüft werden muss. Der Hersteller liefert die Unterlagen zum Haus, der Planer vor Ort die Unterlagen zum Grundstück und die Unterschrift. Das Honorar ist seit 2021 frei verhandelbar, muss aber in Textform vereinbart werden.",
+      "sections": [
+        {
+          "h2": "Warum ein Haus aus der Fabrik trotzdem geplant werden muss",
+          "p": [
+            "Die Suche nach „Tiny House planen lassen“ beginnt meist mit einem Missverständnis. Wer ein Haus in einer Fabrik bestellt, geht davon aus, dass die Planung damit erledigt ist: Das Haus hat einen Grundriss, eine Zeichnung, eine Ausstattungsliste und einen Preis. Für die Fertigung stimmt das auch. Für die Behörde fehlt aber fast alles, worauf es ihr ankommt, denn die Bauaufsicht genehmigt kein Produkt, sondern ein Vorhaben auf einem bestimmten Grundstück.",
+            "Ein Bauantrag beschreibt deshalb nicht nur das Haus, sondern auch, wo es steht, wie weit es von den Grenzen entfernt ist, wie es erschlossen wird, wohin Regenwasser und Abwasser gehen, wie es gegründet wird und ob es dort sicher steht. Diese Fragen kann kein Hersteller in Sakarya, Bayern oder Polen beantworten, ohne das Grundstück zu kennen. Sie gehören in die Hand einer Person, die nach deutschem Landesrecht Bauvorlagen erstellen darf und dafür haftet.",
+            "Planen lassen heißt beim Tiny House also nicht, das Haus noch einmal zu entwerfen. Es heißt, das gelieferte Haus in einen genehmigungsfähigen Antrag für einen konkreten Standort zu übersetzen. Der Umfang dieser Arbeit ist kleiner als bei einem Einfamilienhaus, aber er ist nicht null, und wer ihn im Budget vergisst, steht nach der Bestellung mit einem fertigen Haus und ohne Antrag da."
+          ]
+        },
+        {
+          "h2": "Der Entwurfsverfasser: was das Gesetz von ihm verlangt",
+          "p": [
+            "Die Musterbauordnung, an der sich die sechzehn Landesbauordnungen orientieren, kennt für jedes Bauvorhaben mehrere Beteiligte: Bauherr, Entwurfsverfasser, Unternehmer und Bauleiter. Der Entwurfsverfasser ist die Person, die den Entwurf und die Bauvorlagen verantwortet. § 54 Absatz 1 MBO sagt, er müsse nach Sachkunde und Erfahrung zur Vorbereitung des jeweiligen Bauvorhabens geeignet sein und sei für die Vollständigkeit und Brauchbarkeit seines Entwurfs verantwortlich.",
+            "Wichtig für ein Tiny House ist Absatz 2 derselben Vorschrift. Fehlt dem Entwurfsverfasser auf einzelnen Fachgebieten die Sachkunde, sind geeignete Fachplaner heranzuziehen. Diese sind für ihre eigenen Unterlagen verantwortlich, der Entwurfsverfasser bleibt aber für das ordnungsgemäße Ineinandergreifen aller Fachplanungen verantwortlich. Übertragen auf ein Haus aus der Fabrik heißt das: Der Hersteller kann als Lieferant von Fachunterlagen auftreten, etwa zum Wandaufbau oder zur Haustechnik, aber die Person, die den Antrag stellt, muss diese Unterlagen prüfen und mit dem Grundstück zusammenführen.",
+            "Daraus folgt eine praktische Regel für das erste Gespräch mit einem Planer. Fragen Sie nicht nur, ob er den Antrag einreicht, sondern ob er die Unterlagen des Herstellers übernimmt und dafür einsteht. Ein Planer, der das Haus nur als Kasten im Lageplan einzeichnet und alles andere dem Hersteller zuschreibt, erfüllt die Rolle nicht, die das Gesetz von ihm erwartet. Seriöse Planer sagen an dieser Stelle offen, welche Herstellerunterlagen sie brauchen, bevor sie zusagen."
+          ]
+        },
+        {
+          "h2": "Wer bauvorlageberechtigt ist, und wann es Ausnahmen gibt",
+          "p": [
+            "Nach § 65 Absatz 1 MBO müssen Bauvorlagen für die nicht verfahrensfreie Errichtung und Änderung von Gebäuden von einem bauvorlageberechtigten Entwurfsverfasser erstellt sein. Bauvorlageberechtigt ist nach Absatz 2, wer die Berufsbezeichnung Architekt führen darf oder in die Liste der Bauvorlageberechtigten bei der Ingenieurkammer eingetragen ist; dazu kommen Innenarchitekten für ihre eigenen Aufgaben und Bedienstete öffentlicher Stellen für ihre dienstliche Tätigkeit. Ausgenommen sind nach Absatz 1 Satz 2 Bauvorlagen, die üblicherweise von Fachkräften anderer Ausbildung verfasst werden, und geringfügige oder technisch einfache Bauvorhaben.",
+            "Die Länder haben diese Ausnahmen unterschiedlich ausgefüllt, und genau hier entscheidet sich, wen Sie für ein kleines Haus beauftragen können. In Bayern sind nach Art. 61 Absatz 3 BayBO auch staatlich geprüfte Techniker der Fachrichtung Bautechnik sowie Handwerksmeister des Maurer- und Betonbauer- sowie des Zimmererfachs bauvorlageberechtigt, unter anderem für freistehende oder nur einseitig angebaute Wohngebäude der Gebäudeklassen 1 bis 3 mit nicht mehr als drei Wohnungen. Nordrhein-Westfalen lässt nach § 67 Absatz 4a BauO NRW Meister des Maurer-, Betonbauer- oder Zimmererhandwerks für die Gebäudeklassen 1 und 2 zu, aber nur, wenn sie in das Verzeichnis der eingeschränkt Bauvorlageberechtigten bei der Ingenieurkammer-Bau eingetragen sind, sich jährlich im öffentlichen Baurecht fortbilden und eine Berufshaftpflicht mit festgelegten Mindestsummen haben.",
+            "Ein Tiny House, das allein auf einem Grundstück steht, ist nach § 2 Absatz 3 MBO in aller Regel ein Gebäude der Gebäudeklasse 1: freistehend, höchstens sieben Meter hoch, nicht mehr als zwei Nutzungseinheiten mit zusammen höchstens 400 Quadratmetern. Damit fällt es in Ländern mit einer Handwerkerregel in den Bereich, für den auch ein Zimmerermeister unterschreiben darf. Ob das in Ihrem Land gilt und unter welchen Bedingungen, steht in der jeweiligen Landesbauordnung, meist im Paragrafen mit der Überschrift Bauvorlageberechtigung. Lesen Sie die aktuelle Fassung, nicht eine Zusammenfassung in einem Forum, denn die Regeln wurden in mehreren Ländern in den letzten Jahren geändert.",
+            "Eine zweite Ausnahme betrifft gar nicht die Person, sondern das Verfahren. Wo ein Vorhaben verfahrensfrei ist, verlangt die Bauordnung keine Bauvorlagen, also auch keinen bauvorlageberechtigten Verfasser. Bei einem bewohnten Tiny House ist das allerdings der seltene Fall: Die Musterbauordnung nennt als verfahrensfreie Gebäude etwa eingeschossige Gebäude bis zehn Quadratmeter Brutto-Grundfläche außerhalb des Außenbereichs, und ein Haus mit acht oder neun Metern Länge liegt deutlich darüber. Verfahrensfrei heißt außerdem nicht, dass die Vorschriften nicht gelten; es entfällt nur die Prüfung."
+          ]
+        },
+        {
+          "h2": "Der Standsicherheitsnachweis und wer ihn erstellt",
+          "p": [
+            "Die zweite Unterschrift, die ein Tiny House braucht, gehört zum Tragwerk. § 66 Absatz 1 MBO verlangt bautechnische Nachweise für Standsicherheit, Brand-, Schall- und Erschütterungsschutz. Wer als Architekt oder eingetragener Ingenieur bauvorlageberechtigt ist, darf diese Nachweise grundsätzlich auch selbst erstellen. Für Gebäude der Gebäudeklassen 1 bis 3 schränkt Absatz 2 das beim Standsicherheitsnachweis ein: Er muss von einer Person mit einem Studium in Architektur, Hochbau oder Bauingenieurwesen und mindestens drei Jahren Berufserfahrung in der Tragwerksplanung erstellt sein, die in einer Liste des Landes geführt wird.",
+            "Ob dieser Nachweis zusätzlich von der Behörde oder einem Prüfsachverständigen geprüft werden muss, regelt Absatz 3. Für Gebäude der Gebäudeklassen 4 und 5 ist das immer so, für die Klassen 1 bis 3 nur, wenn ein Kriterienkatalog des Landes es verlangt, und ausdrücklich nicht für Wohngebäude der Gebäudeklassen 1 und 2. Ein freistehendes Tiny House zum Wohnen braucht also nach dem Muster einen ordentlich erstellten Standsicherheitsnachweis, aber keinen Prüfingenieur. Bei einem Ferienhaus auf einem Campingplatz oder einer Einheit in einer Ferienanlage kann das anders aussehen, weil die Einordnung als Wohngebäude oder als Sonderbau dort nicht selbstverständlich ist.",
+            "Für ein Haus aus der Fabrik besteht der Nachweis aus zwei Teilen, die oft verwechselt werden. Der eine betrifft das Haus selbst: Rahmen, Decken, Dach und die Lasten, für die es gebaut ist. Der andere betrifft den Standort: Schneelast und Windlast am Grundstück, die Gründung, die Verankerung gegen Abheben und die Frage, worauf das Fahrgestell oder der Rahmen dauerhaft aufliegt. Der zweite Teil kann nur für den konkreten Ort gerechnet werden. MODUNERA sagt dazu in seinen Produktionsfragen klar, dass die Auslegung für Schnee, Wind und Klima für den einzelnen Standort mit Berechnung erfolgt und ohne diese Berechnung keine Aussage zur Eignung für alpine oder skandinavische Lasten gemacht wird.",
+            "Die Musterbauordnung kennt noch einen Weg, der bei Serienhäusern naheliegt: die Typenprüfung. Liegt für ein Bauvorhaben ein Standsicherheitsnachweis vor, den ein Prüfamt allgemein geprüft hat, entfällt nach § 66 Absatz 4 die Einzelprüfung. Fragen Sie jeden Hersteller, ob es eine solche Typenprüfung für Ihr Modell gibt. Gibt es sie nicht, ist das kein Mangel, sondern bei kleinen Herstellern der Normalfall; es bedeutet nur, dass der Tragwerksplaner das Haus anhand der Herstellerunterlagen selbst nachweist."
+          ]
+        },
+        {
+          "h2": "Was der Hersteller liefert und was vom Planer vor Ort kommt",
+          "p": [
+            "Die Grenze zwischen Hersteller und Planer ist der Punkt, an dem die meisten Projekte Zeit verlieren, weil beide Seiten annehmen, die andere kümmere sich darum. Bei MODUNERA ist sie in den veröffentlichten Produktionsfragen beschrieben. Für den Bauantrag liefert MODUNERA Maßzeichnungen, Ansichten, Grundriss, Aufbaubeschreibung, Angaben zur Haustechnik und die vorhandenen Nachweise zu Bauteilen. Was die Behörde darüber hinaus verlangt, nämlich Lageplan, Standsicherheitsnachweis am konkreten Standort und Entwässerungsplan, kommt vom örtlichen Planer und nicht vom Hersteller.",
+            "Dazu gehört eine zweite Grenze. MODUNERA prüft ein Grundstück aus Herstellersicht: Zufahrt, Kranstellung, Untergrund, Anschlusswege und ob das gewünschte Modell dort aufgestellt werden kann. Ob das Haus dort planungs- und bauordnungsrechtlich zulässig ist, prüft die zuständige Behörde. Das klingt nach einer Formalie, ist aber für die Aufgabenteilung entscheidend. Der Planer klärt die Zulässigkeit, der Hersteller die Machbarkeit, und keiner von beiden kann die Arbeit des anderen ersetzen.",
+            "Für Ihr Gespräch mit dem Planer bedeutet das: Bringen Sie die Herstellerunterlagen mit, bevor Sie über ein Honorar sprechen, denn erst damit kann er den Umfang einschätzen. Ein Planer, der zum Haus nur einen Prospekt erhält, muss vieles selbst erheben oder annehmen und wird entsprechend teurer oder vorsichtiger kalkulieren. Umgekehrt sollte der Planer früh sagen, welche Werte er vom Hersteller zusätzlich braucht, etwa Eigengewicht und Lastabtragung, Schichtaufbauten der Außenbauteile oder die Lage der Anschlüsse. Je früher diese Liste beim Hersteller ist, desto eher fließt sie in die Fertigung ein."
+          ]
+        },
+        {
+          "h2": "Die Unterlagen, die zusätzlich zum Haus entstehen",
+          "p": [
+            "Welche Bauvorlagen im Einzelnen einzureichen sind, regelt in jedem Land eine Bauvorlagenverordnung oder eine vergleichbare Vorschrift. Die Musterbauordnung sagt in § 68 Absatz 2 nur, dass mit dem Bauantrag alle Unterlagen einzureichen sind, die für die Beurteilung des Vorhabens erforderlich sind, und dass einzelne Bauvorlagen nachgereicht werden dürfen, wenn die Behörde es gestattet. Für ein Tiny House kommen typischerweise ein Lageplan, die Bauzeichnungen, eine Baubeschreibung, die Berechnung der Flächen und des umbauten Raums, der Standsicherheitsnachweis und Angaben zur Entwässerung zusammen.",
+            "Der Lageplan ist die Unterlage, die am stärksten vom Grundstück abhängt. Er zeigt, wo das Haus steht, welche Abstände es zu den Grenzen einhält, wo Zufahrt und Stellplatz liegen und wo die Leitungen ankommen. In manchen Ländern muss er auf der amtlichen Liegenschaftskarte beruhen oder von einer Vermessungsstelle erstellt werden; fragen Sie das Bauamt danach, bevor Sie einen Vermesser beauftragen oder darauf verzichten. Der Entwässerungsplan wird oft unterschätzt, weil er beim Tiny House auch die Frage beantworten muss, wohin das Abwasser geht, wenn kein Kanal in der Nähe liegt.",
+            "Dazu kommt der energetische Nachweis. Für ein kleines Gebäude mit höchstens 50 Quadratmetern Nutzfläche verlangt das Energierecht einen vereinfachten Nachweis über die Wärmedurchgangskoeffizienten der Außenbauteile; wie das genau aussieht, steht in unserem Praxisbeitrag zum Energiegesetz. Für den Planer heißt das nur: Er braucht die Schichtaufbauten und die berechneten U-Werte für genau die Konfiguration, die geliefert wird. MODUNERA nennt U-Werte nach seinen eigenen Angaben erst mit der Berechnung für die konkrete Konfiguration, nicht pauschal pro Modell, und diese Berechnung sollte vorliegen, bevor der Antrag geschrieben wird."
+          ]
+        },
+        {
+          "h2": "Was die Planung kostet und wie man das Honorar vereinbart",
+          "p": [
+            "Feste Preise für die Planung eines Tiny House gibt es nicht, und eine Zahl an dieser Stelle wäre unseriös. Was sich sagen lässt, ist, nach welchen Regeln das Honorar zustande kommt. Die Honorarordnung für Architekten und Ingenieure, kurz HOAI, war bis Ende 2020 verbindliches Preisrecht mit Mindest- und Höchstsätzen. Nach dem Urteil des Europäischen Gerichtshofs vom 4. Juli 2019 in der Rechtssache C-377/17 durften diese Sätze nicht verbindlich bleiben. Die geänderte HOAI gilt seit dem 1. Januar 2021 für alle Verträge, die seitdem geschlossen werden.",
+            "Seitdem ist das Honorar frei vereinbar. Die Honorartafeln der HOAI gibt es weiter, ihre Werte dienen nach Darstellung des Bundeswirtschaftsministeriums aber nur noch der Orientierung. Für eine wirksame Honorarvereinbarung genügt Textform, also auch eine E-Mail; mündliche Absprachen begründen nach der Darstellung der Bundesingenieurkammer weiterhin keine wirksame Vereinbarung. Fehlt eine Vereinbarung in Textform, gilt für die Grundleistungen der sogenannte Basishonorarsatz als vereinbart, der der Höhe nach dem früheren Mindestsatz entspricht.",
+            "Für ein Tiny House folgt daraus ein einfacher Rat. Lassen Sie sich vor Beginn ein schriftliches Angebot geben, das genau beschreibt, welche Leistungen enthalten sind: nur der Bauantrag, oder auch eine Bauvoranfrage, der Standsicherheitsnachweis, der Entwässerungsplan, die Abstimmung mit dem Hersteller und die Begleitung bis zur Genehmigung. Weil ein großer Teil des Hauses schon gezeichnet ist, sind Pauschalen für klar umrissene Leistungen verbreitet und sinnvoll. Halten Sie fest, wie Änderungen abgerechnet werden, falls die Behörde Nachforderungen stellt, denn genau diese Nachforderungen sind bei einem ungewohnten Gebäudetyp der wahrscheinlichste Grund für Mehrkosten."
+          ]
+        },
+        {
+          "h2": "Die richtige Reihenfolge: erst fragen, dann bestellen",
+          "p": [
+            "Planer und Hersteller arbeiten am besten, wenn der Planer vor der Bestellung beteiligt ist und nicht danach. Der Grund ist banal: Nach der Bestellung sind Lage der Fenster, Höhe des Hauses, Anschlusspunkte und Wandaufbau festgelegt, und jede Auflage der Behörde, die eines davon betrifft, wird zur Änderung in der Produktion. Vor der Bestellung kostet dieselbe Auflage eine Zeichnungsänderung. MODUNERA beschreibt diesen Unterschied in seinen Produktionsfragen an einem Fenster: vor dem Rahmen eine Zeichnungsänderung, danach ein Rückbau.",
+            "Eine sinnvolle Reihenfolge sieht so aus. Zuerst klären Sie mit dem Bauamt, ob auf dem Grundstück ein Wohngebäude dieser Größe überhaupt zulässig ist; dafür reicht oft ein Gespräch oder eine schriftliche Anfrage, bei Zweifeln ein Vorbescheid, wie ihn unser Leitfaden zum Bauantrag beschreibt. Dann suchen Sie den Entwurfsverfasser, geben ihm die Unterlagen des Herstellers für das gewünschte Modell und lassen sich sagen, was fehlt. Erst wenn diese Liste beantwortet ist, wird das Haus endgültig spezifiziert und bestellt.",
+            "Wer mehrere Einheiten auf einem Campingplatz oder in einer Ferienanlage aufstellen will, sollte diesen Ablauf noch strenger einhalten. Dort kommen häufig ein Bebauungsplan, Regeln für Sondergebiete, Brandschutzabstände zwischen den Einheiten und die Frage dazu, ob die Anlage als Ganzes neu beurteilt wird. Ein Planer, der solche Anlagen kennt, ist hier mehr wert als einer, der nur Einfamilienhäuser plant. Fragen Sie im ersten Gespräch ausdrücklich nach Erfahrung mit Ferienhausgebieten oder Campingplätzen in Ihrem Land."
+          ]
+        },
+        {
+          "h2": "So finden Sie die passende Person",
+          "p": [
+            "Architektinnen und Architekten sind in den Listen der jeweiligen Landesarchitektenkammer eingetragen, bauvorlageberechtigte Ingenieure in den Listen der Ingenieurkammer des Landes. Beide Kammern bieten in der Regel eine öffentliche Suche an. Wenn Ihr Land Handwerksmeister zulässt und diese wie in Nordrhein-Westfalen in einem eigenen Verzeichnis führt, lässt sich auch das bei der Kammer prüfen. Fragen Sie im Zweifel direkt nach der Eintragungsnummer und prüfen Sie sie selbst.",
+            "Für ein Tiny House ist die Nähe zum Standort meist wichtiger als ein großer Name. Ein Planer aus der Region kennt das Bauamt, die üblichen Nachforderungen und die örtlichen Schneelastzonen, und er kann das Grundstück ohne lange Anreise besichtigen. Sinnvoll ist auch die Frage, ob er die Tragwerksplanung selbst übernimmt oder mit einem Büro zusammenarbeitet. Beides ist üblich; wichtig ist nur, dass beide Namen und Leistungen im Angebot stehen.",
+            "Ein letzter Punkt betrifft die Sprache der Herstellerunterlagen. Ein deutscher Planer wird mit Zeichnungen in Metern und mit Materialangaben nach europäischen Normen gut arbeiten können, braucht aber Beschreibungen, die er lesen und prüfen kann. Klären Sie mit dem Hersteller früh, in welcher Sprache und in welchem Dateiformat die Unterlagen geliefert werden, damit der Planer sie direkt in seinen Antrag übernehmen kann und nichts doppelt gezeichnet wird."
+          ]
+        }
+      ],
+      "checklist": {
+        "h2": "Vor der Bestellung abhaken",
+        "items": [
+          "Beim Bauamt gefragt, ob auf dem Grundstück ein Wohngebäude dieser Größe zulässig ist, und die Antwort schriftlich",
+          "In der Landesbauordnung nachgelesen, wer im Land bauvorlageberechtigt ist und ob Meister oder Techniker für Gebäudeklasse 1 zugelassen sind",
+          "Entwurfsverfasser mit Kammer-Eintragung gefunden und die Eintragung selbst geprüft",
+          "Tragwerksplaner für den Standsicherheitsnachweis benannt, mit Name im Angebot",
+          "Herstellerunterlagen übergeben: Maßzeichnungen, Ansichten, Grundriss, Aufbaubeschreibung, Haustechnik, Nachweise zu Bauteilen",
+          "Vom Planer die Liste der fehlenden Werte erhalten und an den Hersteller weitergegeben",
+          "U-Wert-Berechnung für die konkrete Konfiguration vor dem Antrag vorliegend",
+          "Geklärt, ob der Lageplan auf amtlicher Grundlage oder von einer Vermessungsstelle erstellt werden muss",
+          "Entwässerung geplant, auch wenn kein Kanal in der Nähe liegt",
+          "Honorar in Textform vereinbart, mit Leistungsumfang und Regel für Nachforderungen der Behörde"
+        ]
+      },
+      "faq": [
+        [
+          "Kann der Hersteller den Bauantrag für mein Tiny House stellen?",
+          "Nur wenn eine bauvorlageberechtigte Person die Bauvorlagen erstellt und unterschreibt. MODUNERA liefert die Unterlagen zum Haus; Lageplan, Standsicherheitsnachweis am Standort und Entwässerungsplan kommen vom örtlichen Planer."
+        ],
+        [
+          "Brauche ich für ein Tiny House einen Architekten?",
+          "Sie brauchen einen bauvorlageberechtigten Entwurfsverfasser. Das ist oft ein Architekt oder ein eingetragener Bauingenieur. Einige Länder wie Bayern und Nordrhein-Westfalen lassen für kleine Wohngebäude unter Bedingungen auch Meister des Maurer-, Betonbauer- oder Zimmererhandwerks zu, Bayern zusätzlich staatlich geprüfte Techniker."
+        ],
+        [
+          "Muss die Statik eines Tiny House geprüft werden?",
+          "Nach der Musterbauordnung braucht ein Wohngebäude der Gebäudeklassen 1 und 2 einen Standsicherheitsnachweis von einem qualifizierten Tragwerksplaner, aber keine zusätzliche Prüfung durch Behörde oder Prüfsachverständigen. Maßgeblich ist die Bauordnung Ihres Landes."
+        ],
+        [
+          "Was kostet es, ein Tiny House planen zu lassen?",
+          "Es gibt keinen festen Preis. Seit 2021 ist das Honorar frei vereinbar, die HOAI-Tafeln dienen nur zur Orientierung. Vereinbaren Sie den Leistungsumfang in Textform; fehlt eine solche Vereinbarung, gilt der Basishonorarsatz."
+        ],
+        [
+          "Wann sollte ich den Planer beauftragen?",
+          "Vor der Bestellung des Hauses. Auflagen der Behörde zu Fenstern, Höhe oder Anschlüssen sind vor der Produktion eine Zeichnungsänderung und danach ein Umbau."
+        ],
+        [
+          "Gilt ein Tiny House auf Rädern als Gebäude, das geplant werden muss?",
+          "In der Regel ja, sobald es dauerhaft steht und bewohnt wird. Das Fahrgestell ist für den Transport wichtig, nicht für die Frage, ob ein Bauantrag nötig ist."
+        ]
+      ],
+      "related": [
+        ["blog/tiny-house-baugenehmigung-leitfaden/", "Bauantrag fürs Tiny House: Unterlagen und Ablauf"],
+        ["blog/praxis/energiegesetz-tiny-house-unter-50-quadratmetern/", "Tiny House und Energiegesetz unter 50 Quadratmetern"],
+        ["produktion-faq/", "Fragen zu Produktion, Qualität und Lieferung"],
+        ["tiny-house-preise/", "Tiny-House-Preise je Modell"]
+      ],
+      "sources": [
+        ["Musterbauordnung (MBO), Fassung November 2002, zuletzt geändert am 25.09.2020, Bauministerkonferenz", "https://bauministerkonferenz.de/Dokumente/42323530.pdf"],
+        ["Art. 61 BayBO: Bauvorlageberechtigung, BAYERN.RECHT", "https://www.gesetze-bayern.de/Content/Document/BayBO-61"],
+        ["§ 67 BauO NRW 2018: Bauvorlageberechtigung (Wortlaut nach RECHT.NRW)", "https://lexmea.de/gesetz/bauo-2018-nrw/67"],
+        ["Bundesministerium für Wirtschaft und Energie: Verordnung zur Änderung der HOAI", "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Artikel/Service/verordnung-zur-aenderung-der-honorarordnung-fuer-architekten-und-ingenieure.html"],
+        ["Bundesingenieurkammer: FAQ zur HOAI 2021", "https://www.ingenieurkammer.de/fileadmin/dokumente/Recht/BIngK_HOAI_2021-FAQ.pdf"]
+      ]
+    }
+  ]
+}
